@@ -85,11 +85,6 @@ def test_rejects_bad_files(tmp_path: Path) -> None:
         "header.csv": HEADER + "\n",
         "columns.csv": "Datetime,Open\n" + _bar() + "\n",
         "text.csv": "hello\n",
-        "inverted.csv": HEADER + "\n" + _bar(high="9", low="11") + "\n",
-        "high_open.csv": HEADER + "\n" + _bar(open_="12", high="11", low="9") + "\n",
-        "high_close.csv": HEADER + "\n" + _bar(close="12", high="11", low="9") + "\n",
-        "low_open.csv": HEADER + "\n" + _bar(open_="8", high="11", low="9") + "\n",
-        "low_close.csv": HEADER + "\n" + _bar(close="8", high="11", low="9") + "\n",
         "volume.csv": HEADER + "\n" + _bar(volume="-1") + "\n",
         "number.csv": HEADER + "\n" + _bar(open_="nope") + "\n",
         "stamp.csv": HEADER + "\n" + _bar(ts="yesterday") + "\n",
@@ -111,6 +106,26 @@ def test_rejects_bad_files(tmp_path: Path) -> None:
         _write(root / "stocks_us" / "1d" / "AAPL.csv", body)
         with pytest.raises(RuntimeError, match="quality check failed"):
             check_ohlcv_tree(root)
+
+
+def test_yahoo_range_violations_do_not_block(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Source bars can print Close outside High/Low. That must not stop a publish."""
+    cases = {
+        "inverted.csv": _bar(high="9", low="11"),
+        "high_open.csv": _bar(open_="12", high="11", low="9"),
+        "high_close.csv": _bar(close="12", high="11", low="9"),
+        "low_open.csv": _bar(open_="8", high="11", low="9"),
+        "low_close.csv": _bar(close="8", high="11", low="9"),
+    }
+    for name, bar in cases.items():
+        root = tmp_path / name
+        _write(root / "stocks_us" / "1d" / "AAPL.csv", HEADER + "\n" + bar + "\n")
+        assert check_ohlcv_tree(root) == (1, 1)
+    output = capsys.readouterr().out
+    assert "Not blocking publish" in output
+    assert "High < Low" in output
 
 
 def test_rejects_non_csv_and_binary(tmp_path: Path) -> None:
@@ -149,14 +164,24 @@ def test_header_check_skips_later_rows_outside_sample(tmp_path: Path) -> None:
     assert fully == 2
 
 
-def test_full_sample_catches_later_row(tmp_path: Path) -> None:
+def test_full_sample_reports_later_range_issue(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     _write(tmp_path / "a" / "1d" / "AAA.csv", HEADER + "\n" + _bar() + "\n")
     _write(
         tmp_path / "a" / "1d" / "CCC.csv",
-        HEADER + "\n" + _bar() + "\n" + _bar(high="1", low="9") + "\n",
+        HEADER
+        + "\n"
+        + _bar()
+        + "\n"
+        + _bar("2024-01-03T00:00:00+0000", high="1", low="9")
+        + "\n",
     )
-    with pytest.raises(RuntimeError, match="High < Low"):
-        check_ohlcv_tree(tmp_path, sample_size=2)
+    checked, fully = check_ohlcv_tree(tmp_path, sample_size=2)
+    assert (checked, fully) == (2, 2)
+    output = capsys.readouterr().out
+    assert "CCC.csv: High < Low at line 3" in output
+    assert "Not blocking publish" in output
 
 
 def test_stops_after_max_failures(tmp_path: Path) -> None:

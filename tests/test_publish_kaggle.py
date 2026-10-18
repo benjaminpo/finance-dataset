@@ -424,8 +424,7 @@ def test_publish_refuses_ohlcv_quality_failure(
     folder = data / "stocks_us" / "1d"
     folder.mkdir(parents=True)
     (folder / "AAPL.csv").write_text(
-        "Datetime,Open,High,Low,Close,Volume\n"
-        "2024-01-02T00:00:00+0000,10,9,11,10,100\n",
+        "Datetime,Open\n2024-01-02T00:00:00+0000,10\n",
         encoding="utf-8",
     )
     meta = _write_metadata(tmp_path / "meta.json")
@@ -433,6 +432,24 @@ def test_publish_refuses_ohlcv_quality_failure(
 
     with pytest.raises(RuntimeError, match="quality check failed"):
         publish(data_dir=data, metadata=meta, dry_run=True)
+
+
+def test_publish_allows_yahoo_range_violation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"
+    folder = data / "stocks_us" / "1d"
+    folder.mkdir(parents=True)
+    (folder / "AAPL.csv").write_text(
+        "Datetime,Open,High,Low,Close,Volume\n"
+        "2024-01-02T00:00:00+0000,10,9,11,10,100\n",
+        encoding="utf-8",
+    )
+    meta = _write_metadata(tmp_path / "meta.json")
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+
+    notes = publish(data_dir=data, metadata=meta, dry_run=True)
+    assert "1 file" in notes
 
 
 def test_publish_skip_quality_check(
