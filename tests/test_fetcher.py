@@ -892,3 +892,18 @@ def test_update_ticker_cumulative_1wk(tmp_path: Path) -> None:
         mock_fc.assert_called_once()
         assert mock_fc.call_args.args[:2] == ("AAPL", "1wk")
         assert (tmp_path / "stocks_us" / "1wk" / "AAPL.csv").exists()
+
+
+def test_save_daily_drops_blank_price_bars(tmp_path: Path) -> None:
+    path = tmp_path / "AAPL.csv"
+    df = _sample_daily(3)
+    df.iloc[1, df.columns.get_loc("Close")] = float("nan")
+    assert save_daily(df, path) == 2
+    loaded = pd.read_csv(path, index_col="Datetime", parse_dates=True)
+    assert len(loaded) == 2
+    assert loaded["Close"].notna().all()
+
+    blank = _sample_daily(1)
+    blank["Close"] = float("nan")
+    assert save_daily(blank, tmp_path / "EMPTY.csv") == 0
+    assert not (tmp_path / "EMPTY.csv").exists()

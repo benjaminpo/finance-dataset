@@ -173,6 +173,9 @@ class DatasetSnapshot:
     pending_versions: tuple[int, ...]
     failed_versions: tuple[int, ...]
     max_version: int
+    # Versions the API listed. Kaggle only returns the most recent ~10, so a
+    # number between current and max can be missing from the listing entirely.
+    listed_versions: tuple[int, ...] = ()
 
     @property
     def is_ready(self) -> bool:
@@ -184,11 +187,13 @@ class DatasetSnapshot:
             return False
         if self.current_version == self.max_version:
             return True
+        ahead = range(self.current_version + 1, self.max_version + 1)
+        if self.listed_versions:
+            # Versions outside the listing window are old, not in flight.
+            listed = set(self.listed_versions)
+            ahead = [v for v in ahead if v in listed]
         # Failed versions ahead of current are not in-flight processing.
-        return all(
-            v in self.failed_versions
-            for v in range(self.current_version + 1, self.max_version + 1)
-        )
+        return all(v in self.failed_versions for v in ahead)
 
 
 def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
@@ -217,10 +222,13 @@ def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
     versions = list(getattr(dataset, "versions", None) or [])
     pending: list[int] = []
     failed: list[int] = []
+    listed: list[int] = []
     max_version = int(getattr(dataset, "current_version_number", 0) or 0)
     for ver in versions:
         number = int(getattr(ver, "version_number", 0) or 0)
         max_version = max(max_version, number)
+        if number > 0:
+            listed.append(number)
         name = _status_name(getattr(ver, "status", None))
         if name in FAILED_STATUS_NAMES:
             failed.append(number)
@@ -235,6 +243,7 @@ def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
         pending_versions=tuple(sorted(pending)),
         failed_versions=tuple(sorted(failed)),
         max_version=max_version,
+        listed_versions=tuple(sorted(listed)),
     )
 
 

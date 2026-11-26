@@ -220,3 +220,41 @@ def test_progress_line(
 def test_missing_tree(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="No data files"):
         check_ohlcv_tree(tmp_path / "missing")
+
+
+def test_repairs_blank_price_rows(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "stocks_us" / "1d" / "AAPL.csv"
+    _write(
+        path,
+        HEADER
+        + "\n"
+        + _bar("2024-01-02T00:00:00+0000")
+        + "\n"
+        + _bar("2024-01-03T00:00:00+0000", close="")
+        + "\n"
+        + _bar("2024-01-04T00:00:00+0000", open_="nan", close="nan")
+        + "\n"
+        + _bar("2024-01-05T00:00:00+0000")
+        + "\n",
+    )
+    with pytest.raises(RuntimeError, match="missing Close"):
+        check_ohlcv_tree(tmp_path)
+    assert check_ohlcv_tree(tmp_path, repair_missing_prices=True) == (1, 1)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert lines == [
+        HEADER,
+        _bar("2024-01-02T00:00:00+0000"),
+        _bar("2024-01-05T00:00:00+0000"),
+    ]
+    assert "dropped 2 bar(s) with a blank price from 1 file(s)" in capsys.readouterr().out
+
+
+def test_repair_still_fails_when_no_bars_remain(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "stocks_us" / "1d" / "AAPL.csv",
+        HEADER + "\n" + _bar(close="") + "\n",
+    )
+    with pytest.raises(RuntimeError, match="no data rows"):
+        check_ohlcv_tree(tmp_path, repair_missing_prices=True)

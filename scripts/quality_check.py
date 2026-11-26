@@ -3,12 +3,17 @@
 Broken files (missing columns, unreadable rows, unsorted timestamps) block
 the upload. High/Low that do not contain Open/Close are reported and do not:
 Yahoo already publishes those bars, and refusing them stops the dataset refresh.
+
+Yahoo also returns bars with a blank Open/High/Low/Close (holidays, halted
+days, dividend-only rows). With ``repair_missing_prices`` those rows are
+dropped from the file in place instead of blocking the upload.
 """
 
 from __future__ import annotations
 
 import csv
 import io
+import os
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -50,9 +55,13 @@ def check_ohlcv_tree(
     intervals: tuple[str, ...] | list[str] | None = None,
     sample_size: int = DEFAULT_QUALITY_SAMPLE,
     max_failures: int = DEFAULT_MAX_FAILURES,
+    repair_missing_prices: bool = False,
 ) -> tuple[int, int]:
     """
     Validate CSVs that would be uploaded.
+
+    With *repair_missing_prices*, a file whose only problem is bars with a
+    blank price is rewritten without those bars and checked again.
 
     Returns ``(files_checked, files_fully_scanned)``.
     Raises ``RuntimeError`` when a file fails the OHLCV rules.
@@ -69,13 +78,21 @@ def check_ohlcv_tree(
     failures: list[tuple[str, str]] = []
     range_examples: list[tuple[str, str]] = []
     range_count = 0
+    repaired: list[tuple[str, int]] = []
     for index, path in enumerate(files):
         if index and index % _PROGRESS_EVERY == 0:
             print(
                 f"Quality check: {index}/{len(files)} file(s)...",
                 flush=True,
             )
-        problem, range_issue = _validate_file(path, full=index in chosen)
+        full = index in chosen
+        problem, range_issue = _validate_file(path, full=full)
+        if repair_missing_prices and _is_missing_price(problem):
+            dropped = drop_missing_price_rows(path)
+            if dropped:
+                repaired.append((path.relative_to(root).as_posix(), dropped))
+                # Rescan the whole file: other blank-price rows are gone too.
+                problem, range_issue = _validate_file(path, full=True)
         if range_issue is not None:
             range_count += 1
             if len(range_examples) < max_failures:
@@ -97,6 +114,18 @@ def check_ohlcv_tree(
         )
         details = "\n".join(f"  {rel}: {message}" for rel, message in failures)
         raise RuntimeError(f"{headline}\n{details}")
+
+    if repaired:
+        total = sum(count for _rel, count in repaired)
+        print(
+            f"WARNING: dropped {total} bar(s) with a blank price from "
+            f"{len(repaired)} file(s):",
+            flush=True,
+        )
+        for rel, count in repaired[:max_failures]:
+            print(f"  {rel}: {count} bar(s)", flush=True)
+        if len(repaired) > max_failures:
+            print(f"  ... and {len(repaired) - max_failures} more", flush=True)
 
     if range_count:
         # Yahoo prints some bars with Close/Open outside High/Low. Those rows
@@ -141,6 +170,44 @@ def _validate_file(path: Path, *, full: bool) -> tuple[str | None, str | None]:
         return str(exc), None
     except csv.Error as exc:
         return f"invalid CSV: {exc}", None
+
+
+def _is_missing_price(problem: str | None) -> bool:
+    return problem is not None and any(
+        problem.startswith(f"missing {name} at line ") for name in PRICE_COLUMNS
+    )
+
+
+def drop_missing_price_rows(path: Path) -> int:
+    """
+    Rewrite *path* without bars whose Open/High/Low/Close is blank.
+
+    Returns the number of bars dropped (0 leaves the file untouched).
+    """
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.reader(handle))
+    if not rows:
+        return 0
+    columns = _column_index(rows[0])
+    kept = [rows[0]]
+    dropped = 0
+    for row in rows[1:]:
+        if not _row_has_cells(row):
+            continue
+        if any(
+            _cell(row, columns, name).lower() in _MISSING_MARKERS
+            for name in PRICE_COLUMNS
+        ):
+            dropped += 1
+            continue
+        kept.append(row)
+    if not dropped:
+        return 0
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle, lineterminator="\n").writerows(kept)
+    os.replace(tmp, path)
+    return dropped
 
 
 def _scan_header_and_first_row(path: Path) -> str | None:

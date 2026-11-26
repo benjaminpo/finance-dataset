@@ -295,3 +295,34 @@ def test_dataset_snapshot_not_ready_when_pending() -> None:
         max_version=2,
     )
     assert snap.is_ready is False
+
+
+def test_dataset_snapshot_ready_when_gap_is_outside_listing_window() -> None:
+    """Kaggle lists only recent versions; an unlisted one between current and max is old."""
+    snap = DatasetSnapshot(
+        handle="o/s",
+        current_version=59,
+        status="READY",
+        total_bytes=1,
+        pending_versions=(),
+        failed_versions=tuple(range(61, 71)),
+        max_version=70,
+        listed_versions=tuple(range(61, 71)),
+    )
+    assert snap.is_ready is True
+    with patch("scripts.kaggle_util.get_dataset_snapshot", return_value=snap):
+        assert wait_until_ready("o/s", timeout_sec=1, poll_sec=0.01).current_version == 59
+
+
+def test_dataset_snapshot_not_ready_when_listed_newer_version_not_failed() -> None:
+    snap = DatasetSnapshot(
+        handle="o/s",
+        current_version=59,
+        status="READY",
+        total_bytes=1,
+        pending_versions=(),
+        failed_versions=(61,),
+        max_version=62,
+        listed_versions=(59, 61, 62),
+    )
+    assert snap.is_ready is False

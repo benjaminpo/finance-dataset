@@ -572,8 +572,20 @@ def _last_timestamp(csv_path: Path) -> Optional[pd.Timestamp]:
         return None
 
 
+PRICE_COLUMNS = ["Open", "High", "Low", "Close"]
+
+
+def _drop_missing_price_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop bars with a blank Open/High/Low/Close (Yahoo holiday/halt rows)."""
+    prices = [c for c in PRICE_COLUMNS if c in df.columns]
+    if not prices or df.empty:
+        return df
+    return df.dropna(subset=prices, how="any")
+
+
 def _write_ohlcv_csv(df: pd.DataFrame, csv_path: Path) -> None:
     """Write a normalized OHLCV frame with consistent float formatting."""
+    df = _drop_missing_price_rows(df)
     df.to_csv(
         csv_path,
         date_format="%Y-%m-%dT%H:%M:%S%z",
@@ -595,10 +607,13 @@ def save_daily(df: pd.DataFrame, csv_path: Path) -> int:
         existing.index.name = "Datetime"
         combined = pd.concat([existing, df])
         combined = combined[~combined.index.duplicated(keep="last")].sort_index()
+        combined = _drop_missing_price_rows(combined)
         new_rows = len(combined) - len(existing)
     else:
-        combined = df
+        combined = _drop_missing_price_rows(df)
         new_rows = len(combined)
+        if combined.empty:
+            return 0
 
     _write_ohlcv_csv(combined, csv_path)
     return max(new_rows, 0)
@@ -635,7 +650,7 @@ def save_intraday(
     for legacy in legacy_paths:
         frames.append(_read_ohlcv_csv(legacy))
 
-    combined = _merge_ohlcv_frames(frames)
+    combined = _drop_missing_price_rows(_merge_ohlcv_frames(frames))
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     if combined.empty:
         csv_path.unlink(missing_ok=True)

@@ -247,6 +247,7 @@ def publish(
             data_path,
             intervals=include_intervals,
             sample_size=quality_sample,
+            repair_missing_prices=True,
         )
 
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
