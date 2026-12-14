@@ -907,3 +907,10 @@ def test_save_daily_drops_blank_price_bars(tmp_path: Path) -> None:
     blank["Close"] = float("nan")
     assert save_daily(blank, tmp_path / "EMPTY.csv") == 0
     assert not (tmp_path / "EMPTY.csv").exists()
+
+
+def test_safe_ticker_filename_drops_kaggle_unsafe_chars() -> None:
+    assert fetcher._safe_ticker_filename("M&M.NS") == "M_M.NS"
+    assert fetcher._safe_ticker_filename("^GSPC") == "GSPC"
+    assert fetcher._safe_ticker_filename("EURUSD=X") == "EURUSD_X"
+    assert fetcher._safe_ticker_filename("AAA-P.V") == "AAA-P.V"

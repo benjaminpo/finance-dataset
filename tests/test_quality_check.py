@@ -258,3 +258,9 @@ def test_repair_still_fails_when_no_bars_remain(tmp_path: Path) -> None:
     )
     with pytest.raises(RuntimeError, match="no data rows"):
         check_ohlcv_tree(tmp_path, repair_missing_prices=True)
+
+
+def test_rejects_file_names_kaggle_cannot_process(tmp_path: Path) -> None:
+    _write(tmp_path / "stocks_in" / "1d" / "M&M.NS.csv", HEADER + "\n" + _bar() + "\n")
+    with pytest.raises(RuntimeError, match="characters Kaggle rejects"):
+        check_ohlcv_tree(tmp_path)

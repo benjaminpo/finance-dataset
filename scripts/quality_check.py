@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import io
 import os
+import re
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -31,6 +32,7 @@ PRICE_COLUMNS = ("Open", "High", "Low", "Close")
 DEFAULT_QUALITY_SAMPLE = 200
 DEFAULT_MAX_FAILURES = 20
 _PROGRESS_EVERY = 20000
+_UNSAFE_NAME_CHARS = re.compile(r"[^A-Za-z0-9._-]")
 _MISSING_MARKERS = {"", "nan", "none", "null"}
 # Ignore sub-tick gaps (Yahoo float noise). Real inversions are far larger.
 _PRICE_TOLERANCE = Decimal("0.000001")
@@ -161,6 +163,9 @@ def _validate_file(path: Path, *, full: bool) -> tuple[str | None, str | None]:
     try:
         if path.suffix != ".csv":
             raise ValueError("expected a .csv file")
+        if _UNSAFE_NAME_CHARS.search(path.name):
+            # Kaggle fails the whole version on names like M&M.NS.csv.
+            raise ValueError("file name has characters Kaggle rejects")
         if full:
             return None, _scan_all_rows(path)
         return None, _scan_header_and_first_row(path)

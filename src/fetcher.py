@@ -28,6 +28,7 @@ class JobResult(TypedDict):
     had_history: bool
 
 # Columns we persist to CSV (OHLCV + Dividends/Stock Splits when present).
+_UNSAFE_FILENAME_CHARS = re.compile(r"[^A-Za-z0-9._-]")
 OHLCV_COLUMNS = ["Open", "High", "Low", "Close", "Adj Close", "Volume"]
 
 # Pause after each ticker request (per worker) to reduce rate-limit risk.
@@ -440,8 +441,15 @@ def fetch_cumulative_history(
 
 
 def _safe_ticker_filename(ticker: str) -> str:
-    """Sanitize ticker for use in filenames."""
-    return ticker.replace("^", "").replace("=", "_").replace("/", "_")
+    """
+    Sanitize ticker for use in filenames.
+
+    Kaggle fails to process a dataset version whose file names carry
+    characters such as ``&`` (NSE symbols like ``M&M.NS``), so anything
+    outside letters, digits, ``.``, ``_`` and ``-`` becomes ``_``.
+    """
+    name = ticker.replace("^", "").replace("=", "_").replace("/", "_")
+    return _UNSAFE_FILENAME_CHARS.sub("_", name)
 
 
 def _csv_path_cumulative(
