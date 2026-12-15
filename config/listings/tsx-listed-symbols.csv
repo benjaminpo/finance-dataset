@@ -5,6 +5,7 @@ AAB.TO,Aberdeen International Inc.,TSX
 AAG.V,Aftermath Silver Ltd.,TSXV
 AAN.V,Aton Resources Inc.,TSXV
 AAPL.TO,Apple CDR (CAD Hedged),TSX
+AAPP.TO,Global X Apple PowerStock ETF,TSX
 AAPU.TO,SavvyLong (2X) AAPL ETF,TSX
 AAUC.TO,Allied Gold Corporation,TSX
 AAV.TO,Advantage Energy Ltd.,TSX
@@ -55,12 +56,12 @@ AEMC.V,Alaska Energy Metals Corporation,TSXV
 AEME.TO,Harvest Agnico Eagle Enhanced High Income Shares ETF,TSX
 AENP.TO,AGF Enhanced U.S. Income Plus Fund,TSX
 AEP.V,Atlas Engineered Products Ltd.,TSXV
+AETR.TO,Aetherion Technologies Inc.,TSX
 AFC-P.V,AF3 Capital Corp.,TSXV
 AFE.V,Africa Energy Corp.,TSXV
 AFM.V,Alphamin Resources Corp.,TSXV
 AFN.TO,Ag Growth International Inc.,TSX
 AG.TO,First Majestic Silver Corp.,TSX
-AGA.V,Silver47 Exploration Corp.,TSXV
 AGAG.V,Argenta Silver Corp.,TSXV
 AGCC.TO,Global X Silver Covered Call ETF,TSX
 AGET.V,AGEDB Technology Ltd.,TSXV
@@ -81,7 +82,6 @@ AIF.TO,Altus Group Limited,TSX
 AIM.TO,Aimia Inc.,TSX
 AIME-P.V,AIM5 Ventures Inc.,TSXV
 AIQ.TO,Global X Artificial Intelligence & Technology Index ETF,TSX
-AIR.V,Clean Air Metals Inc.,TSXV
 AIS.V,A.I.S. Resources Limited,TSXV
 AISX.V,Aisix Solutions Inc.,TSXV
 AIV-P.V,Apolo IV Acquisition Corp.,TSXV
@@ -133,13 +133,19 @@ AMY.V,RecycLiCo Battery Materials Inc.,TSXV
 AMYA-P.V,Amaya Big Sky Capital Corp.,TSXV
 AMZH.TO,Harvest Amazon High Income Shares ETF,TSX
 AMZN.TO,Amazon.com CDR (CAD Hedged),TSX
+AMZP.TO,Global X Amazon PowerStock ETF,TSX
 AMZU.TO,SavvyLong (2X) AMZN ETF,TSX
 ANDC.V,Andina Copper Corporation,TSXV
 ANET.TO,Arista Networks CDR (CAD Hedged),TSX
+ANHI.TO,Ninepoint Anthropic HighShares ETF,TSX
 ANK.V,Angkor Resources Corp.,TSXV
 ANOR.V,AnorTech Inc.,TSXV
 ANRG.TO,Anaergia Inc.,TSX
+ANTE.TO,Harvest Anthropic Enhanced High Income Shares ETF,TSX
+ANTH.TO,Anthropic CDR (CAD Hedged),TSX
 ANTL.V,Antler Gold Inc.,TSXV
+ANTU.TO,SavvyLong (2X) Anthropic ETF,TSX
+ANVL.V,Anvil Gold & Copper Inc.,TSXV
 AOCC-P.V,Artrari One Capital Corp.,TSXV
 AORO.V,Aloro Mining Corp.,TSXV
 AP-UN.TO,Allied Properties Real Estate Investment Trust,TSX
@@ -148,7 +154,6 @@ APH.TO,Amphenol CDR (CAD Hedged),TSX
 APL.V,Appulse Corporation,TSXV
 APLE.TO,Harvest Apple Enhanced High Income Shares ETF,TSX
 APM.TO,Andean Precious Metals Corp.,TSX
-APMI.V,Apogee Minerals Ltd.,TSXV
 APN.V,Altiplano Metals Inc.,TSXV
 APPS.TO,AppLovin CDR (CAD Hedged),TSX
 APR-UN.TO,Automotive Properties Real Estate Investment Trust,TSX
@@ -184,7 +189,7 @@ ASTL.TO,Algoma Steel Group Inc.,TSX
 ASTN-P.V,Auston Capital Corp.,TSXV
 ASTR.V,Astra Exploration Inc.,TSXV
 ATD.TO,Alimentation Couche-Tard Inc.,TSX
-ATH.TO,Athabasca Oil Corporation,TSX
+ATHO.V,Athos Metals Corp.,TSXV
 ATLE.V,Atlas Energy Corp.,TSXV
 ATLH-P.V,Atlantic Horizon Capital Corp.,TSXV
 ATOI.V,Asiatel Outsourcing Inc.,TSXV
@@ -220,8 +225,7 @@ AVII-P.V,Antera Ventures II Corp.,TSXV
 AVL.TO,Avalon Advanced Materials Inc.,TSX
 AVN.V,Avanti Helium Corp.,TSXV
 AVNT.TO,Avant Brands Inc.,TSX
-AVR.V,Avaron Mining Corp.,TSXV
-AVTS.V,Aventus Capital Inc.,TSXV
+AVTC.V,Aventus Capital Inc.,TSXV
 AVU.V,Avrupa Minerals Ltd.,TSXV
 AVX.V,Altair Resources Inc.,TSXV
 AW.TO,A & W Food Services of Canada Inc.,TSX
@@ -241,6 +245,7 @@ AZM.V,Azimut Exploration Inc.,TSXV
 AZO.TO,AutoZone CDR (CAD Hedged),TSX
 AZR.V,Azarga Metals Corp.,TSXV
 AZS.V,Arizona Gold & Silver Inc.,TSXV
+AZSC.V,Arizona Standard Copper Inc,TSXV
 AZT.V,Aztec Minerals Corp.,TSXV
 B.V,BCM Resources Corporation,TSXV
 BA.TO,Boeing CDR (CAD Hedged),TSX
@@ -253,6 +258,7 @@ BARK.V,Black Spruce Exploration Inc.,TSXV
 BARU.V,Baru Gold Corp.,TSXV
 BASE-B.TO,Evolve Global Materials & Mining Enhanced Yield Index ETF,TSX
 BASE.TO,Evolve Global Materials & Mining Enhanced Yield Index ETF,TSX
+BASQ-P.V,Bastion Square Partners II Inc.,TSXV
 BAT.V,Batero Gold Corp.,TSXV
 BAU.V,Blue Star Gold Corp.,TSXV
 BAY.V,Aston Bay Holdings Ltd.,TSXV
@@ -273,6 +279,7 @@ BDGI.TO,Badger Infrastructure Solutions Ltd.,TSX
 BDI.TO,Black Diamond Group Limited,TSX
 BDIV.TO,Brompton Global Dividend Growth ETF,TSX
 BDT.TO,Bird Construction Inc.,TSX
+BE.TO,Bloom Energy CDR (CAD Hedged),TSX
 BEA.V,Belmont Resources Inc.,TSXV
 BEAR.V,Big Bear Gold Corp.,TSXV
 BECN.V,Beacn Wizardry & Magic Inc.,TSXV
@@ -294,6 +301,7 @@ BGAU.TO,Blossom Gold Inc.,TSX
 BGC.TO,Bristol Gate Concentrated Canadian Equity ETF,TSX
 BGD.V,Bullion Gold Discoveries Corp.,TSXV
 BGF.V,Beauce Gold Fields Inc.,TSXV
+BGG.TO,BG Gold Corporation,TSX
 BGI-UN.TO,Brookfield Global Infrastructure Securities Income Fund,TSX
 BGIE.TO,Brompton Global Infrastructure ETF,TSX
 BGU.TO,Bristol Gate Concentrated US Equity ETF,TSX
@@ -303,8 +311,7 @@ BIG.V,Hercules Metals Corp.,TSXV
 BIGT.V,Big Tree Carbon Inc.,TSXV
 BIGY.TO,Evolve US Equity UltraYield ETF,TSX
 BILD.V,BuildDirect.Com Technologies Inc.,TSXV
-BIP-UN.TO,Brookfield Infrastructure Partners L.P.,TSX
-BIPC.TO,Brookfield Infrastructure Corporation,TSX
+BIP.TO,Brookfield Infrastructure Partners Inc.,TSX
 BIR.TO,Birchcliff Energy Ltd.,TSX
 BIRD.V,Thunderbird Minerals Corp.,TSXV
 BITI.TO,BetaPro Inverse Bitcoin ETF,TSX
@@ -336,17 +343,18 @@ BMO.TO,Bank of Montreal,TSX
 BMR.V,Battery Mineral Resources Corp.,TSXV
 BMV.V,Bathurst Metals Corp.,TSXV
 BMW.TO,BMW CDR (CAD Hedged),TSX
-BN.TO,Brookfield Corporation,TSX
+BMY.TO,Bristol-Myers Squibb CDR (CAD Hedged),TSX
+BN.TO,Brookfield Corporation Ltd.,TSX
 BNC.TO,Purpose Canadian Financial Income Fund,TSX
+BNCC.TO,Brookfield Canada Corporation,TSX
 BND.TO,Purpose Global Bond Fund,TSX
 BNE.TO,Bonterra Energy Corp.,TSX
 BNG.TO,Bengal Energy Ltd.,TSX
 BNK.TO,Big Banc Split Corp.,TSX
 BNKL.TO,Global X Enhanced Equal Weight Banks Index ETF,TSX
-BNKR.TO,Bunker Hill Mining Corp.,TSX
+BNKR.TO,Bunker Hill Silver Corp.,TSX
 BNKU.TO,MegaLong (3X) Canadian Banks Daily Leveraged Alternative ETF,TSX
 BNS.TO,Bank of Nova Scotia (The),TSX
-BNT.TO,Brookfield Wealth Solutions Ltd.,TSX
 BNZ.V,Bonanza Mining Corporation,TSXV
 BOCA.V,Bocana Resources Corp.,TSXV
 BOFA.TO,Bank of America CDR (CAD Hedged),TSX
@@ -357,6 +365,7 @@ BOND-B.TO,Evolve Enhanced Yield Bond Fund,TSX
 BOND.TO,Evolve Enhanced Yield Bond Fund,TSX
 BONE.V,Boron One Holdings Inc.,TSXV
 BOS.TO,AirBoss of America Corp.,TSX
+BOTZ.TO,Global X Robotics & Artificial Intelligence Index ETF,TSX
 BPAG.V,BP Silver Corp.,TSXV
 BPF-UN.TO,Boston Pizza Royalties Income Fund,TSX
 BPR.V,Black Pine Resources Corp.,TSXV
@@ -365,20 +374,20 @@ BQE.V,BQE Water Inc.,TSXV
 BR.TO,Big Rock Brewery Inc.,TSX
 BRAG.TO,Bragg Gaming Group Inc.,TSX
 BRAU.V,Big Ridge Gold Corp.,TSXV
-BRC.V,Blackrock Silver Corp.,TSXV
+BRC.TO,Blackrock Silver Corp.,TSX
 BRCB-P.V,Brachium2 Capital Corp.,TSXV
 BRE.TO,Bridgemarq Real Estate Services Inc.,TSX
 BRED.V,Purebread Brands Inc.,TSXV
 BRK.TO,Berkshire Hathaway CDR (CAD Hedged),TSX
 BRKE.TO,Harvest Berkshire Hathaway Enhanced High Income Shares ETF,TSX
 BRM.V,Biorem Inc.,TSXV
-BRO.V,Barksdale Resources Corp.,TSXV
 BRON.V,Bronco Resources Corp.,TSXV
 BRVO.V,Bravo Mining Corp.,TSXV
 BRW.V,Brunswick Exploration Inc.,TSXV
 BRY.TO,Bri-Chem Corp.,TSX
 BSK.V,Blue Sky Uranium Corp.,TSXV
 BSKT.TO,Manulife Smart Core Bond ETF,TSX
+BSRT-UN.TO,BSR Real Estate Investment Trust,TSX
 BST.V,Bessor Minerals Inc.,TSXV
 BSX.TO,Belo Sun Mining Corp.,TSX
 BTB-UN.TO,BTB Real Estate Investment Trust,TSX
@@ -435,6 +444,7 @@ CALL.TO,Evolve US Banks Enhanced Yield Fund,TSX
 CALV.TO,Avantis CIBC U.S. Large Cap Value ETF,TSX
 CAM.V,Cascadia Minerals Ltd.,TSXV
 CAMB.V,Cambria Gold Mines Inc.,TSXV
+CAML.TO,Central Asia Metals plc,TSX
 CAMO-B.TO,Evolve Global Defense & Aerospace Index ETF,TSX
 CAMO.TO,Evolve Global Defense & Aerospace Index ETF,TSX
 CAN.V,Canadian Gold Resources Ltd.,TSXV
@@ -481,9 +491,11 @@ CBND.TO,Manulife Smart Corporate Bond ETF,TSX
 CBNK.TO,Mulvihill Canadian Bank Enhanced Yield ETF,TSX
 CBO.TO,iShares 1-5 Year Laddered Corporate Bond Index ETF,TSX
 CBR.V,Cabral Gold Inc.,TSXV
+CBRS.TO,Cerebras Systems CDR (CAD Hedged),TSX
 CBUG.TO,CI Digital Security Index ETF,TSX
 CCA.TO,Cogeco Communications Inc.,TSX
 CCAD.TO,CIBC Premium Cash Management ETF,TSX
+CCAF.TO,CI Forge First Conservative Alternative Fund,TSX
 CCBD.TO,CI U.S. Aggregate Bond Covered Call ETF,TSX
 CCBI.TO,CIBC Canadian Bond Index ETF,TSX
 CCCB.TO,CIBC Canadian Banks Covered Call ETF,TSX
@@ -511,6 +523,7 @@ CCOE.TO,Harvest Cameco Enhanced High Income Shares ETF,TSX
 CCOM.TO,CI Auspice Broad Commodity Fund,TSX
 CCON.TO,CIBC Conservative ETF Portfolio,TSX
 CCOU.TO,SavvyLong (2X) Cameco ETF,TSX
+CCPC-P.V,Coco Pool II Corp.,TSXV
 CCRE.TO,CIBC Core Fixed Income Pool,TSX
 CCUL.TO,Counterpoint Global CIBC U.S. Large Cap Growth ETF,TSX
 CCUS.TO,Counterpoint Global CIBC U.S. Small Cap Growth ETF,TSX
@@ -571,6 +584,7 @@ CGMD.TO,MegaShort (-3X) Canadian Gold Miners Daily Leveraged Alternative ETF,TSX
 CGMU.TO,MegaLong (3X) Canadian Gold Miners Daily Leveraged Alternative ETF,TSX
 CGNT.V,Copper Giant Resources Corp.,TSXV
 CGO.TO,Cogeco Inc.,TSX
+CGOV.TO,Hamilton Canadian T-Bill ETF,TSX
 CGQD-B.TO,CI Global Quality Dividend Growth Index ETF,TSX
 CGR.TO,iShares Global Real Estate Index ETF,TSX
 CGRA.TO,CI Global Real Asset Private Pool,TSX
@@ -621,6 +635,7 @@ CLIP.V,Clip Money Inc.,TSXV
 CLML.TO,CI Munro Global Energy Transition Fund,TSX
 CLS.TO,Celestica Inc.,TSX
 CLSA.TO,Brompton Split Corp. Enhanced Equity Income ETF,TSX
+CLSF.TO,CI Forge First Long Short Alternative Fund,TSX
 CLUS.V,Colossus Resources Corp.,TSXV
 CLV.V,Canoe Mining Ventures Corp.,TSXV
 CLZ.V,Canasil Resources Inc.,TSXV
@@ -672,6 +687,7 @@ CNV.TO,Franklin Conservative Income ETF Portfolio,TSX
 CNVI.V,Conavi Medical Corp.,TSXV
 CNYE.TO,Harvest Coinbase Enhanced High Income Shares ETF,TSX
 COCO.V,Coast Copper Corp.,TSXV
+COHR.TO,Coherent CDR (CAD Hedged),TSX
 COID.TO,SavvyShort (-2X) COIN ETF,TSX
 COIL.TO,All-Canadian Oil & Gas ETF,TSX
 COIN.TO,Coinbase CDR (CAD Hedged),TSX
@@ -686,11 +702,12 @@ CONE.V,Canada One Mining Corp.,TSXV
 CONY.TO,Harvest Coinbase High Income Shares ETF,TSX
 COO.V,Ostrom Climate Solutions Inc.,TSXV
 COP-UN.TO,Sprott Physical Copper Trust,TSX
-COPP.TO,Global X Copper Producers Index ETF,TSX
 COPR.TO,Coppernico Metals Inc.,TSX
+COPX.TO,Global X Copper Miners Index ETF,TSX
 COR.V,Camino Minerals Corporation,TSXV
 CORB.TO,Manulife Corporate Bond Fund,TSX
 CORE.TO,PIMCO Canadian Core Bond Fund,TSX
+CORP.TO,Mulvihill Corporate Bond Fund,TSX
 CORS.TO,Corus Entertainment Holdings Inc.,TSX
 COS.V,Coniagas Battery Metals Inc.,TSXV
 COSA.V,Cosa Resources Corp.,TSXV
@@ -706,7 +723,6 @@ CPER.V,CopperCorp Resources Inc.,TSXV
 CPH.TO,Cipher Pharmaceuticals Inc.,TSX
 CPI.V,Carlton Precious Inc.,TSXV
 CPKR.TO,Canada Packers Inc.,TSX
-CPL.V,Copper Lake Resources Ltd.,TSXV
 CPLS.TO,CIBC Core Plus Fixed Income Pool,TSX
 CPS.V,Canadian Premium Sand Inc.,TSXV
 CPX.TO,Capital Power Corporation,TSX
@@ -806,7 +822,6 @@ CYBE.V,"CyberCatch Holdings, Inc.",TSXV
 CYBR-B.TO,Evolve Cyber Security Index Fund,TSX
 CYBR.TO,Evolve Cyber Security Index Fund,TSX
 CYF.V,Canyon Creek Food Company Ltd.,TSXV
-CYG.V,Cygnus Metals Limited,TSXV
 CYH.TO,iShares Global Monthly Dividend Index ETF (CAD-Hedged),TSX
 CYM.V,Cymat Technologies Ltd.,TSXV
 CZZ.V,Cleghorn Minerals Ltd.,TSXV
@@ -839,12 +854,14 @@ DCS.TO,Desjardins Canadian Short Term Bond Index ETF,TSX
 DCU.TO,Desjardins Canadian Universe Bond Index ETF,TSX
 DCY.V,Discovery-Corp Enterprises Inc.,TSXV
 DDD.V,Metavista3D Inc.,TSXV
+DDOG.TO,Datadog CDR (CAD Hedged),TSX
 DE.V,Decisive Dividend Corporation,TSXV
 DEAL.V,Playgon Games Inc.,TSXV
 DEC.V,Decade Resources Ltd.,TSXV
 DEER.TO,Deere CDR (CAD Hedged),TSX
 DEF.V,Defiance Silver Corp.,TSXV
 DEFN.V,Defense Metals Corp.,TSXV
+DELL.TO,Dell Technologies CDR (CAD Hedged),TSX
 DELX.V,DelphX Capital Markets Inc.,TSXV
 DEX.V,Almadex Minerals Ltd.,TSXV
 DF.TO,Dividend 15 Split Corp. II,TSX
@@ -872,6 +889,10 @@ DISC.TO,BMO Global Consumer Discretionary Hedged to CAD Index ETF,TSX
 DIV.TO,Diversified Royalty Corp.,TSX
 DIVS.TO,Evolve Active Canadian Preferred Share Fund,TSX
 DIVY.TO,Global X Active U.S. Dividend ETF,TSX
+DJBL.TO,Desjardins Balanced ETF,TSX
+DJCN.TO,Desjardins Conservative ETF,TSX
+DJEQ.TO,Desjardins Equity ETF,TSX
+DJGR.TO,Desjardins Growth ETF,TSX
 DLC.V,DLC Holdings Corp.,TSXV
 DLCG.TO,Dominion Lending Centres Inc.,TSX
 DLP.V,DLP Resources Inc.,TSXV
@@ -891,35 +912,42 @@ DMX.V,District Metals Corp.,TSXV
 DND.TO,Dye & Durham Limited,TSX
 DNG.TO,Dynacor Group Inc.,TSX
 DNO.V,Dinero Ventures Ltd.,TSXV
+DNTE.V,Dante Metals Corp.,TSXV
 DOL.TO,Dollarama Inc.,TSX
 DOO.TO,BRP Inc.,TSX
 DOS.V,Dios Exploration Inc.,TSXV
+DPAY-V.TO,Dynamic Premium Yield PLUS Fund,TSX
+DPAY.TO,Dynamic Premium Yield PLUS Fund,TSX
 DPF.V,Dr. Phone Fix Canada Corporation,TSXV
 DPM.TO,DPM Metals Inc.,TSX
 DR.TO,Medical Facilities Corporation,TSX
 DRAM.TO,Global X Artificial Intelligence Memory Index ETF,TSX
 DRAX-P.V,Draxos Capital Corp.,TSXV
-DRCU.TO,Desjardins RI Active Canadian Bond - Net-Zero Emissions Pathway ETF,TSX
-DRFC.TO,Desjardins RI Canada Multifactor - Net-Zero Emissions Pathway ETF,TSX
-DRFD.TO,DesjardinsRIDeveloped ex-USAex-Canada Multifactor-Net-ZeroEmissionsPathwayETF,TSX
-DRFE.TO,Desjardins RI Emerging Markets Multifactor - Net-Zero Emissions Pathway ETF,TSX
+DRCU.TO,Desjardins RI Active Canadian Bond ETF,TSX
+DRFC.TO,Desjardins RI Multifactor Canadian Equity ETF,TSX
+DRFD.TO,Desjardins RI Multifactor International Equity ETF,TSX
+DRFE.TO,Desjardins RI Multifactor Emerging Markets Equity ETF,TSX
 DRFG.TO,Desjardins RI Global Multifactor - Fossil Fuel Reserves Free ETF,TSX
-DRFU.TO,Desjardins RI USA Multifactor - Net-Zero Emissions Pathway ETF,TSX
+DRFU.TO,Desjardins RI Multifactor American Equity ETF,TSX
 DRM.TO,DREAM Unlimited Corp.,TSX
-DRMC.TO,Desjardins RI Canada - Net-Zero Emissions Pathway ETF,TSX
-DRMD.TO,Desjardins RI Developed ex-USA ex-Canada - Net-Zero Emissions Pathway ETF,TSX
-DRME.TO,Desjardins RI Emerging Markets - Net-Zero Emissions Pathway ETF,TSX
-DRMU.TO,Desjardins RI USA - Net-Zero Emissions Pathway ETF,TSX
+DRMC.TO,Desjardins RI Canadian Equity ETF,TSX
+DRMD.TO,Desjardins RI International Equity ETF,TSX
+DRME.TO,Desjardins RI Emerging Markets Equity ETF,TSX
+DRMU.TO,Desjardins RI American Equity ETF,TSX
 DRT.TO,DIRTT Environmental Solutions Ltd.,TSX
 DRX.TO,ADF Group Inc.,TSX
 DRY.V,Dryden Gold Corp.,TSXV
 DS.TO,Dividend Select 15 Corp.,TSX
+DSAM.TO,Dynamic Systematic U.S. Equity ETF,TSX
+DSCA.TO,Dynamic Systematic Canadian Equity ETF,TSX
 DSG.TO,Descartes Systems Group Inc. (The),TSX
+DSIT.TO,Dynamic Systematic International Equity ETF,TSX
 DSV.TO,Discovery Mining Ltd.,TSX
 DSY.V,Destiny Media Technologies Inc.,TSXV
 DTEA.V,DAVIDsTEA Inc.,TSXV
 DTOL.TO,D2L Inc.,TSX
 DTWO.V,D2 Lithium Corp.,TSXV
+DUHY.TO,Desjardins US High Yield Bond Index ETF,TSX
 DUIG.TO,Desjardins US Investment Grade Corporate Bond Index ETF,TSX
 DWS.V,Diamond Estates Wines & Spirits Inc.,TSXV
 DXAU.TO,Dynamic Active Global Gold ETF,TSX
@@ -960,7 +988,9 @@ EAM.V,East Africa Metals Inc.,TSXV
 EARN.TO,Evolve Active Global Fixed Income Fund,TSX
 EASY.TO,Evolve All-in-One UltraYield ETF,TSX
 EAU.V,Engineer Gold Mines Ltd.,TSXV
+EBAL.TO,Evolve Balanced Dividend ETF Portfolio,TSX
 EBCD-P.V,Eureka Capital Corp.,TSXV
+EBHI.TO,Ninepoint Enhanced U.S. Banks HighShares ETF,TSX
 EBIT.TO,Evolve Bitcoin ETF,TSX
 EBM.V,Eastwood Bio-Medical Canada Inc.,TSXV
 EBNK-B.TO,Evolve European Banks Enhanced Yield ETF,TSX
@@ -986,14 +1016,15 @@ EDR.TO,Endeavour Silver Corp.,TSX
 EDT.TO,Spectral Medical Inc.,TSX
 EDV.TO,Endeavour Mining plc,TSX
 EDY.V,Eddy Smart Home Solutions Ltd.,TSXV
+EEQT.TO,Evolve All-Equity Dividend ETF Portfolio,TSX
 EESH-P.V,Aneesh Capital Corp.,TSXV
 EFF.V,1844 Resources Inc.,TSXV
 EFN.TO,Element Fleet Management Corp.,TSX
 EFR.TO,Energy Fuels Inc.,TSX
 EFX.TO,Enerflex Ltd.,TSX
+EGHI.TO,Ninepoint Global All-in-One HighShares ETF,TSX
 EGIF.TO,Exemplar Growth and Income Fund,TSX
 EGLT.V,EGL Technology Inc.,TSXV
-EGLX.TO,Enthusiast Gaming Holdings Inc.,TSX
 EGM.V,Engold Mines Ltd.,TSXV
 EGR.V,EGR Exploration Ltd.,TSXV
 EHE-B.TO,CI Europe Hedged Equity Index ETF,TSX
@@ -1041,12 +1072,14 @@ ENS.TO,E Split Corp.,TSX
 ENW.V,EnWave Corporation,TSXV
 EOG.V,Eco (Atlantic) Oil & Gas Ltd.,TSXV
 EOX.V,Euromax Resources Ltd.,TSXV
+EPHI.TO,Ninepoint Enhanced Global Commodity Producers HighShares ETF,TSX
 EPL.V,Eagle Plains Resources Ltd.,TSXV
 EPRX.TO,Eupraxia Pharmaceuticals Inc.,TSX
 EQ.V,EQ Inc.,TSXV
 EQB.TO,EQB Inc.,TSX
 EQCC.TO,Global X All-Equity Asset Allocation Covered Call ETF,TSX
 EQCL.TO,Global X Enhanced All-Equity Asset Allocation Covered Call ETF,TSX
+EQHI.TO,Ninepoint Enhanced Global Technology HighShares ETF,TSX
 EQL.TO,CI Invesco S&P 500 Equal Weight Index ETF,TSX
 EQLI.TO,Invesco S&P 500 Equal Weight Income Advantage ETF,TSX
 EQLT.TO,CI S&P/TSX 60 Equal Weight Index ETF,TSX
@@ -1057,6 +1090,7 @@ ERA.V,Elcora Advanced Materials Corp.,TSXV
 ERD.TO,Erdene Resource Development Corporation,TSX
 ERDA.V,Erda Resource Opportunities Inc.,TSXV
 ERO.TO,Ero Copper Corp.,TSX
+ERXY.V,Eryxion Resources Corp.,TSXV
 ESAF.V,Syntholene Energy Corp.,TSXV
 ESBL.V,Eshbal Functional Food Inc.,TSXV
 ESG.TO,CI S&P 500 ESG Index ETF,TSX
@@ -1094,6 +1128,7 @@ ETL.V,E3 Lithium Ltd.,TSXV
 ETP.TO,First Trust Global Risk Managed Income Index ETF,TSX
 ETSX.TO,Evolve S&P/TSX 60 Enhanced Yield Fund,TSX
 EU.V,Encore Energy Corp.,TSXV
+EUHI.TO,Ninepoint Enhanced Canadian Utilities HighShares ETF,TSX
 EVER.V,Evergold Corp.,TSXV
 EVGN.V,Evergen Infrastructure Corp.,TSXV
 EVI.V,Eastport Critical Metals Corp.,TSXV
@@ -1226,7 +1261,7 @@ FOBI.V,Fobi AI Inc.,TSXV
 FONC-P.V,Florence One Capital Inc.,TSXV
 FOR.V,Fortune Bay Corp.,TSXV
 FORA.TO,VerticalScope Holdings Inc.,TSX
-FORT.V,Fort Technology Inc.,TSXV
+FORU.TO,ForAll Core & More U.S. Equity Index ETF,TSX
 FOXT.V,Fox Tungsten Ltd.,TSXV
 FP.V,FP Newspapers Inc.,TSXV
 FPC.V,Falco Resources Ltd.,TSXV
@@ -1237,6 +1272,7 @@ FRAS-P.V,Fraser Big Sky Capital Corp.,TSXV
 FRED.V,Fredonia Mining Inc.,TSXV
 FREQ.V,Frequency Exchange Corp.,TSXV
 FRI.V,Freeport Resources Inc.,TSXV
+FRLX.V,FeralX Systems Inc.,TSXV
 FRNT.V,FRNT Financial Inc.,TSXV
 FROG.V,Bullfrog Gold Corporation,TSXV
 FRSH.V,The Fresh Factory B.C. Ltd.,TSXV
@@ -1256,6 +1292,7 @@ FTHI.TO,Fidelity Tactical High Income Fund,TSX
 FTJ.V,Fort St. James Nickel Corp.,TSXV
 FTLS.TO,First Trust Long/Short Equity ETF,TSX
 FTN.TO,Financial 15 Split Corp.,TSX
+FTNT.TO,Fortinet CDR (CAD Hedged),TSX
 FTRC.V,The FUTR Corporation,TSXV
 FTS.TO,Fortis Inc.,TSX
 FTT.TO,Finning International Inc.,TSX
@@ -1270,10 +1307,10 @@ FUU.V,F3 Uranium Corp.,TSXV
 FVI.TO,Fortuna Mining Corp.,TSX
 FVL.TO,Freegold Limited,TSX
 FWTC.V,Forward Water Technologies Corp.,TSXV
-FWZ.V,Fireweed Metals Corp.,TSXV
+FWZ.TO,Fireweed Metals Corp.,TSX
 FXM.TO,CI Morningstar Canada Value Index ETF,TSX
 FYL.V,Finlay Minerals Ltd.,TSXV
-GAL.V,Galantas Gold Corporation,TSXV
+GAL.TO,Galantas Gold Corporation,TSX
 GAMA.V,Gamma Resources Ltd.,TSXV
 GASD.TO,SavvyShort Geared Natural Gas ETF,TSX
 GASU.TO,SavvyLong Geared Natural Gas ETF,TSX
@@ -1374,6 +1411,7 @@ GOK.V,GINSMS Inc.,TSXV
 GOLD.TO,GoldMining Inc.,TSX
 GOOD.V,Good Gamer Entertainment Inc.,TSXV
 GOOG.TO,Alphabet CDR (CAD Hedged),TSX
+GOOP.TO,Global X Alphabet PowerStock ETF,TSX
 GOOS.TO,Canada Goose Holdings Inc.,TSX
 GORO.V,Goldgroup Mining Inc.,TSXV
 GOST-P.V,Georgia Street Capital Corp.,TSXV
@@ -1394,7 +1432,7 @@ GRCC.TO,Global X Growth Asset Allocation Covered Call ETF,TSX
 GRD.V,Grounded Lithium Corp.,TSXV
 GRDM.V,Grid Metals Corp.,TSXV
 GRF.V,Green Rise Foods Inc.,TSXV
-GRG.V,Golden Arrow Resources Corporation,TSXV
+GRG.V,GRG Resources Corp.,TSXV
 GRGD.TO,Groupe Dynamite Inc.,TSX
 GRI.V,Galore Resources Inc.,TSXV
 GRID.TO,Tantalus Systems Holding Inc.,TSX
@@ -1404,7 +1442,6 @@ GRN.TO,Greenlane Renewables Inc.,TSX
 GRO.TO,Franklin Growth ETF Portfolio,TSX
 GRSL.V,GR Silver Mining Ltd.,TSXV
 GRT-UN.TO,Granite Real Estate Investment Trust,TSX
-GRVA-P.V,Grosvenor CPC I Inc.,TSXV
 GRZ.V,Gold Reserve Ltd.,TSXV
 GS.TO,Goldman Sachs CDR (CAD Hedged),TSX
 GSD.V,Devonian Health Group Inc.,TSXV
@@ -1432,7 +1469,6 @@ GVR.V,Grosvenor Resource Corporation,TSXV
 GWM.V,Galway Metals Inc.,TSXV
 GWO.TO,Great-West Lifeco Inc.,TSX
 GX.V,Guardian Exploration Inc.,TSXV
-GXY-P.V,Galaxy Ventures Inc.,TSXV
 GZD.V,Grizzly Discoveries Inc.,TSXV
 H.TO,Hydro One Limited,TSX
 HAB.TO,Global X Active Corporate Bond ETF,TSX
@@ -1508,7 +1544,6 @@ HHL-B.TO,Harvest Healthcare Leaders Income ETF,TSX
 HHL.TO,Harvest Healthcare Leaders Income ETF,TSX
 HHLE.TO,Harvest Healthcare Leaders Enhanced Income ETF,TSX
 HI.V,Highland Copper Company Inc.,TSXV
-HIDE.V,Hydaway Digital Corp.,TSXV
 HIG.TO,Brompton Global Healthcare Income & Growth ETF,TSX
 HIND.TO,Harvest Industrial Leaders Income ETF,TSX
 HISU-V.TO,US High Interest Savings Account Fund,TSX
@@ -1516,7 +1551,6 @@ HITI.V,High Tide Inc.,TSXV
 HIVE.TO,HIVE Digital Technologies Ltd.,TSX
 HLF.TO,High Liner Foods Incorporated,TSX
 HLIF.TO,Harvest Canadian Dividend Leaders Income ETF,TSX
-HLIT.TO,Global X Lithium Producers Index ETF,TSX
 HLPR.TO,Global X Laddered Canadian Preferred Share Index Corporate Class ETF,TSX
 HLS.TO,HLS Therapeutics Inc.,TSX
 HLU.V,Homeland Uranium Corp.,TSXV
@@ -1535,7 +1569,6 @@ HO-P.V,H2 Ventures 1 Inc.,TSXV
 HOD.TO,BetaPro Crude Oil Inverse Leveraged Daily Bear ETF,TSX
 HODY.TO,Harvest Robinhood Enhanced High Income Shares ETF,TSX
 HOH.V,High Arctic Overseas Holdings Corp.,TSXV
-HOM-UN.TO,BSR Real Estate Investment Trust,TSX
 HON.TO,Honeywell Technologies CDR (CAD Hedged),TSX
 HONA.TO,Honeywell Aerospace CDR (CAD Hedged),TSX
 HONE.TO,Harvest All-In-One High Income Shares ETF,TSX
@@ -1572,7 +1605,6 @@ HUG.TO,Global X Gold ETF,TSX
 HULC.TO,Global X US Large Cap Index Corporate Class ETF,TSX
 HUM.TO,Hamilton U.S. Mid-Cap Financials ETF,TSX
 HUN.TO,Global X Natural Gas ETF,TSX
-HURA.TO,Global X Uranium Index ETF,TSX
 HUT.TO,Hut 8 Corp.,TSX
 HUTE.TO,Harvest Utilities Leaders Enhanced Income ETF,TSX
 HUTL.TO,Harvest Utilities Leaders Income ETF,TSX
@@ -1582,7 +1614,6 @@ HVG.V,Harvest Gold Corp.,TSXV
 HVOI.TO,Harvest Low Volatility Canadian Equity Income ETF,TSX
 HVOL.TO,Harvest Low Volatility Canadian Equity ETF,TSX
 HWO.TO,High Arctic Energy Services Inc.,TSX
-HWX.TO,Headwater Exploration Inc.,TSX
 HWY.V,Highway 50 Gold Corp.,TSXV
 HXCN.TO,Global X S&P/TSX Capped Composite Index Corporate Class ETF,TSX
 HXDM.TO,Global X Intl Developed Markets Equity Index Corporate Class ETF,TSX
@@ -1694,7 +1725,6 @@ ITR.V,Integra Resources Corp.,TSXV
 IUAE.TO,CI S&P US Dividend Aristocrats ESG Index ETF,TSX
 IUMF.TO,CI Invesco Russell 1000 Multifactor Index ETF,TSX
 IVN.TO,Ivanhoe Mines Ltd.,TSX
-IVQ.TO,Invesque Inc.,TSX
 IVS.V,Inventus Mining Corp.,TSXV
 IVX.V,Inventronics Limited,TSXV
 IWEB.TO,IA Wealth Enhanced Bond Pool,TSX
@@ -1737,8 +1767,8 @@ JTC.V,Jemtec Inc.,TSXV
 JTWO.V,J2 Metals Inc.,TSXV
 JUGR.V,Juggernaut Exploration Ltd.,TSXV
 JUN-A.V,Juno International Corporation,TSXV
+JUNO.V,Juno Industries Ltd.,TSXV
 JVR-P.V,JVR Ventures Inc.,TSXV
-JWEL.TO,Jamieson Wellness Inc.,TSX
 JZR.V,JZR Gold Inc.,TSXV
 K.TO,Kinross Gold Corporation,TSX
 KALM-P.V,Kalma Capital Corp.,TSXV
@@ -1749,7 +1779,6 @@ KBRA.V,Kubera Gold Corp.,TSXV
 KC.V,Kutcho Copper Corp.,TSXV
 KCC.V,Kincora Copper Limited,TSXV
 KCP.V,King Copper Discovery Corp.,TSXV
-KDA.V,KDA Group Inc.,TSXV
 KDK.V,Kodiak Copper Corp.,TSXV
 KDOZ.V,Kidoz Inc.,TSXV
 KDSX.V,Kadestone Capital Corp.,TSXV
@@ -1757,6 +1786,7 @@ KEEK.V,KEEK Social Inc.,TSXV
 KEEL.TO,Keel Infrastructure Corp.,TSX
 KEI.TO,Kolibri Global Energy Inc.,TSX
 KEL.TO,Kelt Exploration Ltd.,TSX
+KEON.V,Keon Capital Inc.,TSXV
 KEY.TO,Keyera Corp.,TSX
 KFR.V,Kingfisher Metals Corp.,TSXV
 KG.V,Klondike Gold Corp.,TSXV
@@ -1764,6 +1794,7 @@ KGC.V,Kestrel Gold Inc.,TSXV
 KGHI.TO,Ninepoint Kinross Gold HighShares ETF,TSX
 KGS.V,Kingman Minerals Ltd.,TSXV
 KIB.V,Kiboko Gold Inc.,TSXV
+KIC.V,Kichona Minerals Inc.,TSXV
 KILO-B.TO,Purpose Gold Bullion Fund,TSX
 KILO.TO,Purpose Gold Bullion Fund,TSX
 KIP.V,Kiplin Metals Inc.,TSXV
@@ -1807,7 +1838,6 @@ LALI.V,Latam Lithium Corp.,TSXV
 LAM.TO,Laramide Resources Ltd.,TSX
 LAR.TO,Lithium Argentina AG,TSX
 LAS-A.TO,Lassonde Industries Inc.,TSX
-LB.TO,Laurentian Bank of Canada,TSX
 LBIT.TO,Evolve Levered Bitcoin ETF,TSX
 LBNK.V,LithiumBank Resources Corp.,TSXV
 LBS.TO,Life & Banc Split Corp.,TSX
@@ -1840,6 +1870,8 @@ LIO.V,Lion One Metals Limited,TSXV
 LIT.V,Argentina Lithium & Energy Corp.,TSXV
 LITH.V,Lithium Chile Inc.,TSXV
 LITT.V,Futuregen Industries Corp.,TSXV
+LITX.TO,Global X Lithium & Battery Tech Index ETF,TSX
+LIXX.V,Lithium X2 Mining Inc.,TSXV
 LLHE.TO,Harvest Eli Lilly Enhanced High Income Shares ETF,TSX
 LLY.TO,Eli Lilly CDR (CAD Hedged),TSX
 LLYH.TO,Harvest Eli Lilly High Income Shares ETF,TSX
@@ -1867,6 +1899,7 @@ LSL.V,LSL Pharma Group Inc.,TSXV
 LSPD.TO,Lightspeed Commerce Inc.,TSX
 LSTR.V,Lodestar Metals Corp.,TSXV
 LTC.V,Lotus Creek Exploration Inc.,TSXV
+LTCE.TO,Lysander-Triasima Canadian Equity Fund,TSX
 LTH.V,Lithium Ionic Corp.,TSXV
 LTNG.V,Lightning Resource Corp.,TSXV
 LTV.V,LeoNovus Inc.,TSXV
@@ -1876,8 +1909,10 @@ LUCA.V,Luca Mining Corp.,TSXV
 LUG.TO,Lundin Gold Inc.,TSX
 LUKA-P.V,Luka Capital Corp.,TSXV
 LULU.TO,lululemon CDR (CAD Hedged),TSX
+LUME.TO,Lumentum CDR (CAD Hedged),TSX
 LUN.TO,Lundin Mining Corporation,TSX
 LUNR.TO,LunR Royalties Corp.,TSX
+LUNX.V,Lunex Metals Corp.,TSXV
 LUXR.V,Luxor Metals Ltd.,TSXV
 LVG.V,Lake Victoria Gold Ltd.,TSXV
 LVMH.TO,LVMH CDR (CAD Hedged),TSX
@@ -1913,6 +1948,7 @@ MAU.TO,Montage Gold Corp.,TSX
 MAUG.TO,Mackenzie US All Cap Growth ETF,TSX
 MAUV.TO,Mackenzie US Value ETF,TSX
 MAX.V,MAX Resource Corp.,TSXV
+MAXQ.TO,Maritime Launch Services Inc.,TSX
 MBAL.TO,Mackenzie Balanced Allocation ETF,TSX
 MBAP.TO,Manulife Balanced ETF Portfolio,TSX
 MBND.TO,Manulife All-Fixed Income ETF Portfolio,TSX
@@ -1949,7 +1985,6 @@ MDNA.TO,Medicenna Therapeutics Corp.,TSX
 MDP.TO,Medexus Pharmaceuticals Inc.,TSX
 MDX.V,MedX Health Corp.,TSXV
 MEDX.TO,Global X Equal Weight Global Healthcare Index ETF,TSX
-MEED-P.V,Meed Growth Corp.,TSXV
 MEGO-P.V,Amego Capital Corp.,TSXV
 MEK.V,Metals Creek Resources Corp.,TSXV
 MEME-B.TO,Manulife Multifactor Emerging Markets Index ETF,TSX
@@ -1978,6 +2013,7 @@ MGDV.TO,Mackenzie Global Dividend ETF,TSX
 MGEG.TO,Mackenzie Global Equity & Gold Overlay ETF,TSX
 MGFI.TO,Middlefield Global Multi-Sector Fixed Income Fund,TSX
 MGG.V,Minaurum Silver Inc.,TSXV
+MGLO.TO,Manulife Global Growth Fund,TSX
 MGM.V,Maple Gold Mines Ltd.,TSXV
 MGMA.V,Magma Silver Corp.,TSXV
 MGQE.TO,Mackenzie GQE Global Equity ETF,TSX
@@ -1986,6 +2022,7 @@ MGRW.TO,Mackenzie Growth Allocation ETF,TSX
 MHC-UN.TO,Flagship Communities Real Estate Investment Trust,TSX
 MHCD.TO,Middlefield Healthcare Dividend ETF,TSX
 MHUB.V,Minehub Technologies Inc.,TSXV
+MIA.V,Mista Resources Inc.,TSXV
 MID-UN.TO,MINT Income Fund,TSX
 MIDB-B.TO,Evolve Enhanced Yield Mid Term Bond Fund,TSX
 MIDB.TO,Evolve Enhanced Yield Mid Term Bond Fund,TSX
@@ -1998,7 +2035,6 @@ MINT-B.TO,Manulife Multifactor Developed International Index ETF,TSX
 MINT.TO,Manulife Multifactor Developed International Index ETF,TSX
 MIPC.TO,Middlefield Income Plus Class,TSX
 MIQE.TO,Mackenzie GQE International Equity ETF,TSX
-MIR.V,MedMira Inc.,TSXV
 MIVG.TO,Mackenzie Ivy Global Equity ETF,TSX
 MIVO.V,Miivo AI Inc,TSXV
 MIX.TO,Hamilton Enhanced Mixed Asset Allocation ETF,TSX
@@ -2020,6 +2056,7 @@ MMDC.TO,Mackenzie Modus Canadian High Dividend Yield ETF,TSX
 MMDF.TO,Mackenzie Modus Defensive Tilt ETF,TSX
 MMDU.TO,Mackenzie Modus US High Dividend Yield ETF,TSX
 MMEA.TO,Mackenzie Modus International Equity ETF,TSX
+MMEM.TO,Mackenzie Modus Emerging Markets Equity ETF,TSX
 MMET.V,Miata Metals Corp.,TSXV
 MMG.V,Metallic Minerals Corp.,TSXV
 MMGL.TO,Mackenzie Modus Global Equity ETF,TSX
@@ -2044,7 +2081,6 @@ MOGL.V,Mogul Mountain Ventures Corporation,TSXV
 MOLY.TO,Greenland Resources Inc.,TSX
 MON.V,Montero Mining and Exploration Ltd.,TSXV
 MONA-P.V,Monarch West Ventures Inc.,TSXV
-MONY-P.V,Harmony Acquisitions Corp.,TSXV
 MOO.V,Moon River Moly Ltd.,TSXV
 MOON.V,Blue Moon Metals Inc.,TSXV
 MORE.TO,Mackenzie Core Resources ETF,TSX
@@ -2089,6 +2125,7 @@ MSTZ.TO,SavvyShort (-2X) MSTR ETF,TSX
 MSV.TO,Minco Silver Corporation,TSX
 MT.V,M3 Metals Corp.,TSXV
 MTA.V,Metalla Royalty & Streaming Ltd.,TSXV
+MTAU.V,Monteoro Minerals Ltd.,TSXV
 MTBA.TO,Mackenzie Target 2027 North American IG Corporate Bond ETF,TSX
 MTBB.TO,Mackenzie Target 2029 North American IG Corporate Bond ETF,TSX
 MTEK.TO,Metatek-Group Ltd.,TSX
@@ -2121,7 +2158,9 @@ MX.TO,Methanex Corporation,TSX
 MXG.TO,Maxim Power Corp.,TSX
 MYID.V,Reklaim Ltd.,TSXV
 NA.TO,National Bank of Canada,TSX
+NACM.V,North Atlantic Critical Metals Corp.,TSXV
 NACO.TO,Ninepoint Alternative Credit Opportunities Fund,TSX
+NAGF.TO,Ninepoint American Growth Fund,TSX
 NAIA.V,naia Relief Inc.,TSXV
 NALT.TO,NBI Liquid Alternatives ETF,TSX
 NAM.V,New Age Metals Inc.,TSXV
@@ -2129,7 +2168,7 @@ NANO.TO,Nano One Materials Corp.,TSX
 NAP.V,Napoleon Resources Inc.,TSXV
 NAQ-P.V,Navigator Acquisition Corp.,TSXV
 NAR.V,North Arrow Minerals Inc.,TSXV
-NAU.V,Nevgold Corp.,TSXV
+NAU.TO,NevGold Corp.,TSX
 NAV.V,NAVCO Pharmaceuticals Inc.,TSXV
 NBAL.TO,Ninepoint Balanced+ Fund,TSX
 NBBX.TO,NBI Canadian Bond Index Fund,TSX
@@ -2139,6 +2178,7 @@ NBCX.TO,NBI Canadian Equity Index Fund,TSX
 NBEM.TO,NBI Diversified Emerging Markets Equity Fund,TSX
 NBGE.TO,NBI Global Equity Fund,TSX
 NBIE.TO,NBI International Equity Fund,TSX
+NBIS.TO,Nebius Group CDR (CAD Hedged),TSX
 NBIV.TO,NBI International Value Fund,TSX
 NBIX.TO,NBI International Equity Index Fund,TSX
 NBLC.V,Nobel Resources Corp.,TSXV
@@ -2161,10 +2201,14 @@ NCX.V,NorthIsle Copper and Gold Inc.,TSXV
 NDA.V,Neptune Digital Assets Corp.,TSXV
 NDIV.TO,NBI Canadian Dividend Income ETF,TSX
 NDM.TO,Northern Dynasty Minerals Ltd.,TSX
+NEBP.TO,NEI Balanced ETF Portfolio,TSX
+NECP.TO,NEI Conservative Income ETF Portfolio,TSX
 NED.V,New Destiny Mining Corp.,TSXV
 NEE.TO,NextEra Energy CDR (CAD Hedged),TSX
+NEGP.TO,NEI Growth ETF Portfolio,TSX
 NEO.TO,Neo Performance Materials Inc.,TSX
 NEQT.TO,NBI Equity ETF Portfolio,TSX
+NESB.TO,NEI Global Short-Term Bond Fund,TSX
 NET-UN.V,Canadian Net Real Estate Investment Trust,TSXV
 NEV.V,Nevada Sunrise Metals Corporation,TSXV
 NEXE.V,Nexe Innovations Inc.,TSXV
@@ -2175,7 +2219,7 @@ NFGC.TO,New Found Gold Corp.,TSX
 NFI.TO,NFI Group Inc.,TSX
 NFLX.TO,Netflix CDR (CAD Hedged),TSX
 NFLY.TO,Harvest Netflix Enhanced High Income Shares ETF,TSX
-NG.TO,NovaGold Resources Inc.,TSX
+NFTR.V,NFTR Technologies Inc.,TSXV
 NGC.V,Northern Graphite Corporation,TSXV
 NGEX.TO,NGEx Minerals Ltd.,TSX
 NGMD.V,Nugen Medical Devices Inc.,TSXV
@@ -2187,7 +2231,6 @@ NICC.TO,NBI SmartData International Equity Covered Call Fund,TSX
 NICE.V,Ni-Co Energy Inc.,TSXV
 NICN.V,NICAN Limited,TSXV
 NICU.TO,Magna Mining Inc.,TSX
-NILI.V,Surge Battery Metals Inc.,TSXV
 NIM.V,Nicola Mining Inc.,TSXV
 NINT.TO,NBI Active International Equity ETF,TSX
 NINV.TO,NBI Innovators Fund,TSX
@@ -2207,6 +2250,7 @@ NMGR.TO,Meritage Tactical ETF Growth Portfolio,TSX
 NMI.V,Namibia Critical Metals Inc.,TSXV
 NMMO.TO,Meritage Tactical ETF Moderate Portfolio,TSX
 NMNG.TO,Ninepoint Mining Evolution Fund,TSX
+NMRK.V,Northmark Metals Corp.,TSXV
 NNRG.TO,Ninepoint Energy Fund,TSX
 NNX.V,Nickel North Exploration Corp.,TSXV
 NOA.TO,North American Construction Group Ltd.,TSX
@@ -2249,13 +2293,15 @@ NSDI.TO,NBI SmartData International Equity Fund,TSX
 NSDU.TO,NBI SmartData U.S. Equity Fund,TSX
 NSE.V,New Stratus Energy Inc.,TSXV
 NSGE.TO,NBI Sustainable Global Equity ETF,TSX
+NSKY.V,North Sky Metals Corp.,TSXV
+NSR.V,North Shield Minerals Ltd.,TSXV
 NSSB.TO,NBI Sustainable Canadian Short Term Bond ETF,TSX
 NSTL.TO,Nestlé CDR (CAD Hedged),TSX
+NSTR.TO,"NorthStar Earth & Space Enterprises, Inc.",TSX
 NSU.V,North Shore Uranium Ltd.,TSXV
 NSUY.TO,NBI SmartData Enhanced Yield U.S. Equity Fund,TSX
 NTB.V,New Tymbal Resources Ltd.,TSXV
 NTE.V,Network Media Group Inc.,TSXV
-NTGA.TO,NBI Target 2026 Investment Grade Bond Fund,TSX
 NTGB.TO,NBI Target 2027 Investment Grade Bond Fund,TSX
 NTGC.TO,NBI Target 2028 Investment Grade Bond Fund,TSX
 NTGD.TO,NBI Target 2029 Investment Grade Bond Fund,TSX
@@ -2277,6 +2323,7 @@ NUST.TO,NBI Ultra Short-Term Fixed Income Fund,TSX
 NVDA.TO,Nvidia CDR (CAD Hedged),TSX
 NVDD.TO,SavvyShort (-2X) NVDA ETF,TSX
 NVDH.TO,Harvest NVIDIA High Income Shares ETF,TSX
+NVDP.TO,Global X NVIDIA PowerStock ETF,TSX
 NVDU.TO,SavvyLong (2X) NVDA ETF,TSX
 NVHE.TO,Harvest NVIDIA Enhanced High Income Shares ETF,TSX
 NVHI.TO,Ninepoint NVIDIA HighShares ETF,TSX
@@ -2344,15 +2391,13 @@ OR.TO,OR Royalties Inc.,TSX
 ORAC.TO,Oracle CDR (CAD Hedged),TSX
 ORBU.TO,SavvyLong (2X) SpaceX ETF,TSX
 ORBX.TO,Global X Space Tech Index ETF,TSX
-ORC-A.V,Orca Energy Group Inc.,TSXV
-ORC-B.V,Orca Energy Group Inc.,TSXV
 ORCL.V,Oracle Commodity Holding Corp.,TSXV
 ORCY.TO,Harvest Oracle Enhanced High Income Shares ETF,TSX
 ORE.TO,Orezone Gold Corporation,TSX
 ORIO.TO,Orion Digital Corp.,TSX
 ORS.V,Orestone Mining Corp.,TSXV
 ORV.TO,Orvana Minerals Corp.,TSX
-OSM.V,Osiris One Metals Ltd.,TSXV
+OSM.V,Osiris Copper Corp.,TSXV
 OTC.V,Ocumetics Technology Corp.,TSXV
 OTEX.TO,Open Text Corporation,TSX
 OTMC.V,Oreterra Metals Corp.,TSXV
@@ -2366,6 +2411,7 @@ PA.V,Palamina Corp.,TSXV
 PAAS.TO,Pan American Silver Corp.,TSX
 PABF.TO,Purpose Active Balanced Fund,TSX
 PACF.TO,Purpose Active Conservative Fund,TSX
+PAEF.TO,Purpose Active Equity Fund,TSX
 PAGF.TO,Purpose Active Growth Fund,TSX
 PAIN.V,Vector Science and Therapeutics Corp.,TSXV
 PALI.V,Palisades Goldcorp Ltd.,TSXV
@@ -2373,12 +2419,14 @@ PALS.V,Paragon Advanced Labs Inc.,TSXV
 PANW.TO,Palo Alto Networks CDR (CAD Hedged),TSX
 PAT.V,Patterson Metals Corp.,TSXV
 PAVE.TO,Global X U.S. Infrastructure Development Index ETF,TSX
+PAYB.TO,Brompton Financials HighPay ETF,TSX
 PAYF.TO,Purpose Enhanced Premium Yield Fund,TSX
 PAYG.TO,Brompton Global Equity HighPay ETF,TSX
 PAYI.TO,Brompton Utilities & Infrastructure HighPay ETF,TSX
 PAYL.TO,Global X Long-Term Government Bond Premium Yield ETF,TSX
 PAYM.TO,Global X Mid-Term Government Bond Premium Yield ETF,TSX
 PAYS.TO,Global X Short-Term Government Bond Premium Yield ETF,TSX
+PAYT.TO,Brompton Technology HighPay ETF,TSX
 PAYU.TO,Brompton U.S. Equity HighPay ETF,TSX
 PBAL.TO,PIMCO Managed Balanced Portfolio,TSX
 PBD.TO,Purpose Total Return Bond Fund,TSX
@@ -2390,6 +2438,7 @@ PBM.V,Pacific Bay Minerals Ltd.,TSXV
 PBY.TO,Lysander-Canso Credit Income ActivETF,TSX
 PCA.TO,Phoenix Metals Corp.,TSX
 PCAA-P.V,PC 1 Corp.,TSXV
+PCD-UN.TO,Next Edge CIA Disciplined Growth Portfolio,TSX
 PCLO.V,Pharmacielo Ltd.,TSXV
 PCON.TO,PIMCO Managed Conservative Bond Pool,TSX
 PCOR.TO,PIMCO Managed Core Bond Pool,TSX
@@ -2466,7 +2515,6 @@ PLSR.V,Pulsar Helium Inc.,TSXV
 PLTE.TO,Harvest Palantir Enhanced High Income Shares ETF,TSX
 PLTR.TO,Palantir CDR (CAD Hedged),TSX
 PLTU.TO,SavvyLong (2X) PLTR ETF,TSX
-PLUR.V,Plurilock Security Inc.,TSXV
 PLXX-P.V,Planet X II Capital Corp.,TSXV
 PLY.V,Playfair Mining Ltd.,TSXV
 PLZ-UN.TO,Plaza Retail REIT,TSX
@@ -2478,7 +2526,6 @@ PMIF.TO,PIMCO Monthly Income Fund (Canada),TSX
 PML.V,Panoro Minerals Ltd.,TSXV
 PMM.TO,Purpose Multi-Strategy Market Neutral Fund,TSX
 PMNT.TO,PIMCO Global Short Maturity Fund (Canada),TSX
-PMX.V,ProAm Explorations Corporation,TSXV
 PMZ-UN.TO,Primaris Real Estate Investment Trust,TSX
 PNC-A.TO,Postmedia Network Canada Corp.,TSX
 PNC-B.TO,Postmedia Network Canada Corp.,TSX
@@ -2486,6 +2533,7 @@ PNE.TO,Pine Cliff Energy Ltd.,TSX
 PNG.V,Kraken Robotics Inc.,TSXV
 PNP.TO,Pinetree Capital Ltd.,TSX
 PNPN.V,Power Metallic Mines Inc.,TSXV
+PNTR.V,Pantera Silver Corp.,TSXV
 POND.V,Pond Technologies Holdings Inc.,TSXV
 POOL.V,Pool Safe Inc.,TSXV
 POU.TO,Paramount Resources Ltd.,TSX
@@ -2494,7 +2542,6 @@ PPL.TO,Pembina Pipeline Corporation,TSX
 PPLN.TO,Global X Equal Weight Canadian Pipelines Index ETF,TSX
 PPM.V,Pacific Imperial Mines Inc.,TSXV
 PPP.V,Prospector Metals Corp.,TSXV
-PPR.TO,Prairie Provident Resources Inc.,TSX
 PPTA.TO,Perpetua Resources Corp.,TSX
 PPX.V,PPX Mining Corp.,TSXV
 PR.TO,Lysander-Slater Preferred Share ActivETF,TSX
@@ -2520,7 +2567,6 @@ PTC.V,Petrox Resources Corp.,TSXV
 PTE.V,Pioneering Technology Corp.,TSXV
 PTEC.V,Principal Technologies Inc.,TSXV
 PTF.V,Pender Growth Fund Inc.,TSXV
-PTFY.V,"Plantify Foods, Inc.",TSXV
 PTM.TO,Platinum Group Metals Ltd.,TSX
 PTU.V,Purepoint Uranium Group Inc.,TSXV
 PTX.V,PTX Metals Inc.,TSXV
@@ -2604,6 +2650,7 @@ QST.V,Questor Technology Inc.,TSXV
 QTLT.TO,Mackenzie US Government Long Bond Index ETF,TSX
 QTRH.TO,Quarterhill Inc.,TSX
 QTWO.V,Q2 Metals Corp.,TSXV
+QTX.V,Quantex Digital Corp.,TSXV
 QUB.TO,Mackenzie U.S. Aggregate Bond Index ETF (CAD-Hedged),TSX
 QUIG.TO,Mackenzie US Investment Grade Corporate Bond Index ETF (CAD-Hedged),TSX
 QURI.V,Quri-Mayu Developments Ltd.,TSXV
@@ -2627,7 +2674,6 @@ RBND.TO,Russell Investments Core Plus Fixed Income ETF,TSX
 RBNK.TO,RBC Canadian Bank Yield Index ETF,TSX
 RBNU.TO,SavvyLong (2X) HOOD ETF,TSX
 RBO.TO,RBC 1-5 Year Laddered Canadian Corporate Bond ETF,TSX
-RBOT.TO,Global X Robotics & AI Index ETF,TSX
 RBY.TO,Rubellite Energy Corp.,TSX
 RBZ.V,Arya Resources Ltd.,TSXV
 RCAN.TO,RBC Canadian Equity ETF,TSX
@@ -2660,7 +2706,6 @@ REKO.V,Reko International Group Inc.,TSXV
 RES.V,Auric Resources Corp.,TSXV
 RET-A.V,Reitmans (Canada) Limited,TSXV
 RET.V,Reitmans (Canada) Limited,TSXV
-REVX.V,Rev Exploration Corp.,TSXV
 REX.V,Orex Minerals Inc.,TSXV
 RFA.TO,RFA Financial Inc.,TSX
 RFX.V,Reeflex Solutions Inc.,TSXV
@@ -2687,6 +2732,7 @@ RIT.TO,CI Canadian REIT ETF,TSX
 RIWI.V,RIWI Corp.,TSXV
 RJX-A.V,RJK Explorations Ltd.,TSXV
 RK.V,Rockhaven Resources Ltd.,TSXV
+RKLB.TO,Rocket Lab CDR (CAD Hedged),TSX
 RKLC.TO,Rocklinc Principled Equity ETF,TSX
 RKR.V,Rokmaster Resources Corp.,TSXV
 RKV.V,Rakovina Therapeutics Inc.,TSXV
@@ -2711,7 +2757,6 @@ ROI.V,Route1 Inc.,TSXV
 ROK.V,ROK Resources Inc.,TSXV
 ROMJ.V,Rubicon Organics Inc.,TSXV
 ROOF.V,Northstar Clean Technologies Inc.,TSXV
-ROOT.TO,Roots Corporation,TSX
 ROS.V,Roscan Gold Corporation,TSXV
 ROSH-P.V,Roshni Capital Inc.,TSXV
 ROSY.TO,Corton Rosenberg Global Macro Fund,TSX
@@ -2777,7 +2822,7 @@ RZL.V,RZOLV Technologies Inc.,TSXV
 S.TO,Sherritt International Corporation,TSX
 SAC-P.V,Savanna Capital Corp.,TSXV
 SAE.V,Sable Resources Ltd.,TSXV
-SAFE.TO,Global X Equal Weight Canadian Insurance Index ETF,TSX
+SAFE.TO,Global X Equal Weight Canadian Life Insurance Index ETF,TSX
 SAG.V,Sterling Metals Corp.,TSXV
 SAGA.V,Saga Metals Corp.,TSXV
 SAGE.V,Sage Potash Corp.,TSXV
@@ -2791,8 +2836,12 @@ SAT.V,Asian Television Network International Ltd.,TSXV
 SATO.V,SATO Technologies Corp.,TSXV
 SAU.TO,St. Augustine Gold and Copper Limited,TSX
 SAWC-P.V,Sayward Capital Corp.,TSXV
+SAY.V,Sparta Capital Ltd.,TSXV
+SBAL.TO,Sun Life Balanced ETF+ Portfolio,TSX
 SBC.TO,Brompton Split Banc Corp.,TSX
+SBGE.TO,SLGI MFS Blended Research Global Equity Fund,TSX
 SBI.TO,Serabi Gold plc,TSX
+SBIE.TO,SLGI MFS Blended Research International Equity Fund,TSX
 SBIO.V,Sabio Holdings Inc.,TSXV
 SBLG.TO,SLGI MFS Blended Research Low Vol Global Fund,TSX
 SBLI.TO,SLGI MFS Blended Research Low Vol International Fund,TSX
@@ -2809,6 +2858,7 @@ SCHW.TO,Charles Schwab CDR (CAD Hedged),TSX
 SCLT.V,Searchlight Resources Inc.,TSXV
 SCMI.V,Selkirk Copper Mines Inc.,TSXV
 SCND.TO,BetaPro -3x S&P/TSX 60 Daily Leveraged Bear Alternative ETF,TSX
+SCNS.TO,Sun Life Conservative ETF+ Portfolio,TSX
 SCOT.V,Scottie Resources Corp.,TSXV
 SCR.TO,Strathcona Resources Ltd.,TSX
 SCY.V,Scandium International Mining Corp.,TSXV
@@ -2821,6 +2871,7 @@ SEC.TO,Senvest Capital Inc.,TSX
 SEGN.V,Seegnal Inc.,TSXV
 SEI.V,Sintana Energy Inc.,TSXV
 SEND.V,Sendero Resources Corp.,TSXV
+SEQT.TO,Sun Life Equity ETF+ Portfolio,TSX
 SERV.V,Elevate Service Group Inc.,TSXV
 SEVA.V,Seva Mining Corp.,TSXV
 SEVN-P.V,Seven Oaks Capital Corp.,TSXV
@@ -2828,6 +2879,7 @@ SF.V,Safi Silver Corp.,TSXV
 SFC.TO,Sagicor Financial Company Ltd.,TSX
 SFD.TO,NXT Energy Solutions Inc.,TSX
 SFI.TO,Solution Financial Inc.,TSX
+SFIX.TO,Sun Life Fixed Income ETF+ Portfolio,TSX
 SFR.V,Sandfire Resources America Inc.,TSXV
 SGC.V,Solstice Gold Corp.,TSXV
 SGD.TO,Snowline Gold Corp.,TSX
@@ -2838,6 +2890,7 @@ SGO.V,Sonoro Gold Corp.,TSXV
 SGQ.V,SouthGobi Resources Ltd,TSXV
 SGR-UN.TO,Slate Grocery REIT,TSX
 SGRD.TO,First Trust Nasdaq® Clean Edge® Smart Grid Infrastructure ETF,TSX
+SGRW.TO,Sun Life Growth ETF+ Portfolio,TSX
 SGU.V,Signature Resources Ltd.,TSXV
 SGY.TO,Surge Energy Inc.,TSX
 SGZ.V,Sego Resources Inc.,TSXV
@@ -2891,19 +2944,22 @@ SMCD-P.V,SCD Capital Corp.,TSXV
 SMCI.TO,Supermicro CDR (CAD Hedged),TSX
 SMD.V,Strategic Metals Ltd.,TSXV
 SME.V,Sama Resources Inc.,TSXV
-SML.V,Southstone Minerals Limited,TSXV
 SMN.V,Sun Summit Minerals Corp.,TSXV
 SMNS.TO,Siemens CDR (CAD Hedged),TSX
+SMP.V,Southern Empire Resources Corp.,TSXV
 SMVP.TO,HAMILTON CHAMPIONS TM U.S. Dividend Index ETF,TSX
 SMY.V,Search Minerals Inc.,TSXV
 SNAG.V,Silver North Resources Ltd.,TSXV
 SNDK.TO,Sandisk CDR (CAD Hedged),TSX
+SNDU.TO,SavvyLong (2X) SanDisk ETF,TSX
+SNDY.TO,Sunday Lake Gold Corp.,TSX
 SNG.V,Silver Range Resources Ltd.,TSXV
+SNOW.TO,Snowflake CDR (CAD Hedged),TSX
 SNV.V,Sonoro Energy Ltd.,TSXV
 SNY.TO,Sanofi CDR (CAD Hedged),TSX
 SOBO.TO,South Bow Corporation,TSX
 SOFY.TO,Harvest SoFi Enhanced High Income Shares ETF,TSX
-SOI.V,Sirios Resources Inc.,TSXV
+SOI.V,Sirios Mining Inc.,TSXV
 SOIL.TO,Saturn Oil & Gas Inc.,TSX
 SOLA.TO,Evolve Solana ETF,TSX
 SOLI-P.V,Solid Impact Investments Corp.,TSXV
@@ -2922,6 +2978,7 @@ SPAR.V,Spartacus Metals Inc.,TSXV
 SPAY.TO,Global X Short-Term U.S. Treasury Premium Yield ETF,TSX
 SPB.TO,Superior Plus Corp.,TSX
 SPC.V,SPC Nickel Corp.,TSXV
+SPCP.TO,Global X SpaceX PowerStock ETF,TSX
 SPCX.TO,SpaceX CDR (CAD Hedged),TSX
 SPD.V,Silver Predator Corp.,TSXV
 SPFD.TO,Mulvihill Enhanced Split Preferred Share ETF,TSX
@@ -2983,6 +3040,7 @@ SUHI.TO,Ninepoint Suncor HighShares ETF,TSX
 SUI.V,Superior Mining International Corporation,TSXV
 SUM.V,Summit Royalties Ltd.,TSXV
 SUN.V,Stardust Solar Energy Inc.,TSXV
+SUNV.V,Sun Valley Minerals Inc.,TSXV
 SURF-UN.V,Starlight U.S. Residential Fund (Multi-Family) Investment LP,TSXV
 SURG.V,Surge Copper Corp.,TSXV
 SVA.TO,Sernova Biotherapeutics Inc.,TSX
@@ -3012,13 +3070,13 @@ SYLD.TO,Purpose Strategic Yield Fund,TSX
 SYZ.TO,Sylogist Ltd.,TSX
 T.TO,TELUS Corporation,TSX
 TA.TO,TransAlta Corporation,TSX
+TAG.V,TruSilver Metals Corp.,TSXV
 TAJ.V,Tajiri Resources Corp.,TSXV
 TAL.TO,PetroTal Corp.,TSX
 TALA.TO,Talamore Mining Corp.,TSX
 TAO.V,TAG Oil Ltd.,TSXV
 TAU.V,Thesis Gold & Silver Inc.,TSXV
 TBAL.TO,TD Balanced ETF Portfolio,TSX
-TBCF.TO,TD Target 2026 Investment Grade Bond ETF,TSX
 TBCG.TO,TD Target 2027 Investment Grade Bond ETF,TSX
 TBCH.TO,TD Target 2028 Investment Grade Bond ETF,TSX
 TBCI.TO,TD Target 2029 Investment Grade Bond ETF,TSX
@@ -3029,9 +3087,10 @@ TBIX.V,TrustBIX Inc.,TSXV
 TBK.V,Trailbreaker Resources Ltd.,TSXV
 TBL.TO,Taiga Building Products Ltd.,TSX
 TBLL.V,Tombill Mines Limited,TSXV
-TBLZ-P.V,Trail Blazer Capital Corp.,TSXV
 TBNK.TO,TD Canadian Bank Dividend Index ETF,TSX
+TBX.TO,Tributary Exploration Inc,TSX
 TC.TO,Tucows Inc.,TSX
+TCB.TO,TD Canadian Corporate Bond Index ETF,TSX
 TCCA.TO,Trading Central Quant Canada 50 Equity Index ETF,TSX
 TCCB.TO,TD Canadian Corporate Bond Fund,TSX
 TCCM.V,Three Crowns Critical Metals Inc.,TSXV
@@ -3081,6 +3140,7 @@ TFII.TO,TFI International Inc.,TSX
 TFPM.TO,Triple Flag Precious Metals Corp.,TSX
 TG.V,Trifecta Gold Ltd.,TSXV
 TGAF.TO,Tralucent Global Alt (Long/Short) Equity Fund,TSX
+TGB.TO,TD Canadian Government Bond Index ETF,TSX
 TGC.V,TooGood Gold Corp.,TSXV
 TGED.TO,TD Active Global Enhanced Dividend ETF,TSX
 TGFI.TO,TD Active Global Income ETF,TSX
@@ -3112,6 +3172,7 @@ TJX.TO,TJX CDR (CAD Hedged),TSX
 TK.V,Tinka Resources Limited,TSXV
 TKN.TO,Ninepoint Crypto and AI Leaders ETF,TSX
 TKO.TO,Trekor Metals Limited,TSX
+TKZ.V,Terravik Metals Corp.,TSXV
 TLA.V,Titan Logix Corp.,TSXV
 TLC-P.V,Timeless Capital Corp.,TSXV
 TLF.TO,Brompton Tech Leaders Income ETF,TSX
@@ -3182,6 +3243,7 @@ TSK.TO,Talisker Resources Ltd.,TSX
 TSL.TO,Tree Island Steel Ltd.,TSX
 TSLA.TO,Tesla CDR (CAD Hedged),TSX
 TSLD.TO,SavvyShort (-2X) TSLA ETF,TSX
+TSLP.TO,Global X Tesla PowerStock ETF,TSX
 TSLU.TO,SavvyLong (2X) TSLA ETF,TSX
 TSLV.V,Tier One Silver Inc.,TSXV
 TSLY.TO,Harvest Tesla Enhanced High Income Shares ETF,TSX
@@ -3221,9 +3283,9 @@ TWO.V,T2 Metals Corp.,TSXV
 TWR.V,Tower Resources Ltd.,TSXV
 TXF-B.TO,CI Tech Giants Covered Call ETF,TSX
 TXF.TO,CI Tech Giants Covered Call ETF,TSX
-TXG.TO,Torex Gold Resources Inc.,TSX
 TXN.TO,Texas Instruments CDR (CAD Hedged),TSX
 TXP.TO,Touchstone Exploration Inc.,TSX
+TXR.TO,Torex Resources Inc.,TSX
 U-UN.TO,Sprott Physical Uranium Trust,TSX
 UBER.TO,Uber CDR (CAD Hedged),TSX
 UBIL-V.TO,Global X 0-3 Month U.S. T-Bill ETF,TSX
@@ -3250,6 +3312,7 @@ UNI.TO,Unisync Corp.,TSX
 UNP.TO,Union Pacific CDR (CAD Hedged),TSX
 UPS.TO,UPS CDR (CAD Hedged),TSX
 UPT-P.V,Upstart Investments Inc.,TSXV
+URA.TO,Global X Uranium Index ETF,TSX
 URB-A.TO,Urbana Corporation,TSX
 URB.TO,Urbana Corporation,TSX
 URCC.TO,Global X Uranium Covered Call ETF,TSX
@@ -3273,10 +3336,10 @@ VAB.TO,Vanguard Canadian Aggregate Bond Index ETF,TSX
 VAL-P.V,Valencia Capital Inc.,TSXV
 VALT-B.TO,CI Gold Bullion ETF,TSX
 VALT.TO,CI Gold Bullion ETF,TSX
+VALX.V,Valiente Resources Inc.,TSXV
 VAND.V,Largo Physical Vanadium Corp,TSXV
 VAU.V,Viva Gold Corp.,TSXV
 VBAL.TO,Vanguard Balanced ETF Portfolio,TSX
-VBNK.TO,VersaBank,TSX
 VCB.TO,Vanguard Canadian Corporate Bond Index ETF,TSX
 VCC-P.V,Veteran Capital Corp.,TSXV
 VCE.TO,Vanguard FTSE Canada Index ETF,TSX
@@ -3295,6 +3358,7 @@ VDY.TO,Vanguard FTSE Canadian High Dividend Yield Index ETF,TSX
 VE.TO,Vanguard FTSE Developed Europe All Cap Index ETF,TSX
 VEE.TO,Vanguard FTSE Emerging Markets All Cap Index ETF,TSX
 VEF.TO,Vanguard FTSE Developed All Cap Ex U.S. Index ETF (CAD-hedged),TSX
+VEM.TO,Vanguard FTSE Emerging Markets All Cap Index Direct ETF,TSX
 VENT.V,Ventra Metals Corp.,TSXV
 VEQT.TO,Vanguard All-Equity ETF Portfolio,TSX
 VERT.V,Vertical Exploration Inc.,TSXV
@@ -3313,6 +3377,7 @@ VHI.TO,Vitalhub Corp.,TSX
 VI.TO,Vanguard FTSE Developed All Cap ex North America Index ETF (CAD-Hedged),TSX
 VIDY.TO,Vanguard FTSE Developed ex North America High Dividend Yield Index ETF,TSX
 VIGG.TO,Vanguard Developed ex-North America Dividend Appreciation Index ETF,TSX
+VIMY.V,Vimy Pharmaceuticals Corp.,TSXV
 VIO.V,Vior Gold Corporation Inc.,TSXV
 VIPR.V,Silver Viper Minerals Corp.,TSXV
 VIS.V,Visionstate Corp.,TSXV
@@ -3329,6 +3394,7 @@ VLE.TO,Valeura Energy Inc.,TSX
 VLI.V,Vision Lithium Inc.,TSXV
 VLLC.V,Argentina Metals Corp.,TSXV
 VLN.TO,Velan Inc.,TSX
+VLO.TO,Valero Energy CDR (CAD Hedged),TSX
 VLX.V,Velox Energy Materials Inc.,TSXV
 VM.V,Voyageur Pharmaceuticals Ltd.,TSXV
 VMET.TO,Versamet Royalties Corporation,TSX
@@ -3347,6 +3413,7 @@ VRB.V,Vanadiumcorp Resource Inc.,TSXV
 VRE.TO,Vanguard FTSE Canadian Capped REIT Index ETF,TSX
 VRIF.TO,Vanguard Retirement Income ETF Portfolio,TSX
 VRR.V,VR Resources Ltd.,TSXV
+VRSA.TO,Versa Bancorp,TSX
 VRT.TO,Vertiv CDR (CAD Hedged),TSX
 VRTS.TO,Vertiqal Studios Corp.,TSX
 VRY.V,Petro-Victory Energy Corp.,TSXV
@@ -3363,7 +3430,6 @@ VUN.TO,Vanguard Morningstar U.S. Total Market Index ETF,TSX
 VUS.TO,Vanguard Morningstar U.S. Total Market Index ETF (CAD-hedged),TSX
 VUX.V,Vital Energy Inc.,TSXV
 VVL.TO,Vanguard Global Value Factor ETF,TSX
-VVO.TO,Vanguard Global Minimum Volatility ETF,TSX
 VVSG.TO,Vanguard Canadian Ultra-Short Government Bond Index ETF,TSX
 VVTM.V,VVT Med Inc.,TSXV
 VXC.TO,Vanguard FTSE Global All Cap ex Canada Index ETF,TSX
@@ -3378,6 +3444,8 @@ WAAV.TO,WaveFront All-Weather Alternative Fund,TSX
 WAM.V,Alaska Silver Corp.,TSXV
 WAST.TO,Waste Management CDR (CAD Hedged),TSX
 WAT-P.V,Whatcom Capital II Corp,TSXV
+WATR.V,Current Water Technologies Inc.,TSXV
+WATT.V,EnerGen Canada Inc.,TSXV
 WAVE.V,Waverley Pharma Inc.,TSXV
 WBE.V,WestBond Enterprises Corporation,TSXV
 WCE.V,Wescan Energy Corp.,TSXV
@@ -3413,7 +3481,6 @@ WINS.V,Winshear Metals Corp.,TSXV
 WISH.V,Wishpond Technologies Ltd.,TSXV
 WJX.TO,Wajax Corporation,TSX
 WLF.V,Wolfden Resources Corporation,TSXV
-WM.TO,Wallbridge Mining Company Limited,TSX
 WMK.V,Whitemud Resources Inc.,TSXV
 WML.V,Wealth Minerals Ltd.,TSXV
 WMS.V,Western Metallica Resources Corp.,TSXV
@@ -3425,7 +3492,7 @@ WP.V,Western Pacific Trust Company,TSXV
 WPG.V,West Point Gold Corp.,TSXV
 WPK.TO,Winpak Ltd.,TSX
 WPM.TO,Wheaton Precious Metals Corp.,TSX
-WPRT.TO,Westport Fuel Systems Inc.,TSX
+WPR.V,CANPR Technology LTD.,TSXV
 WRG.TO,Western Energy Services Corp.,TSX
 WRLG.V,West Red Lake Gold Mines Ltd.,TSXV
 WRN.TO,Western Copper and Gold Corporation,TSX
@@ -3438,7 +3505,6 @@ WSTR.V,WELLSTAR Technologies Corp.,TSXV
 WTE.TO,Westshore Terminals Investment Corporation,TSX
 WVM.V,West Vault Mining Inc.,TSXV
 WWA-P.V,Whitewater Acquisition Corp.,TSXV
-WWT.V,Water Ways Technologies Inc.,TSXV
 WXM.TO,CI Morningstar Canada Momentum Index ETF,TSX
 X.TO,TMX Group Limited,TSX
 XAD.TO,iShares U.S. Aerospace & Defense Index ETF,TSX
@@ -3535,7 +3601,6 @@ XNDU.TO,Xanadu Quantum Technologies Limited,TSX
 XOM.TO,Exxon Mobil CDR (CAD Hedged),TSX
 XOX-P.V,Planet X Capital Corp.,TSXV
 XPF.TO,iShares S&P/TSX North American Preferred Stock Index ETF (CAD-Hedged),TSX
-XPLR.V,Xplore Resources Corp.,TSXV
 XQB.TO,iShares High Quality Canadian Bond Index ETF,TSX
 XQLT.TO,iShares MSCI USA Quality Factor Index ETF,TSX
 XQQ.TO,iShares NASDAQ 100 Index ETF (CAD-Hedged),TSX
@@ -3607,7 +3672,8 @@ ZAC.V,Zacatecas Silver Corp.,TSXV
 ZACE.TO,BMO U.S. All Cap Equity Fund,TSX
 ZACU.TO,BMO Strategic Autocallable Income US Large Cap ETF,TSX
 ZAG.TO,BMO Aggregate Bond Index ETF,TSX
-ZAU.V,Zodiac Gold Inc.,TSXV
+ZALL.TO,BMO MSCI All Country World Index ETF,TSX
+ZAU.V,Zodiac Resources Inc.,TSXV
 ZBAL.TO,BMO Balanced ETF,TSX
 ZBI.TO,BMO Canadian Bank Income Index ETF,TSX
 ZBK.TO,BMO Equal Weight US Banks Index ETF,TSX
@@ -3645,10 +3711,12 @@ ZEO.TO,BMO Equal Weight Oil & Gas Index ETF,TSX
 ZEQ.TO,BMO MSCI Europe High Quality Hedged to CAD Index ETF,TSX
 ZEQL.TO,BMO MSCI USA Equal Weight Index ETF,TSX
 ZEQT.TO,BMO All-Equity ETF,TSX
+ZESC.TO,BMO European Securitized Credit ETF,TSX
 ZESG.TO,BMO Balanced ESG ETF,TSX
 ZESM.TO,BMO MSCI EAFE Small-Mid Cap Index ETF,TSX
 ZFC.TO,BMO SIA Focused Canadian Equity Fund,TSX
 ZFH.TO,BMO Floating Rate High Yield ETF,TSX
+ZFIX.TO,BMO Fixed Income ETF,TSX
 ZFL.TO,BMO Long Federal Bond Index ETF,TSX
 ZFM.TO,BMO Mid Federal Bond Index ETF,TSX
 ZFN.TO,BMO SIA Focused North American Equity Fund,TSX
@@ -3657,11 +3725,13 @@ ZFS-L.TO,BMO Short Federal Bond Index ETF,TSX
 ZFS.TO,BMO Short Federal Bond Index ETF,TSX
 ZGB.TO,BMO Government Bond Index ETF,TSX
 ZGD.TO,BMO Equal Weight Global Gold Index ETF,TSX
+ZGDB.TO,BMO Global Short-Term Discount Bond Hedged to CAD ETF,TSX
 ZGI.TO,BMO Global Infrastructure Index ETF,TSX
 ZGLD.TO,BMO Gold Bullion ETF,TSX
 ZGLH.TO,BMO Gold Bullion Hedged to CAD ETF,TSX
 ZGQ.TO,BMO MSCI All Country World High Quality Index ETF,TSX
 ZGRO.TO,BMO Growth ETF,TSX
+ZGSC.TO,BMO Global Securitized Credit Hedged to CAD ETF,TSX
 ZHP.TO,BMO US Preferred Share Hedged to CAD Index ETF,TSX
 ZHU.TO,BMO Equal Weight US Health Care Index ETF,TSX
 ZHY.TO,BMO High Yield US Corporate Bond Hedged to CAD Index ETF,TSX
@@ -3669,6 +3739,7 @@ ZIC.TO,BMO Mid-Term US IG Corporate Bond Index ETF,TSX
 ZID.TO,BMO MSCI India Selection Equity Index ETF,TSX
 ZIGY.V,Stardust Metal Corp.,TSXV
 ZIN.TO,BMO Equal Weight Industrials Index ETF,TSX
+ZINC.TO,BMO Income ETF,TSX
 ZIQ.TO,BMO MSCI EAFE High Quality Index ETF,TSX
 ZIU.TO,BMO S&P/TSX 60 Index ETF,TSX
 ZJG.TO,BMO Junior Gold Index ETF,TSX

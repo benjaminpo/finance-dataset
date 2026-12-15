@@ -21,7 +21,7 @@ Symbol,Name,Industry
 139A.T,Higashinihon Jisho Co Ltd,"부동산 임대, 개발 및 운영"
 1401.T,mbs Inc,주택 건설
 1407.T,West Holdings Corporation,건설 및 엔지니어링
-1414.T,Sho-Bond Holdings Co Ltd,건설 및 엔지니어링
+1414.T,Sho-bond Holdings Co. ltd,건설 및 엔지니어링
 1417.T,Mirait One Corp,건설 및 엔지니어링
 1418.T,Interlife Holdings Co Ltd,건설 및 엔지니어링
 1419.T,Tama Home Co Ltd,주택 건설
@@ -31,7 +31,6 @@ Symbol,Name,Industry
 142A.T,Jinjibu Co Ltd,고용 서비스
 1430.T,First-corporation Inc.,주택 건설
 1431.T,Lib Work Co Ltd,"부동산 임대, 개발 및 운영"
-1432.T,Doryoku Co Ltd,전기 부품 및 장비
 1433.T,Besterra Co Ltd,건설 및 엔지니어링
 1434.T,Jesco Holdings Inc,건설 및 엔지니어링
 1435.T,robot home Inc,부동산 서비스
@@ -45,7 +44,7 @@ Symbol,Name,Industry
 1447.T,SAAF Holdings Co Ltd,건설 및 엔지니어링
 144A.T,Energy Power Co Ltd,전력 유틸리티
 1450.T,Tanaken Inc,건설 및 엔지니어링
-1452.T,Yokohama Wright Industries Co Ltd,건설 및 엔지니어링
+1452.T,YOKOHAMA WRIGHT Industries Co. LTD,건설 및 엔지니어링
 145A.T,L is B Corp,IT 서비스 및 컨설팅
 146A.T,Columbia Works Inc,"부동산 임대, 개발 및 운영"
 147A.T,SORACOM  INC.,IT 서비스 및 컨설팅
@@ -63,11 +62,11 @@ Symbol,Name,Industry
 155A.T,Information Strategy and Technology Co Ltd,IT 서비스 및 컨설팅
 156A.T,Material Group Inc,광고 및 마케팅
 157A.T,Green Monster Inc,소프트웨어
-158A.T,Exseli Co Ltd,통신 및 네트워킹
+158A.T,Exseli Co  Ltd.,통신 및 네트워킹
 1605.T,INPEX CORPORATION,"오일, 가스 탐사 및 생산"
 160A.T,As Partners Co Ltd,의료 시설 및 서비스
 161A.T,Mitsuba Co Ltd,개인 서비스
-164A.T,Applepark Co Ltd,고속도로 및 철도
+164A.T,Applepark.CO. LTD.,고속도로 및 철도
 1662.T,Japan Petroleum Exploration Co.  Ltd.,"오일, 가스 탐사 및 생산"
 1663.T,K&O Energy Group Inc,천연가스 유틸리티
 166A.T,Tasuki Holdings Inc,부동산 서비스
@@ -84,7 +83,7 @@ Symbol,Name,Industry
 1723.T,Nihon Dengi Co Ltd,건설 및 엔지니어링
 1724.T,Synclayer Inc,IT 서비스 및 컨설팅
 172A.T,Neo Home Co Ltd,주택 건설
-1736.T,Otec Corp,건설 자재 및 비품
+1736.T,OTEC CORPORATION,건설 자재 및 비품
 173A.T,Hammock Inc,소프트웨어
 1758.T,Taiyo Kisokogyo Co Ltd,건설 및 엔지니어링
 175A.T,Will Smart Co Ltd,IT 서비스 및 컨설팅
@@ -116,7 +115,7 @@ Symbol,Name,Industry
 1814.T,DAISUE CONSTRUCTION CO.  LTD.,건설 및 엔지니어링
 1815.T,TEKKEN CORPORATION,건설 및 엔지니어링
 1820.T,Nishimatsu Construction Co Ltd,건설 및 엔지니어링
-1822.T,Daiho Corp,건설 및 엔지니어링
+1822.T,DAIHO CORPORATION,건설 및 엔지니어링
 1826.T,Sata Construction Co Ltd,건설 및 엔지니어링
 1827.T,Nakano Corp,건설 및 엔지니어링
 1828.T,Tanabe Engineering Corp,건설 및 엔지니어링
@@ -128,7 +127,7 @@ Symbol,Name,Industry
 1848.T,Fuji PS Corp,건설 및 엔지니어링
 184A.T,Manabi-aid Co Ltd,기타 교육 서비스 제공
 1850.T,Nankai Tatsumura Construction Co Ltd,건설 및 엔지니어링
-1852.T,Asanuma Corp,건설 및 엔지니어링
+1852.T,ASANUMA CORPORATION,건설 및 엔지니어링
 1853.T,Mori-Gumi Co Ltd,건설 및 엔지니어링
 185A.T,Recycle Tech Japan Corp,환경 서비스 및 장비
 1860.T,TODA CORPORATION,건설 및 엔지니어링
@@ -170,7 +169,7 @@ Symbol,Name,Industry
 1944.T,KINDEN CORPORATION,건설 및 엔지니어링
 1945.T,Tokyo Energy & Systems Inc,건설 및 엔지니어링
 1946.T,Toenec Corp,건설 및 엔지니어링
-194A.T,WOLVES HAND Co Ltd,의료 시설 및 서비스
+194A.T,WOLVES HAND Co.  Ltd.,의료 시설 및 서비스
 1950.T,Nippon Densetsu Kogyo Co Ltd,건설 및 엔지니어링
 1951.T,EXEO Group Inc,건설 및 엔지니어링
 1952.T,Shin Nippon Air Technologies Co Ltd,건설 및 엔지니어링
@@ -190,8 +189,8 @@ Symbol,Name,Industry
 1975.T,Asahi Kogyosha Co Ltd,건설 및 엔지니어링
 1976.T,Meisei Industrial Co Ltd,건설 및 엔지니어링
 1979.T,Taikisha Ltd,건설 및 엔지니어링
-197A.T,TAUNS Laboratories  Inc.,"의료 장비, 물품 및 유통"
-1980.T,Dai-Dan Co Ltd,건설 및 엔지니어링
+197A.T,TAUNS Laboratories Inc.,"의료 장비, 물품 및 유통"
+1980.T,Dai-dan Co.  Ltd,건설 및 엔지니어링
 1981.T,Kyowanissei Co Ltd,건설 및 엔지니어링
 1982.T,Hibiya Engineering Ltd,건설 및 엔지니어링
 198A.T,PostPrime Inc,온라인 서비스
@@ -216,7 +215,7 @@ Symbol,Name,Industry
 209A.T,Onodani Machine Co Ltd,산업용 기계 및 장비
 2108.T,Nitten Co.  Ltd.,식품 가공
 2109.T,Mitsui DM Sugar Co.  Ltd.,식품 가공
-2112.T,Ensuiko Sugar Refining Co Ltd,식품 가공
+2112.T,Ensuiko Sugar Refining Co.  Ltd.,식품 가공
 2114.T,Fuji Nihon Corp,식품 가공
 2117.T,Wellneo Sugar Co Ltd,식품 가공
 211A.T,Cados Corp,"부동산 임대, 개발 및 운영"
@@ -260,8 +259,8 @@ Symbol,Name,Industry
 2195.T,AMITA HOLDINGS CO. LTD.,환경 서비스 및 장비
 2198.T,IKK Holdings Inc,개인 서비스
 219A.T,Heartseed Inc.,생명 공학 및 의학 연구
-2201.T,Morinaga & Co Ltd,식품 가공
-2204.T,Nakamuraya Co Ltd,식품 가공
+2201.T,Morinaga&Co.  Ltd.,식품 가공
+2204.T,NAKAMURAYA CO.  LTD.,식품 가공
 2206.T,Ezaki Glico Co.  Ltd.,식품 가공
 2207.T,MEITO CO.  LTD.,식품 가공
 2208.T,Bourbon Corp,식품 가공
@@ -278,13 +277,13 @@ Symbol,Name,Industry
 2224.T,Como Co Ltd,식품 가공
 2226.T,Koike-Ya Inc,식품 가공
 2229.T,Calbee  Inc.,식품 가공
-222A.T,Nippon Information Control System Inc,IT 서비스 및 컨설팅
+222A.T,Nippon Information Control System Inc.,IT 서비스 및 컨설팅
 2264.T,Morinaga Milk Industry Co.  Ltd.,식품 가공
 2266.T,Rokko Butter Co Ltd,식품 가공
 2267.T,Yakult Honsha Co Ltd,식품 가공
 2268.T,B-R 31 Ice Cream Co Ltd,레스토랑 및 바
 2269.T,Meiji Holdings Co Ltd,식품 가공
-226A.T,Katsu Mi Japan Inc,식품 소매 및 유통
+226A.T,Katsu Mi Japan Inc.,식품 소매 및 유통
 2270.T,Megmilk Snow Brand Co Ltd,식품 가공
 227A.T,Insight Lab Inc,IT 서비스 및 컨설팅
 2281.T,Prima Meat Packers Ltd,식품 가공
@@ -297,8 +296,8 @@ Symbol,Name,Industry
 2293.T,Takizawa Ham Co Ltd,식품 가공
 2294.T,Kakiyasu Honten Co Ltd,식품 가공
 2296.T,ITOHAM YONEKYU HOLDINGS INC.,식품 가공
-229A.T,Asumi HD Inc,건설 및 엔지니어링
-2300.T,Kyokuto Co Ltd,개인 서비스
+229A.T,Asumi HD Inc.,건설 및 엔지니어링
+2300.T,Kyokuto Co.  Ltd.,개인 서비스
 2301.T,Gakujo Co Ltd,고용 서비스
 2303.T,Dawn Corp,소프트웨어
 2304.T,CSS Holdings Ltd,엔터테인먼트 제작
@@ -366,7 +365,7 @@ Symbol,Name,Industry
 2445.T,Takamiya Co Ltd,경영 지원 서비스
 2449.T,PRAP Japan  Inc.,광고 및 마케팅
 244A.T,Growth xPartners Inc,IT 서비스 및 컨설팅
-2452.T,Computer Mind Co Ltd,IT 서비스 및 컨설팅
+2452.T,Computer Mind Co. Ltd.,IT 서비스 및 컨설팅
 2454.T,All About Inc,광고 및 마케팅
 2459.T,Aun Consulting Inc,광고 및 마케팅
 245A.T,INGS Inc,레스토랑 및 바
@@ -374,7 +373,7 @@ Symbol,Name,Industry
 2462.T,LIKE Inc,개인 서비스
 2464.T,Aoba-BBT Inc,"초, 중, 고등 교육기관"
 2469.T,Hibino Corp,가정용 전자 제품
-246A.T,ASUA Inc,"배달, 우편, 항공 화물 및 육상 물류"
+246A.T,ASUA Inc.,"배달, 우편, 항공 화물 및 육상 물류"
 2471.T,S-Pool Inc,고용 서비스
 2475.T,WDB Holdings Co Ltd,고용 서비스
 2477.T,Temairazu Inc,온라인 서비스
@@ -383,10 +382,10 @@ Symbol,Name,Industry
 2480.T,System Location Co Ltd,IT 서비스 및 컨설팅
 2481.T,Townnews-Sha Co Ltd,소비자 출판
 2483.T,Honyaku Center Inc,경영 지원 서비스
-2484.T,Demae-can Co Ltd,온라인 서비스
+2484.T,Demae-can Co.  Ltd.,온라인 서비스
 2485.T,Tear Corp,개인 서비스
 2488.T,JTP Co Ltd,IT 서비스 및 컨설팅
-2489.T,Adways Inc,광고 및 마케팅
+2489.T,Adways Inc.,광고 및 마케팅
 248A.T,Kids Star Inc,소프트웨어
 2491.T,ValueCommerce Co Ltd,광고 및 마케팅
 2492.T,Infomart Corp,IT 서비스 및 컨설팅
@@ -394,7 +393,7 @@ Symbol,Name,Industry
 2497.T,UNITED  Inc.,투자 관리 및 펀드 운영
 2498.T,Oriental Consultants Holdings Co Ltd,건설 및 엔지니어링
 2499.T,Nihonwasou Holdings Inc,의류 및 액세서리
-249A.T,Human Adjust Co Ltd,의료 시설 및 서비스
+249A.T,HUMAN ADJUST Co. Ltd.,의료 시설 및 서비스
 2501.T,Sapporo Breweries Ltd.,양조업
 2502.T,Asahi Group Holdings  Ltd.,양조업
 2503.T,Kirin Holdings Company  Limited,양조업
@@ -408,7 +407,7 @@ Symbol,Name,Industry
 255A.T,GLtechno Holdings Inc,반도체 장비 및 테스트
 256A.T,Tobishima Holdings Inc,건설 및 엔지니어링
 2573.T,Hokkaido Coca Cola Bottling Co Ltd,무알콜 음료
-2579.T,Coca-Cola Bottlers Japan Holdings Inc,무알콜 음료
+2579.T,Coca-Cola Bottlers Japan Holdings Inc.,무알콜 음료
 2585.T,LIFEDRINK COMPANY  INC.,무알콜 음료
 2586.T,Fruta Fruta Inc,식품 가공
 2587.T,Suntory Beverage & Food Ltd,무알콜 음료
@@ -441,7 +440,7 @@ Symbol,Name,Industry
 2670.T,ABC-Mart Inc,의류 및 액세서리 소매
 2673.T,Yumemitsuketai Co Ltd,백화점
 2674.T,Hard Off Corporation Co Ltd,기타 전문 소매
-2676.T,Takachiho Koheki Co Ltd,전자 장비 및 부품
+2676.T,TAKACHIHO KOHEKI CO. LTD.,전자 장비 및 부품
 2678.T,Askul Corp,온라인 서비스
 267A.T,Towarise Corp,소비자 대출
 2681.T,2nd RETAILING Co.  Ltd.,기타 전문 소매
@@ -486,8 +485,8 @@ Symbol,Name,Industry
 276A.T,CCReB Advisors Inc,부동산 서비스
 2776.T,Shinto Holdings Inc,의류 및 액세서리
 2778.T,Palemo Holdings Co Ltd,의류 및 액세서리 소매
-277A.T,Globe-ing Inc.,경영 지원 서비스
-2780.T,Komehyo Holdings Co Ltd,기타 전문 소매
+277A.T,WAO Holdings Inc.,경영 지원 서비스
+2780.T,Komehyo Holdings Co. Ltd.,기타 전문 소매
 2782.T,Seria Co Ltd,할인점
 2784.T,Alfresa Holdings Corp,"의료 장비, 물품 및 유통"
 2788.T,Apple International Co Ltd,자동차 및 트럭 제조
@@ -518,7 +517,7 @@ Symbol,Name,Industry
 281A.T,Informetis Co Ltd,소프트웨어
 2820.T,Yamami Co,식품 가공
 2831.T,Hagoromo Foods Corp,식품 가공
-284A.T,Fukuya Construction Co Ltd,건설 자재
+284A.T,FUKUYA Construction Co. Ltd.,건설 자재
 285A.T,Kioxia Holdings Corporation,반도체
 286A.T,EUCALIA Inc.,의료 시설 및 서비스
 2871.T,NICHIREI CORPORATION,식품 가공
@@ -530,7 +529,7 @@ Symbol,Name,Industry
 287A.T,Kuroda Group Co.  Ltd.,전자 장비 및 부품
 2882.T,Eat&Holdings Co Ltd,식품 가공
 2883.T,Dairei Co Ltd,식품 소매 및 유통
-2884.T,Yoshimura Food Holdings KK,식품 가공
+2884.T,Yoshimura Food Holdings K.k,식품 가공
 288A.T,Laxus Technologies Inc,온라인 서비스
 2892.T,Nihon Shokuhin Kako Co Ltd,식품 가공
 2894.T,Ishii Food Co Ltd,식품 가공
@@ -555,7 +554,7 @@ Symbol,Name,Industry
 2926.T,Shinozakiya Inc,식품 가공
 2927.T,AFC-HD AMS Life Science Co Ltd,식품 가공
 2929.T,Pharma Foods International Co Ltd,생명 공학 및 의학 연구
-292A.T,SIE Co Ltd,고용 서비스
+292A.T,SIE Co. Ltd.,고용 서비스
 2930.T,Kitanotatsujin Corp,백화점
 2931.T,Euglena Co Ltd,식품 가공
 2932.T,STI Foods Holdings Inc,식품 가공
@@ -571,7 +570,7 @@ Symbol,Name,Industry
 296A.T,Reiwa Accounting Holdings Co Ltd,경영 지원 서비스
 2970.T,GLC Group Inc,부동산 서비스
 2971.T,Escon Japan Reit Investment Corp,복합부동산 REITs
-2972.T,Sankei Real Estate Inc,상업용 REITs
+2972.T,SANKEI REAL ESTATE Inc.,상업용 REITs
 2975.T,Star Mica Holdings Co.  Ltd.,"부동산 임대, 개발 및 운영"
 2978.T,Tsukuruba Inc,부동산 서비스
 2979.T,SOSiLA Logistics REIT Inc,상업용 REITs
@@ -598,7 +597,7 @@ Symbol,Name,Industry
 3001.T,Katakura Industries Co Ltd,제약
 3002.T,Gunze Ltd,의류 및 액세서리
 3003.T,Hulic Co.  Ltd.,"부동산 임대, 개발 및 운영"
-3004.T,Shinyei Kaisha,식품 소매 및 유통
+3004.T,SHINYEI KAISHA,식품 소매 및 유통
 300A.T,MIC Co Ltd,경영 지원 서비스
 3010.T,Polaris Holdings Co Ltd,"호텔, 모텔 및 크루즈 라인"
 3011.T,Banners Co Ltd,"자동차 차량, 부품 및 서비스 소매"
@@ -651,7 +650,7 @@ Symbol,Name,Industry
 308A.T,Postmate Holdings Inc,개인 서비스
 3091.T,Bronco Billy Co Ltd,레스토랑 및 바
 3092.T,ZOZO Inc,의류 및 액세서리 소매
-3093.T,Treasure Factory Co Ltd,기타 전문 소매
+3093.T,Treasure Factory Co. LTD.,기타 전문 소매
 3096.T,Ocean System Corp,식품 소매 및 유통
 3097.T,The Monogatari Corporation,레스토랑 및 바
 3099.T,Isetan Mitsukoshi Holdings Ltd.,백화점
@@ -665,7 +664,7 @@ Symbol,Name,Industry
 3109.T,Shikibo Ltd,직물 및 가죽제품
 310A.T,Thirty Four Co Ltd,"부동산 임대, 개발 및 운영"
 3110.T,Nitto Boseki Co Ltd,전자 장비 및 부품
-3111.T,Omikenshi Co Ltd,직물 및 가죽제품
+3111.T,OMIKENSHI CO. LTD.,직물 및 가죽제품
 3113.T,UNIVA Oak Holdings Ltd,투자 은행 및 중개 서비스
 3116.T,Toyota Boshoku Corp,"자동차, 트럭 및 오토바이 부품"
 3121.T,MBK Co Ltd,투자 관리 및 펀드 운영
@@ -723,7 +722,7 @@ Symbol,Name,Industry
 3199.T,Watahan & Co Ltd,식품 소매 및 유통
 319A.T,Next Generation Technology Group Inc,투자 관리 및 펀드 운영
 3201.T,Japan Wool Textile Co Ltd,직물 및 가죽제품
-3202.T,Daitobo Co Ltd,"부동산 임대, 개발 및 운영"
+3202.T,Daitobo Co.  Ltd.,"부동산 임대, 개발 및 운영"
 3204.T,Toabo Corp,직물 및 가죽제품
 3205.T,Daidoh Ltd,의류 및 액세서리
 320A.T,D&I Inc,고용 서비스
@@ -743,7 +742,7 @@ Symbol,Name,Industry
 323A.T,Flier Inc,온라인 서비스
 3241.T,Will Co Ltd,"부동산 임대, 개발 및 운영"
 3242.T,Urbanet Corporation Co Ltd,"부동산 임대, 개발 및 운영"
-3245.T,Dear Life Co Ltd,"부동산 임대, 개발 및 운영"
+3245.T,DEAR LIFE CO. LTD.,"부동산 임대, 개발 및 운영"
 3246.T,Kose RE Co Ltd,"부동산 임대, 개발 및 운영"
 3248.T,Early Age Co Ltd,"부동산 임대, 개발 및 운영"
 3249.T,Industrial & Infrastructure Fund Investment Corporation,상업용 REITs
@@ -755,7 +754,7 @@ Symbol,Name,Industry
 3267.T,Phil Company Inc,건설 및 엔지니어링
 3269.T,Advance Residence Investment Corporation,주거용 REITs
 326A.T,Aero Lab International Inc,항공우주 및 방위
-3276.T,Japan Property Management Center Co Ltd,"부동산 임대, 개발 및 운영"
+3276.T,Japan Property Management Center Co. Ltd.,"부동산 임대, 개발 및 운영"
 3277.T,Sansei Landic Co Ltd,"부동산 임대, 개발 및 운영"
 3279.T,Activia Properties Inc.,상업용 REITs
 3280.T,STrust Co Ltd,"부동산 임대, 개발 및 운영"
@@ -773,7 +772,7 @@ Symbol,Name,Industry
 3293.T,Azuma House Co Ltd,"부동산 임대, 개발 및 운영"
 3295.T,Hulic Reit Inc,복합부동산 REITs
 3296.T,NIPPON REIT Investment Corporation,복합부동산 REITs
-3297.T,Toubujyuhan Co Ltd,"부동산 임대, 개발 및 운영"
+3297.T,Toubujyuhan Co. Ltd.,"부동산 임대, 개발 및 운영"
 3299.T,MUGEN ESTATE Co.  Ltd.,"부동산 임대, 개발 및 운영"
 329A.T,Zeal Associate Corp,광고 및 마케팅
 3300.T,AMBITION DX HOLDINGS Co.  Ltd.,"부동산 임대, 개발 및 운영"
@@ -789,7 +788,7 @@ Symbol,Name,Industry
 3323.T,RECOMM CO. LTD.,기타 전문 소매
 3326.T,Runsystem Co Ltd,여가 및 오락시설
 3329.T,Towa Food Service Co Ltd,레스토랑 및 바
-332A.T,MEEQ Inc,IT 서비스 및 컨설팅
+332A.T,MEEQ Inc.,IT 서비스 및 컨설팅
 3333.T,Asahi Co Ltd,기타 전문 소매
 333A.T,Technosmile Inc,고용 서비스
 3349.T,Cosmos Pharmaceutical Corp,의약품 소매
@@ -830,7 +829,7 @@ Symbol,Name,Industry
 3409.T,Kitabo Co Ltd,직물 및 가죽제품
 340A.T,Zig-Zag Inc,온라인 서비스
 3415.T,Tokyo Base Co Ltd,의류 및 액세서리 소매
-3416.T,Pixta Inc,온라인 서비스
+3416.T,PIXTA Inc.,온라인 서비스
 3417.T,OHKI HEALTHCARE HOLDINGS CO. LTD.,제약
 3418.T,Balnibarbi Co Ltd,레스토랑 및 바
 341A.T,Toyokoh Inc,건설 및 엔지니어링
@@ -897,33 +896,32 @@ Symbol,Name,Industry
 3501.T,Suminoe Co Ltd,"자동차, 트럭 및 오토바이 부품"
 350A.T,Digital Grid Corp,IT 서비스 및 컨설팅
 3512.T,Nippon Felt Co Ltd,직물 및 가죽제품
-3513.T,Ichikawa Co Ltd,산업용 기계 및 장비
+3513.T,ICHIKAWA CO. LTD.,산업용 기계 및 장비
 351A.T,Axis IT Partners Corp,IT 서비스 및 컨설팅
 3521.T,Thermae-Yu Holdings Co Ltd,여가 및 오락시설
 3524.T,Nitto Seimo Co Ltd,비즈니스 지원 용품
 3529.T,Atsugi Co Ltd,의류 및 액세서리
 352A.T,LOIVE Co Ltd,여가 및 오락시설
-3536.T,Axas Holdings Co Ltd,기타 전문 소매
+3536.T,AXAS HOLDINGS CO. LTD.,기타 전문 소매
 3537.T,Shoei Yakuhin Co Ltd,상품 화학
 3538.T,Willplus Holdings Corp,"자동차 차량, 부품 및 서비스 소매"
 3539.T,JM Holdings Co Ltd,식품 소매 및 유통
 3541.T,Nousouken Corp,어업 및 농업
 3542.T,Vega Corporation Co Ltd,온라인 서비스
 3543.T,KOMEDA Holdings Co.  Ltd.,레스토랑 및 바
-3544.T,SATUDORA HOLDINGS CO. LTD.,의약품 소매
 3547.T,Unisia Holdings Co,레스토랑 및 바
 3548.T,Baroque Japan Ltd,의류 및 액세서리 소매
 3549.T,Kusuri No Aoki Holdings Co Ltd,의약품 소매
 3550.T,Studio Atao Co Ltd,의류 및 액세서리
 3551.T,Dynic Corp,종이 제품
 3553.T,Kyowa Leather Cloth Co Ltd,직물 및 가죽제품
-3556.T,RenetJapanGroup Inc,기타 전문 소매
+3556.T,RenetJapanGroup Inc.,기타 전문 소매
 3557.T,United & Collective Co Ltd,레스토랑 및 바
 3558.T,Jade Group Inc,온라인 서비스
 3559.T,p-ban.com Corp,백화점
 355A.T,Now Village Co Ltd,광고 및 마케팅
 3560.T,Hobonichi Co Ltd,온라인 서비스
-3561.T,Chikaranomoto Holdings Co Ltd,레스토랑 및 바
+3561.T,CHIKARANOMOTO HOLDINGS Co. Ltd.,레스토랑 및 바
 3562.T,No.1 Co Ltd,사무기기
 3563.T,FOOD & LIFE COMPANIES LTD.,레스토랑 및 바
 3565.T,Ascentech K.K.,소프트웨어
@@ -944,7 +942,7 @@ Symbol,Name,Industry
 3608.T,TSI Holdings Co Ltd,의류 및 액세서리
 3611.T,Matsuoka Corp,의류 및 액세서리
 3612.T,World Co Ltd,의류 및 액세서리 소매
-361A.T,Living House Co Ltd,가정용 가구 소매
+361A.T,LIVING HOUSE Co.  Ltd.,가정용 가구 소매
 3622.T,Netyear Group Corp,온라인 서비스
 3623.T,Billing System Corp,경영 지원 서비스
 3624.T,Axel Mark Inc,광고 및 마케팅
@@ -963,7 +961,7 @@ Symbol,Name,Industry
 3641.T,Papyless Co Ltd,백화점
 3645.T,Medical Net Inc,의료 시설 및 서비스
 3646.T,Ekitan & Co Ltd,온라인 서비스
-3647.T,Asulina Co Ltd,전력 유틸리티
+3647.T,ASULINA Co.  Ltd.,전력 유틸리티
 3648.T,AGS Corp,IT 서비스 및 컨설팅
 3649.T,Findex Inc,첨단 의료 장비 및 기술
 3652.T,Digital Media Professionals Inc,반도체
@@ -986,7 +984,6 @@ Symbol,Name,Industry
 3673.T,Broadleaf Co Ltd,소프트웨어
 3674.T,Aucfan Co Ltd,온라인 서비스
 3675.T,Cross Marketing Group Inc,광고 및 마케팅
-3676.T,DIGITAL HEARTS HOLDINGS Co.  Ltd.,IT 서비스 및 컨설팅
 3678.T,Media Do Co Ltd,소비자 출판
 3679.T,ZIGExN Co Ltd,온라인 서비스
 367A.T,Primo Global Holdings Co Ltd,의류 및 액세서리 소매
@@ -1052,8 +1049,8 @@ Symbol,Name,Industry
 3802.T,Ecomic Co Ltd,고용 서비스
 3803.T,Image Information Inc,IT 서비스 및 컨설팅
 3804.T,System D Inc,소프트웨어
-3807.T,Fisco Ltd,전문 정보 서비스
-3810.T,CyberStep Holdings Inc,온라인 서비스
+3807.T,FISCO Ltd. (tokyo),전문 정보 서비스
+3810.T,CyberStep Holdings  Inc.,온라인 서비스
 3815.T,Media Kobo Inc,온라인 서비스
 3816.T,Daiwa Computer Co Ltd,소프트웨어
 3817.T,SRA Holdings Inc,IT 서비스 및 컨설팅
@@ -1097,7 +1094,7 @@ Symbol,Name,Industry
 3901.T,MarkLines Co.  Ltd.,온라인 서비스
 3903.T,gumi Inc,소프트웨어
 3904.T,Kayac Inc,IT 서비스 및 컨설팅
-3905.T,Datasection Inc,소프트웨어
+3905.T,Datasection Inc.,소프트웨어
 3907.T,Silicon Studio Corp,IT 서비스 및 컨설팅
 3908.T,Collabos Corp,IT 서비스 및 컨설팅
 3909.T,Showcase Inc,IT 서비스 및 컨설팅
@@ -1105,7 +1102,7 @@ Symbol,Name,Industry
 3911.T,Aiming Inc,소프트웨어
 3912.T,Mobile Factory Inc,소프트웨어
 3913.T,GreenBee Inc,소프트웨어
-3914.T,Jig-Saw Inc,IT 서비스 및 컨설팅
+3914.T,JIG-SAW INC.,IT 서비스 및 컨설팅
 3915.T,TerraSky Co Ltd,IT 서비스 및 컨설팅
 3916.T,Digital Information Technologies Corp,IT 서비스 및 컨설팅
 3917.T,iRidge Inc,소프트웨어
@@ -1127,12 +1124,12 @@ Symbol,Name,Industry
 3935.T,Edia Co Ltd,온라인 서비스
 3936.T,Globalway Inc,IT 서비스 및 컨설팅
 3937.T,Ubicom Holdings Inc,IT 서비스 및 컨설팅
-3939.T,Kanamic Network Co Ltd,의료 시설 및 서비스
+3939.T,Kanamic Network Co. LTD,의료 시설 및 서비스
 393A.T,RitaX Inc,건설 및 엔지니어링
-3940.T,Nomura System Corporation Co Ltd,IT 서비스 및 컨설팅
+3940.T,Nomura System Corporation Co  Ltd.,IT 서비스 및 컨설팅
 3941.T,Rengo Co Ltd,종이 포장재
 3943.T,Ohishi Sangyo Co Ltd,종이 포장재
-3944.T,Furubayashi Shiko Co Ltd,종이 포장재
+3944.T,Furubayashi Shiko Co. ltd,종이 포장재
 3945.T,Superbag Co Ltd,종이 포장재
 3946.T,Tomoku Co Ltd,종이 포장재
 3947.T,Dynapac Co. Ltd.,종이 포장재
@@ -1160,8 +1157,8 @@ Symbol,Name,Industry
 3985.T,Temona Inc,온라인 서비스
 3986.T,bBreak Systems Co Ltd,IT 서비스 및 컨설팅
 3987.T,Ecomott Inc,IT 서비스 및 컨설팅
-3988.T,SYS Holdings Co Ltd,소프트웨어
-3989.T,Sharingtechnology Inc,온라인 서비스
+3988.T,SYS Holdings Co.  Ltd.,소프트웨어
+3989.T,SHARINGTECHNOLOGY INC.,온라인 서비스
 398A.T,Real Quality Co Ltd,"호텔, 모텔 및 크루즈 라인"
 3991.T,Wantedly Inc,온라인 서비스
 3992.T,Needs Well Inc,소프트웨어
@@ -1191,8 +1188,8 @@ Symbol,Name,Industry
 4027.T,Tayca Corp,상품 화학
 4028.T,Ishihara Sangyo Kaisha Ltd,다각적 화학 산업
 402A.T,Axelspace Holdings Corporation,항공우주 및 방위
-4031.T,Katakura & Co-op Agri Corp,농화학제
-403A.T,Hojogumi Co Ltd,건설 및 엔지니어링
+4031.T,Katakura & Co-op Agri Corporation,농화학제
+403A.T,HOJYOGUMI.Co.Ltd,건설 및 엔지니어링
 4040.T,Nankai Chemical Co Ltd,다각적 화학 산업
 4041.T,Nippon Soda Co Ltd,다각적 화학 산업
 4042.T,Tosoh Corp,다각적 화학 산업
@@ -1209,7 +1206,7 @@ Symbol,Name,Industry
 4056.T,Neural Group Inc,IT 서비스 및 컨설팅
 4057.T,Interfactory Inc,소프트웨어
 4058.T,Toyokumo Inc,IT 서비스 및 컨설팅
-4059.T,Magmag Inc,광고 및 마케팅
+4059.T,Magmag  Inc.,광고 및 마케팅
 405A.T,Koyama Miraie Co Ltd,"자동차 차량, 부품 및 서비스 소매"
 4060.T,Rakumo Inc,IT 서비스 및 컨설팅
 4061.T,Denka Co Ltd,상품 화학
@@ -1217,7 +1214,7 @@ Symbol,Name,Industry
 4063.T,Shin-Etsu Chemical Co.  Ltd.,다각적 화학 산업
 4064.T,Nippon Carbide Industries Co Inc,상품 화학
 4068.T,Basis Corp,건설 및 엔지니어링
-4069.T,BlueMeme Group Inc.,IT 서비스 및 컨설팅
+4069.T,BlueMeme Inc.,IT 서비스 및 컨설팅
 406A.T,Kankyou No Mikata Holdings Inc,환경 서비스 및 장비
 4071.T,Plus Alpha Consulting Co. LTD.,IT 서비스 및 컨설팅
 4072.T,Densan System Holdings Co Ltd,IT 서비스 및 컨설팅
@@ -1238,7 +1235,7 @@ Symbol,Name,Industry
 4098.T,Titan Kogyo Ltd,상품 화학
 4099.T,Shikoku Kasei Holdings Corp,상품 화학
 409A.T,Orion Breweries Ltd,양조업
-4100.T,Toda Kogyo Corp,특수 화학제
+4100.T,TODA KOGYO CORP.,특수 화학제
 4102.T,Maruo Calcium Co. Ltd.,상품 화학
 4107.T,Ise Chemicals Corp,상품 화학
 4109.T,STELLA CHEMIFA CORPORATION,특수 화학제
@@ -1249,9 +1246,9 @@ Symbol,Name,Industry
 4116.T,Dainichiseika Color & Chemicals MFG Co Ltd,특수 화학제
 4118.T,Kaneka Corp,다각적 화학 산업
 4119.T,Nippon Pigment Holdings Co Ltd,특수 화학제
-411A.T,Nippon Maritime Bank Co Ltd,"금융, 상품 시장 운영 및 서비스 제공"
+411A.T,Nippon Maritime Bank Co.  Ltd.,"금융, 상품 시장 운영 및 서비스 제공"
 4120.T,Sugai Chemical Industry Co Ltd,다각적 화학 산업
-4124.T,Osaka Yuka Industry Ltd,다각적 화학 산업
+4124.T,OSAKA YUKA INDUSTRY LTD.,다각적 화학 산업
 4125.T,Sanwayuka Industry Corp,상품 화학
 414A.T,Overlap Holdings Inc,소비자 출판
 4151.T,Kyowa Kirin Co Ltd,제약
@@ -1268,7 +1265,6 @@ Symbol,Name,Industry
 4175.T,Coly Inc,온라인 서비스
 4176.T,coconala Inc,온라인 서비스
 4177.T,I-Plug Inc,고용 서비스
-4178.T,Sharing Innovations Inc,IT 서비스 및 컨설팅
 4179.T,G-Next Inc,소프트웨어
 417A.T,Blue Zones Holdings Co Ltd,식품 소매 및 유통
 4180.T,Appier Group Inc,IT 서비스 및 컨설팅
@@ -1309,7 +1305,7 @@ Symbol,Name,Industry
 4237.T,Fujipream Corp,전자 장비 및 부품
 4238.T,Miraial Co Ltd,용기(종이 제외) 및 포장재
 423A.T,Lion Office Products Corp,비즈니스 지원 용품
-4240.T,Cluster Technology Co Ltd,전자 장비 및 부품
+4240.T,CLUSTER TECHNOLOGY CO. LTD.,전자 장비 및 부품
 4241.T,Atect Corp,"의료 장비, 물품 및 유통"
 4242.T,Takagi Seiko Corp,"자동차, 트럭 및 오토바이 부품"
 4243.T,Nix Inc,상품 화학
@@ -1323,10 +1319,10 @@ Symbol,Name,Industry
 4256.T,CYND Co Ltd,IT 서비스 및 컨설팅
 4258.T,Amiya Corp,소프트웨어
 4259.T,ExaWizards Inc.,IT 서비스 및 컨설팅
-4260.T,Hybrid Technologies Co Ltd,소프트웨어
+4260.T,Hybrid Technologies Co.  Ltd.,소프트웨어
 4261.T,AsiaQuest Co Ltd,IT 서비스 및 컨설팅
 4262.T,NIFTY Lifestyle Co Ltd,온라인 서비스
-4263.T,Susmed Inc,IT 서비스 및 컨설팅
+4263.T,SUSMED Inc.,IT 서비스 및 컨설팅
 4264.T,SECURE Inc,IT 서비스 및 컨설팅
 4265.T,Institution For A Global Society Corp,소프트웨어
 4270.T,BeeX Inc,IT 서비스 및 컨설팅
@@ -1387,8 +1383,8 @@ Symbol,Name,Industry
 4376.T,Kufu Company Holdings Inc,온라인 서비스
 4377.T,One Career Inc,온라인 서비스
 4378.T,CINC Corp,소프트웨어
-4379.T,Photosynth Inc,경영 지원 서비스
-437A.T,Jwave Co Ltd,고용 서비스
+4379.T,Photosynth inc.,경영 지원 서비스
+437A.T,Jwave Co. Ltd,고용 서비스
 4380.T,M-mart Inc,온라인 서비스
 4381.T,Bplats Inc,IT 서비스 및 컨설팅
 4382.T,HEROZ Inc,소프트웨어
@@ -1415,7 +1411,7 @@ Symbol,Name,Industry
 4409.T,Toho Chemical Industry Co Ltd,특수 화학제
 4410.T,Harima Chemicals Group Inc,상품 화학
 4412.T,Science Arts Inc,IT 서비스 및 컨설팅
-4413.T,Baudroie Inc,IT 서비스 및 컨설팅
+4413.T,baudroie inc.,IT 서비스 및 컨설팅
 4414.T,Flect Co Ltd,소프트웨어
 4415.T,Broad Enterprise Co Ltd,통신 및 네트워킹
 4416.T,True Data Inc,온라인 서비스
@@ -1423,7 +1419,7 @@ Symbol,Name,Industry
 4418.T,Japan Data Science Consortium Co Ltd,IT 서비스 및 컨설팅
 4419.T,Finatext Holdings Ltd.,IT 서비스 및 컨설팅
 441A.T,NE Inc,소프트웨어
-4420.T,eSOL Co Ltd,소프트웨어
+4420.T,eSOL Co. Ltd.,소프트웨어
 4421.T,D I System Co Ltd,소프트웨어
 4422.T,Valuenex Japan Inc,경영 지원 서비스
 4424.T,Amazia Inc,소프트웨어
@@ -1431,7 +1427,7 @@ Symbol,Name,Industry
 4426.T,Passlogy Co Ltd,소프트웨어
 4427.T,EduLab Inc,IT 서비스 및 컨설팅
 4428.T,Sinops Inc,소프트웨어
-4429.T,Ricksoft Co Ltd,IT 서비스 및 컨설팅
+4429.T,Ricksoft Co.  Ltd.,IT 서비스 및 컨설팅
 442A.T,Classico Inc,의류 및 액세서리
 4430.T,Tokai Soft Co Ltd,소프트웨어
 4431.T,Smaregi  Inc.,소프트웨어
@@ -1450,7 +1446,7 @@ Symbol,Name,Industry
 4445.T,Living Technologies Inc,온라인 서비스
 4446.T,Link-U Group Inc,광고 및 마케팅
 4447.T,PBsystems Inc,IT 서비스 및 컨설팅
-4448.T,kubell Co Ltd,소프트웨어
+4448.T,kubell Co.  Ltd.,소프트웨어
 4449.T,Giftee Inc,온라인 서비스
 444A.T,Aitel Co Ltd,"자동차 차량, 부품 및 서비스 소매"
 4450.T,Power Solutions Ltd,IT 서비스 및 컨설팅
@@ -1459,13 +1455,13 @@ Symbol,Name,Industry
 4461.T,DKS Co Ltd,다각적 화학 산업
 4462.T,Ishihara Chemical Co Ltd,특수 화학제
 4463.T,Nicca Chemical Co Ltd,특수 화학제
-4464.T,Soft99 Corp,"자동차, 트럭 및 오토바이 부품"
+4464.T,SOFT99corporation,"자동차, 트럭 및 오토바이 부품"
 4465.T,Niitaka Co Ltd,가정용 제품
 446A.T,Northsand Inc,IT 서비스 및 컨설팅
-4471.T,Sanyo Chemical Industries Ltd,상품 화학
+4471.T,SANYO CHEMICAL INDUSTRIES  LTD.,상품 화학
 4475.T,Hennge KK,IT 서비스 및 컨설팅
 4476.T,AI Cross Inc,소프트웨어
-4477.T,Base Inc,온라인 서비스
+4477.T,BASE  Inc.,온라인 서비스
 4478.T,freee K.K.,소프트웨어
 4479.T,Makuake Inc,온라인 서비스
 4480.T,Medley Inc,고용 서비스
@@ -1558,11 +1554,11 @@ Symbol,Name,Industry
 4623.T,Asahipen Corp,상품 화학
 4624.T,Isamu Paint Co Ltd,상품 화학
 4625.T,Atomix Co Ltd,상품 화학
-4626.T,Taiyo Holdings Co Ltd,특수 화학제
+4626.T,TAIYO HOLDINGS CO.  LTD.,특수 화학제
 4627.T,Natoco Co Ltd,상품 화학
 4628.T,SK Kaken Co Ltd,상품 화학
 4629.T,Daishin Chemical Co Ltd,상품 화학
-462A.T,Fundinno Inc,핀테크
+462A.T,FUNDINNO INC.,핀테크
 4631.T,DIC Corporation,특수 화학제
 4633.T,SAKATA INX CORPORATION,특수 화학제
 4634.T,artience Co Ltd,특수 화학제
@@ -1570,7 +1566,7 @@ Symbol,Name,Industry
 463A.T,Intellex Holdings Co Ltd,"부동산 임대, 개발 및 운영"
 4641.T,Altech Corp,고용 서비스
 4642.T,Original Engineering Consultants Co Ltd,경영 지원 서비스
-4644.T,Imagineer Co.  Ltd,온라인 서비스
+4644.T,Imagineer Co Ltd,온라인 서비스
 4645.T,Ichishin Holdings Co Ltd,기타 교육 서비스 제공
 464A.T,QPS Holdings Inc,항공우주 및 방위
 4650.T,SD Entertainment Inc,여가 및 오락시설
@@ -1580,7 +1576,7 @@ Symbol,Name,Industry
 4659.T,AJIS Co Ltd,경영 지원 서비스
 4661.T,ORIENTAL LAND CO.  LTD.,여가 및 오락시설
 4662.T,Focus Systems Corp,IT 서비스 및 컨설팅
-4664.T,Japan Reliance Service Corp,경영 지원 서비스
+4664.T,JAPAN RELIANCE SERVICE CORPORATION,경영 지원 서비스
 4665.T,Duskin Co Ltd,경영 지원 서비스
 4666.T,PARK24 Co.  Ltd.,고속도로 및 철도
 4667.T,Aisan Technology Co Ltd,소프트웨어
@@ -1607,13 +1603,13 @@ Symbol,Name,Industry
 4709.T,ID Holdings Corp,IT 서비스 및 컨설팅
 470A.T,Local Inc,어업 및 농업
 4712.T,KeyHolder Inc,여가 및 오락시설
-4714.T,Riso Kyoiku Group Corp,기타 교육 서비스 제공
+4714.T,RISO KYOIKU GROUP CORPORATION,기타 교육 서비스 제공
 4716.T,Oracle Corp Japan,소프트웨어
 4718.T,Waseda Academy Co Ltd,기타 교육 서비스 제공
 4719.T,Alpha Systems Inc,소프트웨어
 471A.T,NS Group Inc,경영 지원 서비스
 4720.T,Johnan Academic Preparatory Institute Inc,기타 교육 서비스 제공
-4722.T,Future Corp,IT 서비스 및 컨설팅
+4722.T,Future Corporation,IT 서비스 및 컨설팅
 4725.T,CAC Holdings Corp,IT 서비스 및 컨설팅
 4728.T,Tose Co Ltd,소프트웨어
 472A.T,Mirrativ Inc,온라인 서비스
@@ -1653,8 +1649,8 @@ Symbol,Name,Industry
 4809.T,Paraca Inc,고속도로 및 철도
 480A.T,LiB Consulting Co Ltd,경영 지원 서비스
 4811.T,DreamArts Corp,소프트웨어
-4812.T,Dentsu Soken Inc,IT 서비스 및 컨설팅
-4813.T,Access Co Ltd,소프트웨어
+4812.T,DENTSU SOKEN INC.,IT 서비스 및 컨설팅
+4813.T,ACCESS CO.  LTD.,소프트웨어
 4814.T,Nextware Ltd,IT 서비스 및 컨설팅
 4816.T,Toei Animation Co Ltd,엔터테인먼트 제작
 4819.T,Digital Garage  Inc.,IT 서비스 및 컨설팅
@@ -1663,7 +1659,7 @@ Symbol,Name,Industry
 4825.T,Weathernews Inc,경영 지원 서비스
 4826.T,Computer Institute of Japan  Ltd.,IT 서비스 및 컨설팅
 4828.T,Business Engineering Corp,IT 서비스 및 컨설팅
-4829.T,Nihon Enterprise Co. Ltd.,IT 서비스 및 컨설팅
+4829.T,Nihon Enterprise Group Co.  Ltd.,IT 서비스 및 컨설팅
 4832.T,JFE Systems Inc,IT 서비스 및 컨설팅
 4833.T,Def Consulting Inc,고용 서비스
 4838.T,Space Shower Skiyaki Holdings Inc,엔터테인먼트 제작
@@ -1672,7 +1668,7 @@ Symbol,Name,Industry
 4840.T,Triis Inc,건설 및 엔지니어링
 4845.T,Scala Inc,IT 서비스 및 컨설팅
 4847.T,Intelligent Wave Inc,IT 서비스 및 컨설팅
-4848.T,Fullcast Holdings Co Ltd,고용 서비스
+4848.T,FULLCAST HOLDINGS CO.  LTD.,고용 서비스
 4849.T,en Inc,고용 서비스
 484A.T,NewsedTech Co Ltd,컴퓨터 및 전자 제품 소매
 485A.T,PowerX Inc,전기 부품 및 장비
@@ -1681,7 +1677,7 @@ Symbol,Name,Industry
 4881.T,FunPep Co Ltd,생명 공학 및 의학 연구
 4882.T,Perseus Proteomics Inc,제약
 4883.T,Modalis Therapeutics Corp,생명 공학 및 의학 연구
-4884.T,Kringle Pharma Inc,생명 공학 및 의학 연구
+4884.T,Kringle Pharma  Inc.,생명 공학 및 의학 연구
 4885.T,Muromachi Chemicals Inc,제약
 4886.T,ASKA Pharmaceutical Holdings Co Ltd,제약
 4887.T,SAWAI GROUP HOLDINGS Co.  Ltd.,제약
@@ -1756,7 +1752,7 @@ Symbol,Name,Industry
 5026.T,Tripleize Co Ltd,IT 서비스 및 컨설팅
 5027.T,AnyMind Group Inc,광고 및 마케팅
 5028.T,SecondXight Analytica Inc,IT 서비스 및 컨설팅
-5029.T,Circlace Inc,IT 서비스 및 컨설팅
+5029.T,circlace Inc,IT 서비스 및 컨설팅
 5031.T,Moi Corp,소프트웨어
 5032.T,ANYCOLOR Inc.,엔터테인먼트 제작
 5033.T,Nulab Inc,소프트웨어
@@ -1769,7 +1765,7 @@ Symbol,Name,Industry
 504A.T,Innovacell Inc.,제약
 505A.T,Geekly Inc,
 506A.T,Sinkanurse Inc,
-5071.T,VIS Co Ltd,주택 개조 제품 및 서비스 소매
+5071.T,VIS Co.  Ltd.,주택 개조 제품 및 서비스 소매
 5072.T,Art Force Japan Co Ltd,건설 및 엔지니어링
 5074.T,Tess Holdings Co Ltd,전력 유틸리티
 5076.T,INFRONEER Holdings Inc.,건설 및 엔지니어링
@@ -1813,7 +1809,7 @@ Symbol,Name,Industry
 5194.T,Sagami Rubber Industries Co Ltd,개인 생활 필수 용품
 5195.T,Bando Chemical Industries Ltd,산업용 기계 및 장비
 5199.T,Fuji Latex Co Ltd,산업용 기계 및 장비
-519A.T,Basic Inc,소프트웨어
+519A.T,Basic Inc.,소프트웨어
 5201.T,AGC Inc.,건설 자재 및 비품
 5204.T,Ishizuka Glass Co Ltd,용기(종이 제외) 및 포장재
 5208.T,Arisawa Mfg Co Ltd,전자 장비 및 부품
@@ -1862,7 +1858,7 @@ Symbol,Name,Industry
 5287.T,Ito Yogyo Co Ltd,건설 자재
 5288.T,Asia Pile Holdings Corp,건설 자재
 528A.T,Free Style Inc,IT 서비스 및 컨설팅
-5290.T,Vertex Corp,건설 자재
+5290.T,Vertex Corporation,건설 자재
 5301.T,Tokai Carbon Co Ltd,상품 화학
 5302.T,Nippon Carbon Co Ltd,전기 부품 및 장비
 5304.T,SEC Carbon Ltd,전기 부품 및 장비
@@ -1912,7 +1908,6 @@ Symbol,Name,Industry
 547A.T,Muninova Holdings Inc,소비자 대출
 5480.T,Nippon Yakin Kogyo Co Ltd,철 및 강철
 5482.T,Aichi Steel Corp,철 및 강철
-5484.T,Tohoku Steel Co. Ltd.,철 및 강철
 548A.T,SystemEXE Inc,IT 서비스 및 컨설팅
 5491.T,Nippon Kinzoku Co Ltd,철 및 강철
 549A.T,Hito-to-hito Holdings Co Ltd,경영 지원 서비스
@@ -1926,26 +1921,26 @@ Symbol,Name,Industry
 5533.T,Elitz Holdings Co Ltd,"부동산 임대, 개발 및 운영"
 5534.T,Angel Group Inc,"호텔, 모텔 및 크루즈 라인"
 5535.T,Migalo Holdings Inc,부동산 서비스
-5536.T,Kyobashi Art Residence Co Ltd,"부동산 임대, 개발 및 운영"
+5536.T,Kyobashi Art Residence Co. Ltd.,"부동산 임대, 개발 및 운영"
 5537.T,AlbaLink Co Ltd,"부동산 임대, 개발 및 운영"
 5541.T,Pacific Metals Co Ltd,특수 채굴 및 금속
 5542.T,Shinhokoku Material Corp,철 및 강철
 554A.T,Batonz. Co Ltd,온라인 서비스
 555A.T,Hokuoh Group Inc,지상 화물 및 물류
-5563.T,Nippon Denko Co Ltd,철 및 강철
+5563.T,Nippon Denko Co.  Ltd.,철 및 강철
 556A.T,INUNEKO-SEIKATSU Co. Ltd.,식품 가공
 5570.T,Jenoba Co Ltd,IT 서비스 및 컨설팅
 5571.T,Excite Holdings Co Ltd,무선 통신 서비스
 5572.T,Ridge-i Inc,IT 서비스 및 컨설팅
-5573.T,Doraku Holdings Co Ltd,IT 서비스 및 컨설팅
+5573.T,Doraku Holdings Co.  Ltd.,IT 서비스 및 컨설팅
 5574.T,ABEJA Inc,IT 서비스 및 컨설팅
 5575.T,Globee Inc,기타 교육 서비스 제공
 5576.T,O.B.System Inc,IT 서비스 및 컨설팅
 5578.T,AR Advanced Technology Inc,IT 서비스 및 컨설팅
 557A.T,Feriest Co Ltd,광고 및 마케팅
 5580.T,Prodelight Co Ltd,통합 통신 서비스
-5581.T,Chi Technology Co Ltd,IT 서비스 및 컨설팅
-5582.T,GRID Inc,IT 서비스 및 컨설팅
+5581.T,Chi-technology Co. Ltd.,IT 서비스 및 컨설팅
+5582.T,GRID Inc.,IT 서비스 및 컨설팅
 5584.T,Strawberry jams Co Ltd,IT 서비스 및 컨설팅
 5586.T,Laboro.AI Inc,IT 서비스 및 컨설팅
 5587.T,Inbound Platform Corp,여가 및 오락시설
@@ -1955,19 +1950,19 @@ Symbol,Name,Industry
 5590.T,Netstars Co Ltd,핀테크
 5591.T,AVILEN Inc,소프트웨어
 5592.T,Kusurinomadoguchi Inc,첨단 의료 장비 및 기술
-5594.T,M.D.B Corp,IT 서비스 및 컨설팅
+5594.T,M.D.B Corporation,IT 서비스 및 컨설팅
 5597.T,Blue Innovation Co Ltd,IT 서비스 및 컨설팅
 5598.T,Yottavias Co Ltd,건설 및 엔지니어링
 5599.T,S&J Corp,IT 서비스 및 컨설팅
 559A.T,Umenoyado Brewery Co Ltd,증류주 및 포도주
 5602.T,Kurimoto Ltd,철 및 강철
-5603.T,Kogi Corp,철 및 강철
+5603.T,KOGI CORPORATION,철 및 강철
 5609.T,Nippon Chuzo KK,철 및 강철
 560A.T,Okada Corporation Inc,레스토랑 및 바
 5612.T,NIPPON CHUTETSUKAN K.K.,철 및 강철
-5616.T,Ame Kaze Taiyo Inc,소프트웨어
+5616.T,Ame Kaze Taiyo  Inc.,소프트웨어
 5618.T,Nyle Inc,광고 및 마케팅
-5619.T,MRSO Inc,소프트웨어
+5619.T,MRSO Inc.,소프트웨어
 561A.T,MarksLife Co Ltd,부동산 서비스
 5620.T,SPO Entertainment Inc,엔터테인먼트 제작
 5621.T,Human Technologies  Inc.,소프트웨어
@@ -2019,7 +2014,7 @@ Symbol,Name,Industry
 5834.T,SBI Leasing Services Co Ltd,기업 금융 서비스
 5838.T,Rakuten Bank Ltd,은행
 583A.T,Real Estate Distribution System Co Ltd,부동산 서비스
-5840.T,Nippon Souken Co Ltd,복합보험 및 중개인
+5840.T,Nippon Souken Co. Ltd.,복합보험 및 중개인
 5842.T,Integral Group Corporation,투자 관리 및 펀드 운영
 5843.T,Nippon Insure Co Ltd,손해보험
 5844.T,Kyoto Financial Group  Inc.,은행
@@ -2062,7 +2057,7 @@ Symbol,Name,Industry
 5923.T,Takadakiko Steel Construction Co Ltd,건설 및 엔지니어링
 5928.T,Almetax Manufacturing Co Ltd,건설 자재 및 비품
 5929.T,Sanwa Holdings Corporation,건설 자재 및 비품
-5930.T,Bunka Shutter Co Ltd,건설 자재 및 비품
+5930.T,Bunka Shutter Co.  Ltd.,건설 자재 및 비품
 5932.T,Sankyo Tateyama Inc,건설 자재 및 비품
 5933.T,Alinco Inc,건설 자재 및 비품
 5936.T,Toyo Shutter Co Ltd,건설 자재 및 비품
@@ -2084,7 +2079,7 @@ Symbol,Name,Industry
 5955.T,Wise Holdings Co Ltd,산업용 기계 및 장비
 5956.T,Toso Co Ltd,건설 자재 및 비품
 5957.T,Nitto Seiko Co Ltd,산업용 기계 및 장비
-5958.T,Sanyo Industries Ltd,건설 자재 및 비품
+5958.T,SANYO INDUSTRIES  LTD.,건설 자재 및 비품
 5959.T,Okabe Co Ltd,건설 자재 및 비품
 595A.T,Fujikosan Co Ltd,"부동산 임대, 개발 및 운영"
 5962.T,Asaka Industrial Co Ltd,"가전제품, 도구 및 가정 용품"
@@ -2099,7 +2094,7 @@ Symbol,Name,Industry
 5975.T,Topre Corp,"자동차, 트럭 및 오토바이 부품"
 5976.T,Neturen Co Ltd,철 및 강철
 597A.T,andUS. Inc,개인 생활 필수 용품
-5981.T,Tokyo Rope Mfg Co Ltd,철 및 강철
+5981.T,TOKYO ROPE MFG. CO.  LTD.,철 및 강철
 5982.T,Maruzen Co Ltd,산업용 기계 및 장비
 5983.T,Iwabuchi Corp,산업용 기계 및 장비
 5984.T,Kanefusa Corp,산업용 기계 및 장비
@@ -2124,21 +2119,20 @@ Symbol,Name,Industry
 6022.T,Akasaka Diesels Ltd,조선
 6023.T,DAIHATSU INFINEARTH MFG.CO. LTD.,조선
 6027.T,Bengo4.com Inc,온라인 서비스
-6029.T,Artra Group Corp,의료 시설 및 서비스
+6029.T,Artra Group Corporation,의료 시설 및 서비스
 602A.T,Rex Advisors Co Ltd,고용 서비스
 6030.T,Adventure Inc,여가 및 오락시설
 6031.T,ZETA INC.,IT 서비스 및 컨설팅
 6033.T,Extreme Co Ltd,IT 서비스 및 컨설팅
 6034.T,MRT Inc,고용 서비스
 6035.T,IR Japan Holdings Ltd,경영 지원 서비스
-6036.T,KeePer Technical Laboratory Co Ltd,개인 서비스
+6036.T,KeePer Technical Laboratory Co.  Ltd.,개인 서비스
 6037.T,Rakumachi Inc,온라인 서비스
 6038.T,IID Inc,광고 및 마케팅
 6039.T,Japan Animal Referral Medical Center Co Ltd,의료 시설 및 서비스
 603A.T,i Grid Solutions Inc,전력 유틸리티
 6040.T,Nippon Ski Resort Development Co Ltd,여가 및 오락시설
 6042.T,Nikki Co Ltd,"자동차, 트럭 및 오토바이 부품"
-6044.T,Sanki Service Corp,경영 지원 서비스
 6045.T,Rentracks Co Ltd,광고 및 마케팅
 6046.T,Linkbal Inc,개인 서비스
 6047.T,Gunosy Inc,소프트웨어
@@ -2160,12 +2154,12 @@ Symbol,Name,Industry
 6074.T,JSS Corp,개인 서비스
 6078.T,Value HR Co Ltd,의료 시설 및 서비스
 607A.T,every  Inc.,온라인 서비스
-6080.T,M&A Capital Partners Co Ltd,투자 은행 및 중개 서비스
+6080.T,M&A Capital Partners Co. Ltd.,투자 은행 및 중개 서비스
 6081.T,Allied Architects Inc,IT 서비스 및 컨설팅
 6082.T,Ride On Express Holdings Co Ltd,레스토랑 및 바
 6083.T,ERI Holdings Co Ltd,부동산 서비스
 6085.T,Architects Studio Japan Inc,경영 지원 서비스
-6086.T,Shin Maint Holdings Co Ltd,경영 지원 서비스
+6086.T,SANKI Shin Maint Holdings Co.  Ltd.,경영 지원 서비스
 6087.T,Abist Co Ltd,경영 지원 서비스
 6088.T,SIGMAXYZ Holdings Inc,경영 지원 서비스
 6089.T,Will Group Inc,고용 서비스
@@ -2174,7 +2168,7 @@ Symbol,Name,Industry
 6092.T,EnBio Holdings Inc,환경 서비스 및 장비
 6093.T,Mitra Group Inc,부동산 서비스
 6094.T,FreakOut Holdings Inc,광고 및 마케팅
-6098.T,Recruit Holdings Co Ltd,고용 서비스
+6098.T,Recruit Holdings Co. Ltd.,고용 서비스
 6099.T,Elan Corp,의료 시설 및 서비스
 6101.T,Tsugami Corp,산업용 기계 및 장비
 6103.T,Okuma Corp,산업용 기계 및 장비
@@ -2184,7 +2178,7 @@ Symbol,Name,Industry
 6125.T,OKAMOTO MACHINE TOOL WORKS LTD.,산업용 기계 및 장비
 6134.T,Fuji Corp (Aichi),산업용 기계 및 장비
 6135.T,Makino Milling Machine Co Ltd,산업용 기계 및 장비
-6136.T,OSG Corp,산업용 기계 및 장비
+6136.T,OSG Corporation,산업용 기계 및 장비
 6137.T,KOIKE SANSO KOGYO CO. LTD.,산업용 기계 및 장비
 6138.T,Dijet Industrial Co Ltd,산업용 기계 및 장비
 6140.T,Asahi Diamond Industrial Co Ltd,산업용 기계 및 장비
@@ -2209,14 +2203,14 @@ Symbol,Name,Industry
 6167.T,Fuji Die Co Ltd,산업용 기계 및 장비
 6168.T,One Group Corp,산업용 기계 및 장비
 616A.T,SURIGIKEN CO. LTD.,IT 서비스 및 컨설팅
-6171.T,CE Management Integrated Laboratory Co Ltd,건설 및 엔지니어링
-6174.T,Dentas Co Ltd,"의료 장비, 물품 및 유통"
-6176.T,Brangista Inc,소비자 출판
+6171.T,C.E.Management Integrated Laboratory Co.Ltd,건설 및 엔지니어링
+6174.T,DENTAS CO. LTD.,"의료 장비, 물품 및 유통"
+6176.T,Brangista Inc.,소비자 출판
 6177.T,AppBank Inc,온라인 서비스
 6178.T,Japan Post Holdings Co Ltd,생명 및 건강 보험
 617A.T,Reicious Co.  Ltd.,"부동산 임대, 개발 및 운영"
 6180.T,GMO Media Inc,온라인 서비스
-6181.T,Tameny Inc,개인 서비스
+6181.T,Tameny Inc.,개인 서비스
 6182.T,MetaReal Corp,경영 지원 서비스
 6183.T,BELLSYSTEM24 HOLDINGS  INC.,경영 지원 서비스
 6184.T,Kamakura Shinsho Ltd,온라인 서비스
@@ -2251,7 +2245,7 @@ Symbol,Name,Industry
 622A.T,Techno Craft Corporation,소프트웨어
 6230.T,Sanei Ltd,건설 자재 및 비품
 6231.T,Kimura Kohki Co Ltd,전기 부품 및 장비
-6232.T,ACSL Ltd,항공우주 및 방위
+6232.T,ACSL Ltd.,항공우주 및 방위
 6233.T,KLASS Corp,산업용 기계 및 장비
 6235.T,Optorun Co Ltd,전자 장비 및 부품
 6237.T,Iwaki Co Ltd,산업용 기계 및 장비
@@ -2297,7 +2291,7 @@ Symbol,Name,Industry
 6301.T,KOMATSU LTD.,중장비 및 차량
 6302.T,Sumitomo Heavy Industries Ltd,산업용 기계 및 장비
 6305.T,Hitachi Construction Machinery Co Ltd,중장비 및 차량
-6306.T,Nikko Co Ltd,중장비 및 차량
+6306.T,NIKKO CO.  LTD.,중장비 및 차량
 6307.T,Sansei Co Ltd,산업용 기계 및 장비
 6309.T,TOMOE ENGINEERING CO. LTD.,상품 화학
 6310.T,Iseki&Co Ltd,중장비 및 차량
@@ -2320,7 +2314,7 @@ Symbol,Name,Industry
 6336.T,Ishii Hyoki Co Ltd,반도체
 6337.T,Tesec Corp,반도체 장비 및 테스트
 6338.T,Takatori Corp,반도체 장비 및 테스트
-6339.T,Sintokogio Ltd,산업용 기계 및 장비
+6339.T,Sintokogio Ltd.,산업용 기계 및 장비
 6340.T,Shibuya Corp,산업용 기계 및 장비
 6342.T,Taihei Machinery Works Ltd,산업용 기계 및 장비
 6343.T,Freesia Macross Corp,주택 건설
@@ -2343,7 +2337,7 @@ Symbol,Name,Industry
 6368.T,Organo Corp,환경 서비스 및 장비
 6369.T,Toyo Kanetsu KK,산업용 기계 및 장비
 6370.T,Kurita Water Industries Ltd.,환경 서비스 및 장비
-6371.T,Tsubakimoto Chain Co,산업용 기계 및 장비
+6371.T,TSUBAKIMOTO CHAIN CO.,산업용 기계 및 장비
 6376.T,Nikkiso Co Ltd,산업용 기계 및 장비
 6378.T,Kimura Chemical Plants Co Ltd,산업용 기계 및 장비
 6379.T,Raiznext Corp,건설 및 엔지니어링
@@ -2386,7 +2380,7 @@ Symbol,Name,Industry
 6444.T,Sanden Corp,"자동차, 트럭 및 오토바이 부품"
 6445.T,Janome Corp,"가전제품, 도구 및 가정 용품"
 6448.T,BROTHER INDUSTRIES  LTD.,사무기기
-6454.T,Max Co Ltd,산업용 기계 및 장비
+6454.T,MAX CO.  LTD.,산업용 기계 및 장비
 6455.T,Morita Holdings Corp,중장비 및 차량
 6457.T,Glory Ltd,산업용 기계 및 장비
 6458.T,SINKO INDUSTRIES LTD.,전기 부품 및 장비
@@ -2413,6 +2407,7 @@ Symbol,Name,Industry
 6484.T,KVK Corp,건설 자재 및 비품
 6485.T,Maezawa Kyuso Industries Co Ltd,산업용 기계 및 장비
 6488.T,Yoshitake Inc,산업용 기계 및 장비
+648A.T,LECRE Inc.,소프트웨어
 6490.T,PILLAR Corp,산업용 기계 및 장비
 6492.T,Okano Valve Mfg. Co Ltd,산업용 기계 및 장비
 6493.T,Nittan Corp,"자동차, 트럭 및 오토바이 부품"
@@ -2421,6 +2416,7 @@ Symbol,Name,Industry
 6496.T,Nakakita Seisakusho Co Ltd,산업용 기계 및 장비
 6497.T,Hamai Industries Ltd,산업용 기계 및 장비
 6498.T,Kitz Corp,산업용 기계 및 장비
+649A.T,H.K.K Investment Co. Ltd.,"부동산 임대, 개발 및 운영"
 6501.T,Hitachi  Ltd.,소비재 대기업
 6503.T,Mitsubishi Electric Corporation,소비재 대기업
 6504.T,FUJI ELECTRIC CO.  LTD.,전기 부품 및 장비
@@ -2439,14 +2435,16 @@ Symbol,Name,Industry
 6525.T,KOKUSAI ELECTRIC CORPORATION,반도체 장비 및 테스트
 6526.T,Socionext Inc.,반도체
 6527.T,Waka Manufacturing Co Ltd,전자 장비 및 부품
+652A.T,toggle holdings  Inc.,"부동산 임대, 개발 및 운영"
 6532.T,BayCurrent Inc,경영 지원 서비스
 6533.T,Orchestra Holdings Inc,광고 및 마케팅
 6535.T,i-mobile Co. Ltd.,온라인 서비스
 6537.T,Washhouse Co Ltd,개인 서비스
 6538.T,Disruptors Inc,고용 서비스
 6539.T,Matching Service Japan Co Ltd,고용 서비스
+653A.T,MabGenesis Inc.,제약
 6540.T,Semba Corp,건설 및 엔지니어링
-6543.T,Nissen Inc,광고 및 마케팅
+6543.T,NISSEN INC.,광고 및 마케팅
 6544.T,Japan Elevator Service Holdings Co Ltd,경영 지원 서비스
 6545.T,Internet Infinity Inc,의료 시설 및 서비스
 6546.T,Fulltech Co Ltd,건설 및 엔지니어링
@@ -2454,19 +2452,20 @@ Symbol,Name,Industry
 6548.T,Tabikobo Co Ltd,여가 및 오락시설
 6549.T,DM Solutions Co Ltd,광고 및 마케팅
 6551.T,Tsunagu Group Holdings Inc,고용 서비스
-6552.T,GameWith Inc,온라인 서비스
+6552.T,GameWith  Inc.,온라인 서비스
 6554.T,SUS Co Ltd,고용 서비스
 6555.T,Ms&Consulting Co Ltd,광고 및 마케팅
 6557.T,AIAI Group Corp,개인 서비스
-6558.T,Cookbiz Co Ltd,고용 서비스
+6558.T,Cookbiz Co. ltd,고용 서비스
 6560.T,LTS Inc,경영 지원 서비스
 6561.T,Hanatour Japan Co Ltd,여가 및 오락시설
 6562.T,Geniee  Inc.,광고 및 마케팅
-6563.T,Mirai Works Inc,고용 서비스
+6563.T,Mirai Works Inc.,고용 서비스
 6564.T,Midac Holdings Co Ltd,환경 서비스 및 장비
 6565.T,ABhotel Co Ltd,"호텔, 모텔 및 크루즈 라인"
 6566.T,Kaname Kogyo Co Ltd,환경 서비스 및 장비
-6568.T,KNC Laboratories Co Ltd,상품 화학
+6568.T,Knc Laboratories Co.  Ltd,상품 화학
+656A.T,Allganize Holdings Inc.,IT 서비스 및 컨설팅
 6570.T,Kyowa Corp,여가 및 오락시설
 6571.T,QB Net Holdings Co Ltd,개인 서비스
 6572.T,OPEN Group  Inc.,IT 서비스 및 컨설팅
@@ -2476,23 +2475,26 @@ Symbol,Name,Industry
 6577.T,Bestone.Com Co Ltd,여가 및 오락시설
 6578.T,Correc Holdings Inc,통합 통신 서비스
 6579.T,LOGLY Inc,온라인 서비스
+657A.T,HiJoJo Partners Inc.,투자 관리 및 펀드 운영
 6580.T,Writeup Co Ltd,경영 지원 서비스
 6584.T,Sanoh Industrial Co.  Ltd.,"자동차, 트럭 및 오토바이 부품"
 6586.T,Makita Corporation,산업용 기계 및 장비
 6588.T,Toshiba Tec Corp,사무기기
+658A.T,estie  inc.,온라인 서비스
 6590.T,Shibaura Mechatronics Corp,반도체 장비 및 테스트
 6592.T,MABUCHI MOTOR CO.  LTD.,전기 부품 및 장비
 6594.T,NIDEC CORPORATION,전기 부품 및 장비
 6596.T,Tsukubaseiko Co Ltd,반도체
 6597.T,HPC Systems Inc,컴퓨터 하드웨어
 6599.T,Ebrains Inc,컴퓨터 하드웨어
+660A.T,RECEPTIONIST  Inc.,소프트웨어
 6612.T,Balmuda Inc,"가전제품, 도구 및 가정 용품"
 6613.T,QD Laser Inc,반도체
 6614.T,Shikino High Tech Co Ltd,반도체 장비 및 테스트
 6615.T,UMC Electronics Co Ltd,전자 장비 및 부품
 6616.T,Torex Semiconductor Ltd,반도체
 6617.T,Takaoka Toko Co Ltd,전기 부품 및 장비
-6619.T,W-Scope Corp,전기 부품 및 장비
+6619.T,W-SCOPE Corporation,전기 부품 및 장비
 6620.T,Miyakoshi Holdings Inc,"부동산 임대, 개발 및 운영"
 6622.T,DAIHEN Corporation,중전기장비
 6625.T,JALCO Holdings Inc.,"부동산 임대, 개발 및 운영"
@@ -2506,11 +2508,13 @@ Symbol,Name,Industry
 6635.T,Di-Nikko Engineering Co Ltd,전자 장비 및 부품
 6637.T,Terasaki Electric Co Ltd,전기 부품 및 장비
 6638.T,Mimaki Engineering Co Ltd,컴퓨터 하드웨어
+663A.T,iglobe inc.,IT 서비스 및 컨설팅
 6643.T,Togami Electric Mfg Co Ltd,전기 부품 및 장비
 6644.T,Osaki Electric Co Ltd,전기 부품 및 장비
 6645.T,OMRON Corporation,전기 부품 및 장비
 6647.T,Morio Denki Co Ltd,전기 부품 및 장비
 6648.T,Kawaden Corp,전기 부품 및 장비
+664A.T,TOKIUM Inc.,IT 서비스 및 컨설팅
 6651.T,Nitto Kogyo Corp,전기 부품 및 장비
 6652.T,IDEC Corp,전기 부품 및 장비
 6653.T,Seiko Electric Co Ltd,중전기장비
@@ -2528,25 +2532,30 @@ Symbol,Name,Industry
 6676.T,Buffalo Inc (Chiyoda),컴퓨터 하드웨어
 6677.T,SK-Electronics Co Ltd,반도체
 6678.T,Techno Medica Co Ltd,"의료 장비, 물품 및 유통"
+667A.T,Japan Home Shield Co.  Ltd.,채굴 지원 서비스 및 장비
 6694.T,Zoom Corp,컴퓨터 및 전자 제품 소매
-6695.T,Castrico Co Ltd,반도체 장비 및 테스트
+6695.T,Castrico Co.  Ltd.,반도체 장비 및 테스트
 6696.T,TRaaS On Product Inc,전자 장비 및 부품
 6699.T,DIAMOND ELECTRIC HOLDINGS Co.  Ltd.,전자 장비 및 부품
+669A.T,M&A Loyal Advisory Co.  Ltd.,투자 은행 및 중개 서비스
 6701.T,NEC Corporation,IT 서비스 및 컨설팅
 6702.T,Fujitsu Limited,IT 서비스 및 컨설팅
 6703.T,Oki Electric Industry Co Ltd,사무기기
 6706.T,DKK Co Ltd,통신 및 네트워킹
 6707.T,Sanken Electric Co.  Ltd.,반도체
+670A.T,InfiniCloud Co. Ltd.,IT 서비스 및 컨설팅
 6718.T,Aiphone Co Ltd,통신 및 네트워킹
 6721.T,Wintest Corp,반도체 장비 및 테스트
 6723.T,Renesas Electronics Corp,반도체
 6724.T,SEIKO EPSON CORPORATION,컴퓨터 하드웨어
-6727.T,Wacom Co Ltd,컴퓨터 하드웨어
+6727.T,Wacom Co.  Ltd.,컴퓨터 하드웨어
 6728.T,ULVAC  Inc.,반도체 장비 및 테스트
+672A.T,Ginza Corporation,
 6730.T,Axell Corp,반도체
 6731.T,Pixela Corp,가정용 전자 제품
 6736.T,Sun Corp,전자 장비 및 부품
 6737.T,Eizo Corp,컴퓨터 하드웨어
+673A.T,NOTA Inc.,"부동산 임대, 개발 및 운영"
 6740.T,Japan Display Inc.,전자 장비 및 부품
 6741.T,Nippon Signal Co Ltd,통신 및 네트워킹
 6742.T,Kyosan Electric Manufacturing Co Ltd,통신 및 네트워킹
@@ -2554,6 +2563,7 @@ Symbol,Name,Industry
 6744.T,Nohmi Bosai Ltd,비즈니스 지원 용품
 6745.T,HOCHIKI CORPORATION,비즈니스 지원 용품
 6748.T,Seiwa Electric Mfg Co Ltd,통신 및 네트워킹
+674A.T,Beyont Ltd.,IT 서비스 및 컨설팅
 6750.T,ELECOM CO.  LTD.,컴퓨터 하드웨어
 6752.T,Panasonic Holdings Corporation,가정용 전자 제품
 6753.T,Sharp Corp,가정용 전자 제품
@@ -2562,8 +2572,9 @@ Symbol,Name,Industry
 6758.T,Sony Group Corporation,가정용 전자 제품
 6762.T,TDK CORPORATION,전자 장비 및 부품
 6763.T,Teikoku Tsushin Kogyo Co Ltd,전자 장비 및 부품
-6768.T,Tamura Corp,전자 장비 및 부품
-6769.T,Thine Electronics Inc,반도체
+6768.T,TAMURA CORPORATION,전자 장비 및 부품
+6769.T,THine Electronics  Inc.,반도체
+676A.T,SmartNews  Inc.,소프트웨어
 6770.T,ALPS ALPINE CO.  LTD.,전자 장비 및 부품
 6771.T,Ikegami Tsushinki Co Ltd,통신 및 네트워킹
 6772.T,Tokyo Cosmos Electric Co Ltd,전기 부품 및 장비
@@ -2587,7 +2598,7 @@ Symbol,Name,Industry
 6809.T,TOA Corp (Hyogo),통신 및 네트워킹
 6810.T,Maxell Ltd,전자 장비 및 부품
 6814.T,Furuno Electric Co Ltd,통신 및 네트워킹
-6817.T,Sumida Corp,전자 장비 및 부품
+6817.T,SUMIDA CORPORATION,전자 장비 및 부품
 6819.T,Izu Shaboten Resort Co Ltd,여가 및 오락시설
 6820.T,Icom Inc,통신 및 네트워킹
 6822.T,Oi Electric Co Ltd,통신 및 네트워킹
@@ -2626,7 +2637,7 @@ Symbol,Name,Industry
 6877.T,Obara Group Inc,산업용 기계 및 장비
 6882.T,Sansha Electric Manufacturing Co Ltd,전기 부품 및 장비
 6888.T,Acmos Inc,IT 서비스 및 컨설팅
-6890.T,Ferrotec Corp,반도체
+6890.T,Ferrotec Corporation,반도체
 6894.T,Pulstec Industrial Co Ltd,전자 장비 및 부품
 6897.T,Twinbird Corp,"가전제품, 도구 및 가정 용품"
 6898.T,Tomita Electric Co Ltd,전자 장비 및 부품
@@ -2657,10 +2668,10 @@ Symbol,Name,Industry
 6951.T,JEOL Ltd.,사무기기
 6952.T,Casio Computer Co Ltd,가정용 전자 제품
 6954.T,Fanuc Corp,산업용 기계 및 장비
-6955.T,FDK Corp,전기 부품 및 장비
+6955.T,FDK CORPORATION,전기 부품 및 장비
 6958.T,CMK Corp,반도체
 6960.T,FUKUDA DENSHI CO.  LTD.,첨단 의료 장비 및 기술
-6961.T,Enplas Corp,반도체
+6961.T,ENPLAS CORPORATION,반도체
 6962.T,Daishinku Corp,전자 장비 및 부품
 6963.T,ROHM COMPANY LIMITED,반도체
 6964.T,Sanko Co Ltd,산업용 기계 및 장비
@@ -2669,13 +2680,13 @@ Symbol,Name,Industry
 6969.T,Matsuo Electric Co Ltd,전자 장비 및 부품
 6971.T,KYOCERA CORPORATION,전자 장비 및 부품
 6976.T,Taiyo Yuden Co Ltd,전자 장비 및 부품
-6977.T,Japan Resistor Mfg. Co Ltd,전기 부품 및 장비
+6977.T,Japan Resistor Mfg.Co. Ltd.,전기 부품 및 장비
 6981.T,Murata Manufacturing Co.  Ltd.,전자 장비 및 부품
 6982.T,Lead Co Inc,"자동차, 트럭 및 오토바이 부품"
 6986.T,Futaba Corp,전기 부품 및 장비
 6988.T,NITTO DENKO CORPORATION,특수 화학제
 6989.T,Hokuriku Electric Industry Co Ltd,전자 장비 및 부품
-6993.T,Daikokuya Holdings Co Ltd,기타 전문 소매
+6993.T,Daikokuya Holdings Co.  Ltd.,기타 전문 소매
 6994.T,Shizuki Electric Co Inc,전기 부품 및 장비
 6995.T,Tokai Rika Co.  Ltd.,"자동차, 트럭 및 오토바이 부품"
 6996.T,Nichicon Corp,전기 부품 및 장비
@@ -2708,7 +2719,7 @@ Symbol,Name,Industry
 7046.T,TDSE Inc,소프트웨어
 7047.T,PORT INC.,온라인 서비스
 7048.T,Veltra Corp,온라인 서비스
-7049.T,Shikigaku Co Ltd,경영 지원 서비스
+7049.T,SHIKIGAKU. Co.  Ltd.,경영 지원 서비스
 7050.T,Frontier International Inc,광고 및 마케팅
 7057.T,New Constructor's Network Co Ltd,경영 지원 서비스
 7058.T,Kyoei Security Service Co Ltd,경영 지원 서비스
@@ -2745,13 +2756,13 @@ Symbol,Name,Industry
 7095.T,Macbee Planet Inc,광고 및 마케팅
 7096.T,StemCell Institute Inc,의료 시설 및 서비스
 7097.T,Sakurasaku Plus Co Ltd,개인 서비스
-7098.T,Agent Inc,고용 서비스
+7098.T,AGENT  Inc.,고용 서비스
 7102.T,Nippon Sharyo Ltd,중장비 및 차량
 7105.T,Mitsubishi Logisnext Co Ltd,중장비 및 차량
 7110.T,Kurashicom Inc,가정용 가구 소매
 7111.T,Inest Inc,컴퓨터 및 전자 제품 소매
 7112.T,Cube Co Ltd,의류 및 액세서리
-7114.T,Foodison Inc,어업 및 농업
+7114.T,Foodison  Inc.,어업 및 농업
 7115.T,AlphaPurchase Corp,다각적 산업용 제품 도매
 7119.T,Halmek Holdings Co Ltd,소비자 출판
 7120.T,SHINKO Inc,IT 서비스 및 컨설팅
@@ -2763,7 +2774,7 @@ Symbol,Name,Industry
 7130.T,Yamae Group Holdings Co Ltd,식품 소매 및 유통
 7131.T,Nomura Corp,용기(종이 제외) 및 포장재
 7132.T,Flobal Corp,건설 자재 및 비품
-7133.T,Hyuga Primary Care Co Ltd,의약품 소매
+7133.T,HYUGA PRIMARY CARE Co. Ltd.,의약품 소매
 7134.T,Up Garage Group Co Ltd,"자동차, 트럭 및 오토바이 부품"
 7135.T,JAPAN CRAFT HOLDINGS CO.  LTD.,기타 전문 소매
 7137.T,Grantomato Co Ltd,식품 소매 및 유통
@@ -2783,7 +2794,7 @@ Symbol,Name,Industry
 7175.T,Imamura Securities Co Ltd,투자 은행 및 중개 서비스
 7176.T,Simplex Financial Holdings Co Ltd,"금융, 상품 시장 운영 및 서비스 제공"
 7177.T,GMO Financial Holdings Inc,투자 은행 및 중개 서비스
-7180.T,Kyushu Financial Group Inc,은행
+7180.T,Kyushu Financial Group  Inc.,은행
 7181.T,Japan Post Insurance Co Ltd,생명 및 건강 보험
 7182.T,Japan Post Bank Co Ltd,은행
 7184.T,First Bank of Toyama Ltd,은행
@@ -2794,7 +2805,7 @@ Symbol,Name,Industry
 7191.T,Entrust Inc,소비자 대출
 7192.T,Mortgage Service Japan Ltd,손해보험
 7196.T,Casa Inc,소비자 대출
-7198.T,SBI Aruhi Corp,소비자 대출
+7198.T,SBI ARUHI Corporation,소비자 대출
 7199.T,Premium Group Co Ltd,소비자 대출
 7201.T,NISSAN MOTOR CO.  LTD.,자동차 및 트럭 제조
 7202.T,ISUZU MOTORS LIMITED,자동차 및 트럭 제조
@@ -2858,13 +2869,13 @@ Symbol,Name,Industry
 7314.T,Odawara Auto-Machine Mfg Co Ltd,비즈니스 지원 용품
 7318.T,SERENDIP HOLDINGS Co. Ltd.,"자동차, 트럭 및 오토바이 부품"
 7320.T,Solvvy Inc.,개인 서비스
-7322.T,San Ju San Financial Group Inc,은행
+7322.T,San ju San Financial Group Inc.,은행
 7325.T,IRRC Corp,복합보험 및 중개인
 7326.T,SBI Insurance Group Co Ltd,복합보험 및 중개인
 7327.T,Daishi Hokuetsu Financial Group  Inc.,은행
 7337.T,Hirogin Holdings Inc,은행
 7342.T,WealthNavi Inc,핀테크
-7343.T,Broad-Minded Co Ltd,투자 은행 및 중개 서비스
+7343.T,Broad-minded Co. ltd,투자 은행 및 중개 서비스
 7345.T,Ai Partners Financial Inc,투자 은행 및 중개 서비스
 7347.T,Mercuria Holdings Co Ltd,투자 관리 및 펀드 운영
 7350.T,Okinawa Financial Group Inc,은행
@@ -2933,7 +2944,7 @@ Symbol,Name,Industry
 7464.T,Saftec Co Ltd,비즈니스 지원 용품
 7466.T,SPK Corp,"자동차, 트럭 및 오토바이 부품"
 7472.T,Toba Inc,산업용 기계 및 장비
-7475.T,Albis Co Ltd,식품 소매 및 유통
+7475.T,ALBIS Co. Ltd.,식품 소매 및 유통
 7476.T,As One Corp,"의료 장비, 물품 및 유통"
 7477.T,MURAKI CORPORATION,"자동차 차량, 부품 및 서비스 소매"
 7480.T,Suzuden Corp,전기 부품 및 장비
@@ -2960,7 +2971,6 @@ Symbol,Name,Industry
 7520.T,Eco's Co Ltd,식품 소매 및 유통
 7521.T,Musashi Co Ltd,사무기기
 7522.T,Watami Co Ltd,레스토랑 및 바
-7523.T,ART VIVANT CO. LTD.,가정용 가구 소매
 7524.T,Marche Corp,레스토랑 및 바
 7525.T,RIX Corp,산업용 기계 및 장비
 7527.T,Systemsoft Corp,IT 서비스 및 컨설팅
@@ -3028,7 +3038,7 @@ Symbol,Name,Industry
 7677.T,Yashima & Co Ltd,산업용 기계 및 장비
 7678.T,Asakuma Co Ltd,레스토랑 및 바
 7679.T,Yakuodo Holdings Co Ltd,의약품 소매
-7680.T,Keijidoushakan Co Ltd,"자동차 차량, 부품 및 서비스 소매"
+7680.T,KEIJIDOUSYAKAN.Co. Ltd.,"자동차 차량, 부품 및 서비스 소매"
 7681.T,Leoclan Co Ltd,"의료 장비, 물품 및 유통"
 7682.T,Hamayuu Co Ltd,레스토랑 및 바
 7683.T,WA Inc,제화
@@ -3036,8 +3046,8 @@ Symbol,Name,Industry
 7686.T,HitoMile Co Ltd,식품 소매 및 유통
 7687.T,Micreed Co Ltd,백화점
 7689.T,Copa Corporation Inc,"가전제품, 도구 및 가정 용품"
-7690.T,Current Motor Corp,"자동차 차량, 부품 및 서비스 소매"
-7691.T,C Channel Corp,백화점
+7690.T,CURRENT MOTOR Corporation,"자동차 차량, 부품 및 서비스 소매"
+7691.T,C Channel Corporation,백화점
 7692.T,Earth Infinity Co Ltd,전력 유틸리티
 7693.T,Hokkaido Shika Sangyo Co Ltd,"의료 장비, 물품 및 유통"
 7694.T,Itsumo Inc,광고 및 마케팅
@@ -3054,7 +3064,7 @@ Symbol,Name,Industry
 7717.T,V Technology Co Ltd,전자 장비 및 부품
 7719.T,Tokyo Koki Co Ltd,산업용 기계 및 장비
 7721.T,Tokyo Keiki Inc,산업용 기계 및 장비
-7722.T,Kokusai Co Ltd,산업용 기계 및 장비
+7722.T,KOKUSAI CO.  LTD.,산업용 기계 및 장비
 7723.T,Aichi Tokei Denki Co Ltd,산업용 기계 및 장비
 7725.T,Inter Action Corp,반도체 장비 및 테스트
 7726.T,Kuroda Precision Industries Ltd,산업용 기계 및 장비
@@ -3067,7 +3077,7 @@ Symbol,Name,Industry
 7735.T,Screen Holdings Co Ltd,반도체 장비 및 테스트
 7740.T,Tamron Co Ltd,가정용 전자 제품
 7741.T,HOYA CORPORATION,"의료 장비, 물품 및 유통"
-7743.T,Seed Co Ltd,"의료 장비, 물품 및 유통"
+7743.T,SEED Co.  Ltd.,"의료 장비, 물품 및 유통"
 7744.T,Noritsu Koki Co Ltd,오락용 제품
 7745.T,A&D Holon Holdings Co Ltd,산업용 기계 및 장비
 7746.T,Okamoto Glass Co Ltd,가정용 전자 제품
@@ -3092,14 +3102,14 @@ Symbol,Name,Industry
 7793.T,Image Magic Inc,온라인 서비스
 7794.T,EDP Corp,반도체
 7795.T,Kyoritsu Co Ltd,상업 인쇄 서비스
-7800.T,Amifa Co Ltd,종이 포장재
+7800.T,Amifa Co. Ltd.,종이 포장재
 7803.T,Bushiroad Inc,엔터테인먼트 제작
 7804.T,B&P Co Ltd,상업 인쇄 서비스
 7805.T,Printnet Inc,온라인 서비스
 7806.T,MTG Co Ltd,개인 생활 필수 용품
 7807.T,Kowa Co Ltd,"의료 장비, 물품 및 유통"
 7808.T,C.S. Lumber Co Inc,임업 및 목재 제품
-7809.T,Kotobukiya Co Ltd,장난감 및 어린이 제품
+7809.T,KOTOBUKIYA CO.  LTD.,장난감 및 어린이 제품
 7810.T,Crossfor Co Ltd,의류 및 액세서리
 7811.T,Nakamoto Packs Co Ltd,용기(종이 제외) 및 포장재
 7812.T,Crestec Inc,경영 지원 서비스
@@ -3141,7 +3151,6 @@ Symbol,Name,Industry
 7874.T,Lec Inc,가정용 제품
 7875.T,Takeda iP Holdings Co Ltd,상업 인쇄 서비스
 7877.T,Eidai Kako Co Ltd,"자동차, 트럭 및 오토바이 부품"
-7878.T,Kohsai Co Ltd,의류 및 액세서리
 7879.T,Noda Corp,건설 자재 및 비품
 7883.T,Sun Messe Co Ltd,상업 인쇄 서비스
 7885.T,Takano Co Ltd,비즈니스 지원 용품
@@ -3215,7 +3224,7 @@ Symbol,Name,Industry
 8006.T,Yuasa Funashoku Co Ltd,식품 소매 및 유통
 8007.T,Takashima & Co Ltd,건설 자재 및 비품
 8008.T,Yondoshi Holdings Inc,의류 및 액세서리
-8011.T,Sanyo Shokai Ltd,의류 및 액세서리
+8011.T,SANYO SHOKAI LTD.,의류 및 액세서리
 8012.T,Nagase & Co Ltd,상품 화학
 8013.T,Naigai Co Ltd,의류 및 액세서리
 8014.T,Chori Co Ltd,상품 화학
@@ -3228,7 +3237,7 @@ Symbol,Name,Industry
 8025.T,Tsukamoto Corporation Co Ltd,의류 및 액세서리
 8029.T,Look Holdings Inc,지상 화물 및 물류
 8030.T,Chuo Gyorui Co Ltd,어업 및 농업
-8031.T,MITSUI & CO.  LTD.,다각적 산업용 제품 도매
+8031.T,Mitsui and Co.  Ltd,다각적 산업용 제품 도매
 8032.T,Japan Pulp and Paper Co.  Ltd,종이 제품
 8035.T,Tokyo Electron Limited,반도체 장비 및 테스트
 8037.T,Kamei Corp,"오일, 가스 정제 및 마케팅"
@@ -3239,7 +3248,7 @@ Symbol,Name,Industry
 8045.T,Yokohama Maruuo Co Ltd,어업 및 농업
 8046.T,Marufuji Sheet Piling Co Ltd,건설 자재
 8050.T,Seiko Group Corp,의류 및 액세서리
-8051.T,Yamazen Corp,산업용 기계 및 장비
+8051.T,YAMAZEN CORPORATION,산업용 기계 및 장비
 8052.T,Tsubakimoto Kogyo Co Ltd,산업용 기계 및 장비
 8053.T,SUMITOMO CORPORATION,다각적 산업용 제품 도매
 8056.T,BIPROGY Inc.,IT 서비스 및 컨설팅
@@ -3257,7 +3266,7 @@ Symbol,Name,Industry
 8077.T,TORQ Inc,산업용 기계 및 장비
 8078.T,Hanwa Co Ltd,철 및 강철
 8079.T,Shoei Foods Corp,식품 가공
-8081.T,Kanaden Corp,산업용 기계 및 장비
+8081.T,KANADEN CORPORATION,산업용 기계 및 장비
 8084.T,Ryoden Corp,전기 부품 및 장비
 8085.T,Narasaki Sangyo Co Ltd,산업용 기계 및 장비
 8086.T,NIPRO CORPORATION,"의료 장비, 물품 및 유통"
@@ -3266,7 +3275,7 @@ Symbol,Name,Industry
 8091.T,Nichimo Co Ltd,식품 가공
 8093.T,Kyokuto Boeki Kaisha Ltd,산업용 기계 및 장비
 8095.T,Astena Holdings Co Ltd,제약
-8097.T,San-Ai Obbli Co Ltd,"오일, 가스 정제 및 마케팅"
+8097.T,SAN-AI OBBLI CO.  LTD.,"오일, 가스 정제 및 마케팅"
 8098.T,Inabata & Co Ltd,상품 화학
 8101.T,GSI Creos Corp,직물 및 가죽제품
 8103.T,MEIWA CORPORATION,상품 화학
@@ -3284,7 +3293,7 @@ Symbol,Name,Industry
 8127.T,Yamato International Inc,의류 및 액세서리
 8129.T,TOHO HOLDINGS CO.  LTD.,제약
 8130.T,Sangetsu Corp,가정용 가구
-8131.T,Mitsuuroko Group Holdings Co Ltd,"오일, 가스 정제 및 마케팅"
+8131.T,Mitsuuroko Group Holdings Co. Ltd.,"오일, 가스 정제 및 마케팅"
 8132.T,SHINANEN HOLDINGS CO.  LTD.,"오일, 가스 정제 및 마케팅"
 8133.T,Itochu Enex Co Ltd,"오일, 가스 정제 및 마케팅"
 8135.T,Zett Corp,오락용 제품
@@ -3292,13 +3301,12 @@ Symbol,Name,Industry
 8137.T,Sun-Wa Technos Corp,전기 부품 및 장비
 8138.T,Sankyo Kasei Corp,상품 화학
 8139.T,Nagahori Corp,의류 및 액세서리
-8141.T,Shinko Shoji Co. Ltd.,반도체
 8142.T,Toho Co Ltd (Hyogo),식품 소매 및 유통
 8143.T,Lapine Co Ltd,의류 및 액세서리
 8144.T,Denkyo Group Holdings Co Ltd,"가전제품, 도구 및 가정 용품"
 8147.T,Tomita Co Ltd,산업용 기계 및 장비
 8150.T,Sanshin Electronics Co Ltd,반도체
-8151.T,Toyo Corp,산업용 기계 및 장비
+8151.T,TOYO Corporation(tokyo),산업용 기계 및 장비
 8152.T,Somar Corp,상품 화학
 8153.T,Mos Food Services Inc,레스토랑 및 바
 8154.T,Kaga Electronics Co Ltd,전자 장비 및 부품
@@ -3337,10 +3345,9 @@ Symbol,Name,Industry
 8247.T,Daiwa Co Ltd,백화점
 8252.T,MARUI GROUP CO.  LTD.,소비자 대출
 8253.T,Credit Saison Co.  Ltd.,소비자 대출
-8254.T,Saikaya Department Store Co. Ltd.,백화점
 8255.T,Axial Retailing Inc,식품 소매 및 유통
 8260.T,Izutsuya Co Ltd,백화점
-8267.T,AEON CO.  LTD.,식품 소매 및 유통
+8267.T,AEON CO. LTD.,식품 소매 및 유통
 8273.T,Izumi Co Ltd,백화점
 8275.T,Forval Corp,사무기기
 8276.T,Heiwado Co Ltd,식품 소매 및 유통
@@ -3349,7 +3356,7 @@ Symbol,Name,Industry
 8281.T,Xebio Holdings Co Ltd,기타 전문 소매
 8282.T,K'S HOLDINGS CORPORATION,컴퓨터 및 전자 제품 소매
 8285.T,Mitani Sangyo Co Ltd,다각적 산업용 제품 도매
-8291.T,Nissan Tokyo Sales Holdings Co Ltd,"자동차 차량, 부품 및 서비스 소매"
+8291.T,NISSAN TOKYO SALES HOLDINGS CO. LTD.,"자동차 차량, 부품 및 서비스 소매"
 8301.T,Bank of Japan,은행
 8303.T,SBI Shinsei Bank  Limited,은행
 8304.T,Aozora Bank  Ltd.,은행
@@ -3413,7 +3420,7 @@ Symbol,Name,Industry
 8558.T,Towa Bank Ltd,은행
 8562.T,THE FUKUSHIMA BANK  LTD.,은행
 8563.T,Daito Bank Ltd,은행
-8566.T,RICOH LEASING COMPANY LTD.,기업 금융 서비스
+8566.T,RITRES Co.  Ltd.,기업 금융 서비스
 8570.T,Aeon Financial Service Co Ltd,소비자 대출
 8572.T,Acom Co Ltd,소비자 대출
 8584.T,JACCS CO.  LTD.,소비자 대출
@@ -3423,7 +3430,7 @@ Symbol,Name,Industry
 8595.T,JAFCO Co.  Ltd.,투자 관리 및 펀드 운영
 8596.T,Kyushu Leasing Service Co Ltd,기업 금융 서비스
 8600.T,Tomony Holdings Inc,은행
-8601.T,Daiwa Securities Group Inc,투자 은행 및 중개 서비스
+8601.T,Daiwa Securities Group Inc.,투자 은행 및 중개 서비스
 8604.T,Nomura Holdings  Inc.,투자 은행 및 중개 서비스
 8609.T,OKASAN SECURITIES GROUP INC.,투자 은행 및 중개 서비스
 8613.T,Marusan Securities Co. Ltd.,투자 은행 및 중개 서비스
@@ -3444,7 +3451,7 @@ Symbol,Name,Industry
 8707.T,IwaiCosmo Holdings Inc,투자 은행 및 중개 서비스
 8708.T,Aizawa Securities Group Co Ltd,투자 은행 및 중개 서비스
 8713.T,Fidea Holdings Co Ltd,은행
-8714.T,Senshu Ikeda Holdings Inc,은행
+8714.T,Senshu Ikeda Holdings  Inc.,은행
 8715.T,Anicom Holdings Inc,손해보험
 8725.T,MS&AD Insurance Group Holdings  Inc.,손해보험
 8729.T,Sony Financial Group Inc,생명 및 건강 보험
@@ -3623,7 +3630,7 @@ Symbol,Name,Industry
 9206.T,Star Flyer Inc,항공사
 9211.T,F-Code Inc,IT 서비스 및 컨설팅
 9212.T,Green Earth Institute Co Ltd,특수 화학제
-9213.T,Seyfert Ltd,광고 및 마케팅
+9213.T,SEYFERT LTD.,광고 및 마케팅
 9214.T,Recovery International Co Ltd,의료 시설 및 서비스
 9215.T,CaSy Co Ltd,개인 서비스
 9216.T,Bewith Inc,경영 지원 서비스
@@ -3633,26 +3640,25 @@ Symbol,Name,Industry
 9221.T,Fuluhashi EPO Corp,환경 서비스 및 장비
 9222.T,Manaby Co Ltd,전문 및 비즈니스 교육
 9225.T,Bridge Consulting Group Inc,경영 지원 서비스
-9226.T,IGER Inc,광고 및 마케팅
+9226.T,IGER Inc.,광고 및 마케팅
 9227.T,MWCC Inc.,상품 화학
-9229.T,Sunwels Co Ltd,의료 시설 및 서비스
+9229.T,SUNWELS Co. Ltd.,의료 시설 및 서비스
 9233.T,Asia Air Survey Co.  Ltd.,채굴 지원 서비스 및 장비
 9235.T,Ureru Net Advertising Group Co. Ltd.,광고 및 마케팅
 9236.T,Japan M&A Solution Inc,투자 관리 및 펀드 운영
 9237.T,Emimen Co Ltd,부동산 서비스
 9238.T,VALUE CREATION CO. LTD.,광고 및 마케팅
-9239.T,KET Inc,환경 서비스 및 장비
+9239.T,KET Inc.,환경 서비스 및 장비
 9240.T,Delivery Consulting Inc,IT 서비스 및 컨설팅
 9241.T,Future Link Network Co Ltd,온라인 서비스
 9242.T,Media Research Institute Inc,고용 서비스
 9243.T,Fujitechno Holdings Co Ltd,IT 서비스 및 컨설팅
 9244.T,Digitalift Inc,광고 및 마케팅
 9245.T,Livero Inc,부동산 서비스
-9246.T,ProjectHoldings Inc,IT 서비스 및 컨설팅
 9247.T,TRE Holdings Corp,환경 서비스 및 장비
 9248.T,People Dreams & Technologies Group Co Ltd,건설 및 엔지니어링
 9249.T,Japan Ecosystem Co Ltd,전자 장비 및 부품
-9250.T,GRCS Inc,소프트웨어
+9250.T,GRCS Inc.,소프트웨어
 9251.T,AB&Company Co Ltd,개인 서비스
 9252.T,Last One Mile Co Ltd,온라인 서비스
 9253.T,Slogan Inc,고용 서비스
@@ -3698,7 +3704,7 @@ Symbol,Name,Industry
 9330.T,Ageha Inc,광고 및 마케팅
 9331.T,Caster Co Ltd,고용 서비스
 9332.T,Nisso Holdings Co Ltd,고용 서비스
-9335.T,Techno Creative Co Ltd,경영 지원 서비스
+9335.T,techno-creative CO.  LTD.,경영 지원 서비스
 9336.T,Daiei Kankyo Co Ltd,환경 서비스 및 장비
 9337.T,toridori Inc,광고 및 마케팅
 9339.T,Coach A Co Ltd,전문 및 비즈니스 교육
@@ -3769,7 +3775,7 @@ Symbol,Name,Industry
 9475.T,Shobunsha Holdings Inc,소비자 출판
 9476.T,Chuokeizai-Sha Holdings Inc,전문 정보 서비스
 9478.T,SE Holdings and Incubations Co Ltd,소비자 출판
-9501.T,Tokyo Electric Power Company Holdings Inc,전력 유틸리티
+9501.T,Tokyo Electric Power Company Holdings  Incorporated,전력 유틸리티
 9502.T,Chubu Electric Power Co Inc,전력 유틸리티
 9503.T,The Kansai Electric Power Company  Incorporated,전력 유틸리티
 9504.T,The Chugoku Electric Power Company  Incorporated,전력 유틸리티
@@ -3788,7 +3794,7 @@ Symbol,Name,Industry
 9534.T,Hokkaido Gas Co Ltd,천연가스 유틸리티
 9535.T,Hiroshima Gas Co Ltd,천연가스 유틸리티
 9536.T,Saibu Gas Holdings Co Ltd,천연가스 유틸리티
-9537.T,Hokuriku Gas Co. ltd,천연가스 유틸리티
+9537.T,Hokuriku Gas Co Ltd,천연가스 유틸리티
 9539.T,Keiyo Gas Co Ltd,천연가스 유틸리티
 9543.T,Shizuoka Gas Co Ltd,천연가스 유틸리티
 9551.T,Metawater Co Ltd,건설 및 엔지니어링
@@ -3803,7 +3809,7 @@ Symbol,Name,Industry
 9562.T,Business Coach Inc,전문 및 비즈니스 교육
 9563.T,Atlas Technologies Corp,경영 지원 서비스
 9564.T,FCE Inc,기타 교육 서비스 제공
-9565.T,Gloe Inc,여가 및 오락시설
+9565.T,GLOE Inc.,여가 및 오락시설
 9601.T,Shochiku Co.  Ltd.,엔터테인먼트 제작
 9602.T,TOHO CO.  LTD.,엔터테인먼트 제작
 9603.T,HIS Co Ltd,여가 및 오락시설
@@ -3885,7 +3891,7 @@ Symbol,Name,Industry
 9790.T,Fukui Computer Holdings Inc.,소프트웨어
 9791.T,Biken Techno Corp,경영 지원 서비스
 9793.T,Daiseki Co Ltd,환경 서비스 및 장비
-9795.T,Step Co Ltd,기타 교육 서비스 제공
+9795.T,STEP CO. LTD.,기타 교육 서비스 제공
 9799.T,Asahi Intelligence Service Co Ltd,IT 서비스 및 컨설팅
 9812.T,T.O. Holdings Co Ltd,백화점
 9816.T,Striders Corp,"부동산 임대, 개발 및 운영"
@@ -3903,7 +3909,7 @@ Symbol,Name,Industry
 9842.T,Arclands Corp,주택 개조 제품 및 서비스 소매
 9843.T,Nitori Holdings Co.  Ltd.,가정용 가구 소매
 9845.T,Parker Corp,상품 화학
-9846.T,Tenmaya Store Co Ltd,식품 소매 및 유통
+9846.T,Tenmaya Store Co.  Ltd,식품 소매 및 유통
 9849.T,Kyodo Paper Holdings,종이 제품
 9850.T,GOURMET KINEYA CO. LTD.,레스토랑 및 바
 9853.T,Ginza Renoir Co Ltd,레스토랑 및 바

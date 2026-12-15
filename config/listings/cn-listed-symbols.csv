@@ -7,7 +7,6 @@ Symbol,Name,Market,Industry
 000010.SZ,Shenzhen Ecobeauty Co Ltd Class A,SZSE,건설 및 엔지니어링
 000011.SZ,ShenZhen Properties & Resources Development (Group) Ltd. Class A,SZSE,부동산 서비스
 000012.SZ,CSG Holding Co Ltd Class A,SZSE,상품 화학
-000016.SZ,Konka Group Co Ltd Class A,SZSE,가정용 전자 제품
 000019.SZ,Shenzhen Cereals Holdings Co Ltd Class A,SZSE,식품 가공
 000021.SZ,Shenzhen Kaifa Technology Co Ltd Class A,SZSE,컴퓨터 하드웨어
 000025.SZ,Shenzhen Tellus Holding Co.  Ltd. Class A,SZSE,의류 및 액세서리 소매
@@ -31,12 +30,12 @@ Symbol,Name,Market,Industry
 000058.SZ,Shenzhen SEG Co Ltd Class A,SZSE,부동산 서비스
 000059.SZ,North Huajin Chemical Industries Co Ltd Class A,SZSE,상품 화학
 000060.SZ,Shenzhen Zhongjin Lingnan Nonfemet Co Ltd Class A,SZSE,특수 채굴 및 금속
-000061.SZ,Shenzhen Agricultural Power Group Co Ltd Class A,SZSE,어업 및 농업
+000061.SZ,SHENZHEN AGRICULTURAL POWER GROUP CO.  LTD. Class A,SZSE,어업 및 농업
 000062.SZ,Shenzhen Huaqiang Industry Co Ltd Class A,SZSE,전자 장비 및 부품
 000063.SZ,ZTE Corp Class A,SZSE,통신 및 네트워킹
 000065.SZ,NORINCO International Cooperation Ltd Class A,SZSE,건설 및 엔지니어링
 000066.SZ,China Greatwall Technology Group Co Ltd Class A,SZSE,컴퓨터 하드웨어
-000068.SZ,Shenzhen Huakong Seg Co Ltd Class A,SZSE,건설 자재
+000068.SZ,SHENZHEN HUAKONG SEG CO.  LTD. Class A,SZSE,건설 자재
 000069.SZ,Shenzhen Overseas Chinese Town Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000070.SZ,Shenzhen SDG Information Co Ltd Class A,SZSE,통신 및 네트워킹
 000078.SZ,Shenzhen Neptunus Bioengineering Co Ltd Class A,SZSE,제약
@@ -79,7 +78,7 @@ Symbol,Name,Market,Industry
 000498.SZ,Shandong Hi Speed Road&Bridge Co Ltd Class A,SZSE,건설 및 엔지니어링
 000501.SZ,Wushang Group Co Ltd Class A,SZSE,백화점
 000503.SZ,China Reform Health Management and Services Group Co Ltd Class A,SZSE,경영 지원 서비스
-000505.SZ,Hainan Jingliang Holdings Co Ltd Class A,SZSE,식품 가공
+000505.SZ,Hainan Jingliang Holdings Co.  Ltd. Class A,SZSE,식품 가공
 000506.SZ,Zhaojin International Gold Co Ltd Class A,SZSE,금
 000507.SZ,Zhuhai Port Co Ltd Class A,SZSE,항만 운영 및 서비스
 000510.SZ,Sichuan Xinjinlu Group Co.  Ltd. Class A,SZSE,상품 화학
@@ -131,7 +130,7 @@ Symbol,Name,Market,Industry
 000589.SZ,Gui Zhou Tyre Co Ltd Class A,SZSE,타이어 및 고무 제품
 000591.SZ,CECEP Solar Energy Co Ltd Class A,SZSE,민자 발전 사업
 000592.SZ,Zhongfu Straits Pingtan Development Co Ltd Class A,SZSE,임업 및 목재 제품
-000593.SZ,Delong Composite Energy Group Co Ltd Class A,SZSE,천연가스 유틸리티
+000593.SZ,Delong Composite Energy Group Co.  Ltd. Class A,SZSE,천연가스 유틸리티
 000595.SZ,Ningxia Guoyun New Energy Co Ltd Class A,SZSE,민자 발전 사업
 000596.SZ,Anhui Gujing Distillery Co Ltd Class A,SZSE,증류주 및 포도주
 000597.SZ,Northeast Pharmaceutical Group Co Ltd Class A,SZSE,제약
@@ -163,7 +162,7 @@ Symbol,Name,Market,Industry
 000656.SZ,Jinke Property Group Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000657.SZ,China Tungsten and Hightech Materials Co Ltd Class A,SZSE,특수 채굴 및 금속
 000659.SZ,Zhuhai Zhongfu Enterprise Co Ltd Class A,SZSE,용기(종이 제외) 및 포장재
-000661.SZ,Changchun High-Tech Industry Group Co Ltd Class A,SZSE,제약
+000661.SZ,Changchun High-Tech Industry (Group) Co.  Ltd. Class A,SZSE,제약
 000665.SZ,Hubei Radio & Television Information Network Co Ltd Class A,SZSE,통합 통신 서비스
 000669.SZ,Jinhong Holding Group Co Ltd Class A,SZSE,오일 및 가스 수송 서비스
 000670.SZ,Infotmic Co Ltd Class A,SZSE,반도체
@@ -185,7 +184,7 @@ Symbol,Name,Market,Industry
 000708.SZ,CITIC Special Steel Group Co.  Ltd. Class A,SZSE,철 및 강철
 000709.SZ,HBIS Co Ltd Class A,SZSE,철 및 강철
 000710.SZ,Berry Genomics Co Ltd Class A,SZSE,"의료 장비, 물품 및 유통"
-000711.SZ,Kingland Technology Co Ltd Class A,SZSE,특수 채굴 및 금속
+000711.SZ,Indium Target Advanced Materials (Harbin) Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
 000712.SZ,Guangdong Golden Dragon Development Inc Class A,SZSE,투자 은행 및 중개 서비스
 000713.SZ,SDIC Fengle Seed Co Ltd Class A,SZSE,농화학제
 000716.SZ,Nanfang Black Sesame Group Co Ltd Class A,SZSE,식품 가공
@@ -240,7 +239,7 @@ Symbol,Name,Market,Industry
 000802.SZ,Beijing Jingxi Culture & Tourism Co Ltd Class A,SZSE,엔터테인먼트 제작
 000807.SZ,Yunnan Aluminium Co Ltd Class A,SZSE,알루미늄
 000810.SZ,Skyworth Digital Co Ltd Class A,SZSE,통신 및 네트워킹
-000811.SZ,Moon Environment Technology Co Ltd Class A,SZSE,전기 부품 및 장비
+000811.SZ,Moon Environment Technology Co.  Ltd. Class A,SZSE,전기 부품 및 장비
 000813.SZ,Dezhan Healthcare Co Ltd Class A,SZSE,제약
 000815.SZ,MCC Meili Cloud Computing Industry Investment Co Ltd Class A,SZSE,IT 서비스 및 컨설팅
 000816.SZ,Jiangsu Nonghua Intelligent Agriculture Technology Co Ltd Class A,SZSE,중장비 및 차량
@@ -254,9 +253,9 @@ Symbol,Name,Market,Industry
 000828.SZ,Dongguan Development Holdings Co Ltd Class A,SZSE,건설 및 엔지니어링
 000829.SZ,Telling Telecommunication Holding Co Ltd Class A,SZSE,컴퓨터 및 전자 제품 소매
 000830.SZ,Luxi Chemical Group Co Ltd Class A,SZSE,상품 화학
-000831.SZ,China Rare Earth Resources and Technology Co Ltd Class A,SZSE,특수 채굴 및 금속
+000831.SZ,China Rare Earth Resources And Technology Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
 000833.SZ,Guangxi Yuegui Guangye Holdings Co Ltd Class A,SZSE,식품 가공
-000837.SZ,Qinchuan Machine Tool & Tool Group Share Co Ltd Class A,SZSE,산업용 기계 및 장비
+000837.SZ,Qinchuan Machine Tool & Tool Group Share Co.  Ltd. Class A,SZSE,산업용 기계 및 장비
 000838.SZ,CASIN Real Estate Development Group Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000839.SZ,CITIC Guoan Information Industry Co Ltd Class A,SZSE,통합 통신 서비스
 000848.SZ,CHENG DE LOLO Co Ltd Class A,SZSE,무알콜 음료
@@ -282,9 +281,9 @@ Symbol,Name,Market,Industry
 000886.SZ,Hainan Expressway Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000887.SZ,Anhui Zhongding Sealing Parts Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 000888.SZ,Emei Shan Tourism Co Ltd Class A,SZSE,여가 및 오락시설
-000889.SZ,ZJBC Information Technology Co Ltd Class A,SZSE,통합 통신 서비스
+000889.SZ,ZJBC Information Technology Co.  Ltd. Class A,SZSE,통합 통신 서비스
 000892.SZ,H&R Century Union Corp Class A,SZSE,엔터테인먼트 제작
-000893.SZ,Asia Potash International Investment Guangzhou Co Ltd Class A,SZSE,농화학제
+000893.SZ,Asia-Potash International Investment (Guangzhou) Co.  Ltd. Class A,SZSE,농화학제
 000895.SZ,Henan Shuanghui Investment & Development Co Ltd Class A,SZSE,식품 가공
 000897.SZ,Tianjin Jinbin Development Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000898.SZ,Angang Steel Co Ltd Class A,SZSE,철 및 강철
@@ -294,10 +293,10 @@ Symbol,Name,Market,Industry
 000902.SZ,YONFER Agricultural Technology Co Ltd Class A,SZSE,농화학제
 000903.SZ,Kunming Yunnei Power Co Ltd Class A,SZSE,산업용 기계 및 장비
 000905.SZ,Xiamen Port Development Co Ltd Class A,SZSE,다각적 산업용 제품 도매
-000906.SZ,Zheshang Development Group Co Ltd Class A,SZSE,철 및 강철
+000906.SZ,Zheshang Development Group Co.  Ltd. Class A,SZSE,철 및 강철
 000908.SZ,CSPC Hunan Jingfeng Pharmaceutical Co Ltd Class A,SZSE,제약
 000910.SZ,Dare Power Dekor Home Co Ltd Class A,SZSE,임업 및 목재 제품
-000912.SZ,Sichuan Lutianhua Co Ltd Class A,SZSE,농화학제
+000912.SZ,Sichuan Lutianhua Co.  Ltd. Class A,SZSE,농화학제
 000913.SZ,Zhejiang Qianjiang Motorcycle Co Ltd Class A,SZSE,자동차 및 트럭 제조
 000915.SZ,Shandong WIT Dyne Health Co Ltd Class A,SZSE,제약
 000917.SZ,Hunan TV & Broadcast Intermediary Co Ltd Class A,SZSE,광고 및 마케팅
@@ -307,7 +306,7 @@ Symbol,Name,Market,Industry
 000922.SZ,Harbin Electric Corporation Jiamusi Electric Machine Co Ltd Class A,SZSE,중전기장비
 000923.SZ,HBIS Resources Co Ltd Class A,SZSE,철 및 강철
 000925.SZ,UniTTEC Co Ltd Class A,SZSE,통합 하드웨어 및 소프트웨어
-000926.SZ,Hubei Fuxing Science and Technology Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
+000926.SZ,Hubei Fuxing Science and Technology Co.  Ltd. Class A,SZSE,"부동산 임대, 개발 및 운영"
 000927.SZ,China Railway Materials Co Ltd Class A,SZSE,고속도로 및 철도
 000928.SZ,Sinosteel Engineering & Technology Co Ltd Class A,SZSE,건설 및 엔지니어링
 000930.SZ,COFCO Biotechnology Co Ltd Class A,SZSE,다각적 화학 산업
@@ -325,14 +324,14 @@ Symbol,Name,Market,Industry
 000957.SZ,Zhongtong Bus Holding Co Ltd Class A,SZSE,자동차 및 트럭 제조
 000958.SZ,SPIC Industry Finance Holdings Co Ltd Class A,SZSE,복합 유틸리티
 000959.SZ,Beijing Shougang Co Ltd Class A,SZSE,철 및 강철
-000960.SZ,Yunnan Tin Co Ltd Class A,SZSE,특수 채굴 및 금속
+000960.SZ,Yunnan Tin Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
 000962.SZ,Ningxia Orient Tantalum Industry Co Ltd Class A,SZSE,특수 채굴 및 금속
 000963.SZ,Huadong Medicine Co.  Ltd. Class A,SZSE,제약
 000965.SZ,Tianjin Tianbao Infrastructure Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 000966.SZ,Chn Energy Changyuan Electric Power Co Ltd Class A,SZSE,전력 유틸리티
 000967.SZ,Infore Environment Technology Group Co Ltd Class A,SZSE,환경 서비스 및 장비
 000968.SZ,Shanxi Blue Flame Holding Co Ltd Class A,SZSE,"오일, 가스 탐사 및 생산"
-000969.SZ,Advanced Technology & Materials Co Ltd Class A,SZSE,철 및 강철
+000969.SZ,Advanced Technology & Materials Co.  Ltd. Class A,SZSE,철 및 강철
 000970.SZ,Beijing Zhong Ke San Huan High-Tech Co Ltd Class A,SZSE,전기 부품 및 장비
 000973.SZ,FSPG Hi-Tech Co Ltd Class A,SZSE,상품 화학
 000975.SZ,Shanjin International Gold Co Ltd Class A,SZSE,다각적 채굴
@@ -357,7 +356,7 @@ Symbol,Name,Market,Industry
 001215.SZ,Zhengzhou Qianweiyangchu Food Co Ltd Class A,SZSE,식품 가공
 001221.SZ,Higold Group Co Ltd Class A,SZSE,"가전제품, 도구 및 가정 용품"
 001223.SZ,OK Science and Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
-001227.SZ,Bank of Lanzhou Co Ltd Class A,SZSE,은행
+001227.SZ,BANK OF LANZHOU CO.  LTD. Class A,SZSE,은행
 001228.SZ,Yongtaiyun Chemical Logistics Co Ltd Class A,SZSE,해양 화물 및 물류
 001232.SZ,Shenzhen JLC Technology Group Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 001233.SZ,Haian Rubber Group Co Ltd Class A,SZSE,타이어 및 고무 제품
@@ -365,6 +364,7 @@ Symbol,Name,Market,Industry
 001237.SZ,Ningbo Hicon Industry Technology Co Ltd Class A,SZSE,"가전제품, 도구 및 가정 용품"
 001238.SZ,Zhejiang Zhengte Co Ltd Class A,SZSE,가정용 가구
 001239.SZ,Xiangtan Yongda Machinery Manufacturing Co Ltd Class A,SZSE,산업용 기계 및 장비
+001246.SZ,Lygend Resources & Technology Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
 001248.SZ,China Resources New Energy Holdings Co Ltd Class A,SZSE,민자 발전 사업
 001257.SZ,Luoyang Shenglong Mining Group Co Ltd Class A,SZSE,특수 채굴 및 금속
 001258.SZ,Xinjiang Lixin Energy Co Ltd Class A,SZSE,민자 발전 사업
@@ -439,7 +439,7 @@ Symbol,Name,Market,Industry
 002021.SZ,Zoje Resources Investment Co Ltd Class A,SZSE,산업용 기계 및 장비
 002022.SZ,Shanghai Kehua Bio-Engineering Co Ltd Class A,SZSE,"의료 장비, 물품 및 유통"
 002023.SZ,Sichuan Haite High-tech Co Ltd Class A,SZSE,경영 지원 서비스
-002024.SZ,Suning.Com Co Ltd Class A,SZSE,컴퓨터 및 전자 제품 소매
+002024.SZ,SUNING.COM CO.  LTD. Class A,SZSE,컴퓨터 및 전자 제품 소매
 002025.SZ,Guizhou Space Appliance Co Ltd Class A,SZSE,전자 장비 및 부품
 002026.SZ,Shandong Weida Machinery Co Ltd Class A,SZSE,산업용 기계 및 장비
 002027.SZ,Focus Media Information Technology Co Ltd Class A,SZSE,광고 및 마케팅
@@ -524,7 +524,7 @@ Symbol,Name,Market,Industry
 002121.SZ,ShenZhen Clou Electronics Co Ltd Class A,SZSE,전기 부품 및 장비
 002122.SZ,HuiZhou Intelligence Technology Group Co Ltd Class A,SZSE,산업용 기계 및 장비
 002123.SZ,Montnets Cloud Technology Group Co Ltd Class A,SZSE,통합 통신 서비스
-002124.SZ,Tech-bank Food Co Ltd Class A,SZSE,어업 및 농업
+002124.SZ,Tech-bank Food Co.  Ltd. Class A,SZSE,어업 및 농업
 002125.SZ,Xiangtan Electrochemical Scientific Co Ltd Class A,SZSE,상품 화학
 002126.SZ,Zhejiang Yinlun Machinery Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 002127.SZ,NanJi E-Commerce Co Ltd Class A,SZSE,광고 및 마케팅
@@ -554,7 +554,7 @@ Symbol,Name,Market,Industry
 002156.SZ,TongFu Microelectronics Co Ltd Class A,SZSE,반도체 장비 및 테스트
 002157.SZ,Jiangxi Zhengbang Technology Co Ltd Class A,SZSE,어업 및 농업
 002158.SZ,Shanghai Hanbell Precise Machinery Co Ltd Class A,SZSE,산업용 기계 및 장비
-002160.SZ,JIANGSU ALCHA ALUMINIUM GROUP CO.  LTD. Class A,SZSE,알루미늄
+002160.SZ,Jiangsu Alcha Aluminium Group Co.  Ltd. Class A,SZSE,알루미늄
 002161.SZ,Invengo Information Technology Co Ltd Class A,SZSE,반도체
 002163.SZ,Hainan Development Holdings Nanhai Co Ltd Class A,SZSE,건설 및 엔지니어링
 002164.SZ,Ningbo Donly Co Ltd Class A,SZSE,산업용 기계 및 장비
@@ -566,7 +566,7 @@ Symbol,Name,Market,Industry
 002170.SZ,Shenzhen Batian Ecotypic Engineering Co Ltd Class A,SZSE,농화학제
 002171.SZ,Anhui Truchum Advanced Materials and Technology Co Ltd Class A,SZSE,특수 채굴 및 금속
 002172.SZ,Jiangsu Aoyang Health Industry Co Ltd Class A,SZSE,의료 시설 및 서비스
-002173.SZ,Innovative Medical Management Co Ltd Class A,SZSE,의료 시설 및 서비스
+002173.SZ,Innovative Medical Management Co.  Ltd. Class A,SZSE,의료 시설 및 서비스
 002174.SZ,YOOZOO Interactive Co Ltd Class A,SZSE,온라인 서비스
 002175.SZ,Guangxi Oriental Intelligent Manufacturing Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 002176.SZ,Jiangxi Special Electric Motor Co Ltd Class A,SZSE,중전기장비
@@ -657,7 +657,7 @@ Symbol,Name,Market,Industry
 002276.SZ,Zhejiang Wanma Co Ltd Class A,SZSE,전기 부품 및 장비
 002277.SZ,Hunan Friendship&Apollo Commercial Co Ltd Class A,SZSE,백화점
 002278.SZ,Shanghai SK Petroleum & Chemical Equipment Corp Ltd Class A,SZSE,오일 관련 서비스 및 장비
-002279.SZ,Beijing Join-Cheer Software Co Ltd Class A,SZSE,소프트웨어
+002279.SZ,Beijing Join-Cheer Software Co.  Ltd. Class A,SZSE,소프트웨어
 002281.SZ,Accelink Technologies Co Ltd Class A,SZSE,전자 장비 및 부품
 002282.SZ,BOSUN Co Ltd Class A,SZSE,산업용 기계 및 장비
 002283.SZ,Tianrun Industry Technology Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
@@ -685,7 +685,7 @@ Symbol,Name,Market,Industry
 002310.SZ,Beijing Orient EcoEnergy Co Ltd Class A,SZSE,환경 서비스 및 장비
 002311.SZ,Guangdong Haid Group Co Ltd Class A,SZSE,어업 및 농업
 002312.SZ,Sichuan Development Lomon Co Ltd Class A,SZSE,상품 화학
-002313.SZ,Sunsea AIoT Technology Co Ltd Class A,SZSE,통신 및 네트워킹
+002313.SZ,Sunsea AIoT Technology Co.  Ltd. Class A,SZSE,통신 및 네트워킹
 002314.SZ,Shenzhen New Nanshan Holding Group Co Ltd Class A,SZSE,"부동산 임대, 개발 및 운영"
 002315.SZ,Focus Technology Co Ltd Class A,SZSE,온라인 서비스
 002317.SZ,Guangdong Zhongsheng Pharmaceutical Co Ltd Class A,SZSE,제약
@@ -700,7 +700,7 @@ Symbol,Name,Market,Industry
 002328.SZ,Shanghai Xinpeng Industry Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 002329.SZ,Royal Group Co Ltd Class A,SZSE,식품 가공
 002332.SZ,Zhejiang Xianju Pharmaceutical Co Ltd Class A,SZSE,제약
-002334.SZ,Shenzhen INVT Electric Co Ltd Class A,SZSE,전기 부품 및 장비
+002334.SZ,Shenzhen INVT Electric Co.  Ltd. Class A,SZSE,전기 부품 및 장비
 002335.SZ,Kehua Data Co.  Ltd. Class A,SZSE,경영 지원 서비스
 002338.SZ,Changchun UP Optotech Co Ltd Class A,SZSE,산업용 기계 및 장비
 002339.SZ,Integrated Electronic Systems Lab Co Ltd Class A,SZSE,중전기장비
@@ -740,7 +740,7 @@ Symbol,Name,Market,Industry
 002380.SZ,Nanjing Sciyon Wisdom Technology Group Co Ltd Class A,SZSE,산업용 기계 및 장비
 002382.SZ,Blue Sail Medical Co.  Ltd. Class A,SZSE,"의료 장비, 물품 및 유통"
 002383.SZ,Beijing UniStrong Science & Technology Co Ltd Class A,SZSE,통신 및 네트워킹
-002384.SZ,Suzhou Dongshan Precision Manufacturing Co Ltd Class A,SZSE,반도체
+002384.SZ,Suzhou Dongshan Precision Manufacturing Co.  Ltd Class A,SZSE,반도체
 002385.SZ,Beijing Dabeinong Technology Group Co Ltd Class A,SZSE,어업 및 농업
 002386.SZ,Yibin Tianyuan Group Co Ltd Class A,SZSE,상품 화학
 002387.SZ,Visionox Technology Inc Class A,SZSE,전자 장비 및 부품
@@ -766,7 +766,7 @@ Symbol,Name,Market,Industry
 002415.SZ,Hangzhou Hikvision Digital Technology Co Ltd Class A,SZSE,통신 및 네트워킹
 002416.SZ,Shenzhen Aisidi Co Ltd Class A,SZSE,전화 및 소형 장치
 002418.SZ,Zhe Jiang Kangsheng Co Ltd Class A,SZSE,전기 부품 및 장비
-002419.SZ,Rainbow Digital Commercial Co Ltd Class A,SZSE,백화점
+002419.SZ,Rainbow Digital Commercial Co.  Ltd. Class A,SZSE,백화점
 002421.SZ,Shenzhen Das Intellitech Co Ltd Class A,SZSE,IT 서비스 및 컨설팅
 002422.SZ,Sichuan Kelun Pharmaceutical Co Ltd Class A,SZSE,제약
 002423.SZ,COFCO Capital Holdings Co Ltd Class A,SZSE,생명 및 건강 보험
@@ -774,7 +774,7 @@ Symbol,Name,Market,Industry
 002425.SZ,Kaiser (China) Culture Co Ltd Class A,SZSE,소프트웨어
 002426.SZ,Suzhou Victory Precision Manufacture Co Ltd Class A,SZSE,전자 장비 및 부품
 002427.SZ,Zhejiang Unifull Industrial Fibre Co Ltd Class A,SZSE,특수 화학제
-002428.SZ,Yunnan Lincang Xinyuan Germanium Industry Co Ltd Class A,SZSE,특수 채굴 및 금속
+002428.SZ,Yunnan Lincang Xinyuan Germanium Industry Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
 002429.SZ,Shenzhen MTC Co.  Ltd. Class A,SZSE,가정용 전자 제품
 002430.SZ,Hangzhou Oxygen Plant Group Co Ltd Class A,SZSE,상품 화학
 002431.SZ,Palm Eco-Town Development Co Ltd Class A,SZSE,건설 및 엔지니어링
@@ -894,7 +894,7 @@ Symbol,Name,Market,Industry
 002573.SZ,Beijing SPC Environment Protection Tech Co Ltd Class A,SZSE,환경 서비스 및 장비
 002574.SZ,Zhejiang Ming Jewelry Co Ltd Class A,SZSE,의류 및 액세서리
 002575.SZ,Guangdong Qunxing Toys Joint-stock Co.  Ltd. Class A,SZSE,부동산 서비스
-002577.SZ,Shenzhen Rapoo Technology Co Ltd Class A,SZSE,컴퓨터 하드웨어
+002577.SZ,Shenzhen Rapoo Technology Co.  Ltd. Class A,SZSE,컴퓨터 하드웨어
 002579.SZ,Huizhou China Eagle Electronic Technology Inc Class A,SZSE,반도체
 002580.SZ,Shandong Sacred Sun Power Sources Co Ltd Class A,SZSE,전기 부품 및 장비
 002581.SZ,Shandong Sinobioway Biomedicine Co Ltd Class A,SZSE,제약
@@ -921,7 +921,7 @@ Symbol,Name,Market,Industry
 002609.SZ,Shenzhen Jieshun Science and Technology Industry Co Ltd Class A,SZSE,통합 하드웨어 및 소프트웨어
 002611.SZ,Guangdong Dongfang Precision Science & Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 002612.SZ,Lancy Co Ltd Class A,SZSE,의류 및 액세서리
-002614.SZ,Xiamen Comfort Science & Technology Group Co Ltd Class A,SZSE,"가전제품, 도구 및 가정 용품"
+002614.SZ,XIAMEN COMFORT SCIENCE & TECHNOLOGY GROUP CO.  LTD. Class A,SZSE,"가전제품, 도구 및 가정 용품"
 002616.SZ,Guangdong Chant Group Inc Class A,SZSE,전력 유틸리티
 002617.SZ,Roshow Technology Co Ltd Class A,SZSE,전기 부품 및 장비
 002620.SZ,Shenzhen Ruihe Construction Decoration Co Ltd Class A,SZSE,주택 개조 제품 및 서비스 소매
@@ -942,7 +942,7 @@ Symbol,Name,Market,Industry
 002639.SZ,Fujian Snowman Group Co Ltd Class A,SZSE,산업용 기계 및 장비
 002640.SZ,Global Top E-Commerce Co Ltd Class A,SZSE,온라인 서비스
 002641.SZ,Era Co Ltd Class A,SZSE,건설 자재 및 비품
-002642.SZ,Ronglian Group Ltd Class A,SZSE,IT 서비스 및 컨설팅
+002642.SZ,Ronglian Group Ltd. Class A,SZSE,IT 서비스 및 컨설팅
 002643.SZ,Valiant Co Ltd Class A,SZSE,특수 화학제
 002644.SZ,Lanzhou Foci Pharmaceutical Co Ltd Class A,SZSE,제약
 002645.SZ,Jiangsu Huahong Technology Co Ltd Class A,SZSE,환경 서비스 및 장비
@@ -963,7 +963,7 @@ Symbol,Name,Market,Industry
 002662.SZ,Fengjing New Energy Technology Co.  Ltd. Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 002663.SZ,Pubang Landscape Architecture Co Ltd Class A,SZSE,건설 및 엔지니어링
 002664.SZ,Xinzhi Group Co Ltd Class A,SZSE,전기 부품 및 장비
-002667.SZ,Willing New Energy Co Ltd Class A,SZSE,상품 화학
+002667.SZ,Willing New Energy Co.  Ltd. Class A,SZSE,상품 화학
 002668.SZ,Guangdong TCL Smart Home Appliances Co Ltd Class A,SZSE,"가전제품, 도구 및 가정 용품"
 002670.SZ,GUOSHENG SECURITIES Inc Class A,SZSE,투자 관리 및 펀드 운영
 002672.SZ,Dongjiang Environmental Co Ltd Class A,SZSE,환경 서비스 및 장비
@@ -989,10 +989,9 @@ Symbol,Name,Market,Industry
 002707.SZ,UTour Group Co Ltd Class A,SZSE,여가 및 오락시설
 002708.SZ,Changzhou NRB Corp Class A,SZSE,산업용 기계 및 장비
 002709.SZ,Guangzhou Tinci Materials Technology Co Ltd Class A,SZSE,상품 화학
-002713.SZ,Dong Yi Ri Sheng Home Decoration Group Co Ltd Class A,SZSE,주택 개조 제품 및 서비스 소매
+002713.SZ,Dong Yi Ri Sheng Home Decoration Group Co.  Ltd. Class A,SZSE,주택 개조 제품 및 서비스 소매
 002714.SZ,Muyuan Foods Group Co Ltd Class A,SZSE,어업 및 농업
 002716.SZ,Hunan Silver Co Ltd Class A,SZSE,특수 채굴 및 금속
-002717.SZ,LingNan Eco & Culture-Tourism Co Ltd Class A,SZSE,건설 및 엔지니어링
 002718.SZ,Zhejiang Youpon Integrated Ceiling Co Ltd Class A,SZSE,건설 자재 및 비품
 002721.SZ,Beijing Kingee Culture Development Co Ltd Class A,SZSE,의류 및 액세서리
 002722.SZ,Wuchan Zhongda Geron Co Ltd Class A,SZSE,철 및 강철
@@ -1006,7 +1005,7 @@ Symbol,Name,Market,Industry
 002734.SZ,Limin Group Co Ltd Class A,SZSE,농화학제
 002735.SZ,Shenzhen Prince New Materials Co.  Ltd. Class A,SZSE,용기(종이 제외) 및 포장재
 002736.SZ,Guosen Securities Co.  Ltd. Class A,SZSE,투자 은행 및 중개 서비스
-002737.SZ,Sunflower Pharmaceutical Group Co Ltd Class A,SZSE,제약
+002737.SZ,Sunflower Pharmaceutical Group Co.  Ltd. Class A,SZSE,제약
 002738.SZ,Sinomine Resource Group Co Ltd Class A,SZSE,특수 채굴 및 금속
 002739.SZ,Ruyi Film Entertainment Company Limited Class A,SZSE,여가 및 오락시설
 002741.SZ,Guangdong Guanghua Sci-Tech Co Ltd Class A,SZSE,상품 화학
@@ -1106,7 +1105,7 @@ Symbol,Name,Market,Industry
 002916.SZ,Shennan Circuits Co Ltd Class A,SZSE,반도체
 002918.SZ,Monalisa Group Co Ltd Class A,SZSE,건설 자재 및 비품
 002919.SZ,MINGCHEN HEALTH Co Ltd Class A,SZSE,온라인 서비스
-002920.SZ,Huizhou Desay SV Automotive Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
+002920.SZ,Huizhou Desay SV Automotive Co.  Ltd. Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 002922.SZ,Eaglerise Electric and Electronic (China) Co.  Ltd. Class A,SZSE,중전기장비
 002925.SZ,Xiamen Intretech Inc Class A,SZSE,가정용 전자 제품
 002926.SZ,Huaxi Securities Co Ltd Class A,SZSE,투자 은행 및 중개 서비스
@@ -1124,7 +1123,7 @@ Symbol,Name,Market,Industry
 002941.SZ,Xinjiang Communications Construction Group Co Ltd Class A,SZSE,건설 및 엔지니어링
 002943.SZ,Hunan Yujing Machinery Co Ltd Class A,SZSE,산업용 기계 및 장비
 002945.SZ,ChinaLin Securities Co Ltd Class A,SZSE,투자 은행 및 중개 서비스
-002946.SZ,New Hope Dairy Co Ltd Class A,SZSE,식품 가공
+002946.SZ,New Hope Dairy Co.  Ltd. Class A,SZSE,식품 가공
 002947.SZ,Suzhou Hengmingda Electronic Technology Co Ltd Class A,SZSE,전자 장비 및 부품
 002948.SZ,Bank of Qingdao Co Ltd Class A,SZSE,은행
 002950.SZ,Allmed Medical Products Co Ltd Class A,SZSE,"의료 장비, 물품 및 유통"
@@ -1205,7 +1204,7 @@ Symbol,Name,Market,Industry
 300011.SZ,Beijing Dinghan Technology Group Co Ltd Class A,SZSE,전기 부품 및 장비
 300012.SZ,Centre Testing International Group Co Ltd Class A,SZSE,경영 지원 서비스
 300014.SZ,EVE Energy Co.  Ltd. Class A,SZSE,전기 부품 및 장비
-300015.SZ,Aier Eye Hospital Group Co Ltd Class A,SZSE,의료 시설 및 서비스
+300015.SZ,Aier Eye Hospital Group Co.  Ltd. Class A,SZSE,의료 시설 및 서비스
 300016.SZ,Beijing Beilu Pharmaceutical Co Ltd Class A,SZSE,제약
 300017.SZ,Wangsu Science & Technology Co Ltd Class A,SZSE,IT 서비스 및 컨설팅
 300018.SZ,Wuhan Zhongyuan Huadian Science & Technology Co Ltd Class A,SZSE,전기 부품 및 장비
@@ -1245,7 +1244,7 @@ Symbol,Name,Market,Industry
 300061.SZ,QITIAN Technology Group Co Ltd Class A,SZSE,광고 및 마케팅
 300062.SZ,Ceepower Co Ltd Class A,SZSE,중전기장비
 300063.SZ,Guangdong Tloong Technology Group Co Ltd Class A,SZSE,광고 및 마케팅
-300065.SZ,Beijing Highlander Digital Technology Co Ltd Class A,SZSE,통신 및 네트워킹
+300065.SZ,Beijing Highlander Digital Technology Co.  Ltd. Class A,SZSE,통신 및 네트워킹
 300066.SZ,Sanchuan Wisdom Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 300067.SZ,Shanghai Anoky Group Co Ltd Class A,SZSE,특수 화학제
 300068.SZ,Zhejiang Narada Power Source Co Ltd Class A,SZSE,전기 부품 및 장비
@@ -1262,12 +1261,12 @@ Symbol,Name,Market,Industry
 300081.SZ,Hengxin Shambala Culture Co Ltd Class A,SZSE,소프트웨어
 300082.SZ,Liaoning Oxiranchem Inc Class A,SZSE,특수 화학제
 300083.SZ,Guangdong Create Century Intelligent Equipment Group Corp Ltd Class A,SZSE,산업용 기계 및 장비
-300084.SZ,Haimo Technologies Group Corp Class A,SZSE,오일 관련 서비스 및 장비
+300084.SZ,Haimo Technologies Group Corp. Class A,SZSE,오일 관련 서비스 및 장비
 300085.SZ,Shenzhen InfoGem Technologies Co Ltd Class A,SZSE,무선 통신 서비스
 300087.SZ,Winall Hi-tech Seed Co Ltd Class A,SZSE,어업 및 농업
-300088.SZ,Wuhu Token Sciences Co Ltd Class A,SZSE,전자 장비 및 부품
+300088.SZ,Wuhu Token Sciences Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 300091.SZ,Jin Tong Ling Technology Group Co Ltd Class A,SZSE,산업용 기계 및 장비
-300093.SZ,Gansu Jingang Solar Co Ltd Class A,SZSE,재생 가능 에너지 장비 및 서비스
+300093.SZ,Gansu Golden Solar Co.  Ltd. Class A,SZSE,재생 가능 에너지 장비 및 서비스
 300094.SZ,Zhanjiang Guolian Aquatic Products Co Ltd Class A,SZSE,식품 가공
 300096.SZ,YLZ Information Technology Co Ltd Class A,SZSE,소프트웨어
 300097.SZ,Dalian Zhiyun Automation Co Ltd Class A,SZSE,산업용 기계 및 장비
@@ -1350,7 +1349,7 @@ Symbol,Name,Market,Industry
 300201.SZ,Xuzhou Handler Special Vehicle Co Ltd Class A,SZSE,중장비 및 차량
 300203.SZ,Focused Photonics (Hangzhou)  Inc. Class A,SZSE,사무기기
 300204.SZ,Staidson (Beijing) BioPharmaceuticals Co Ltd Class A,SZSE,제약
-300205.SZ,Wuhan Tianyu Information Industry Co Ltd Class A,SZSE,반도체
+300205.SZ,Wuhan Tianyu Information Industry Co.  Ltd. Class A,SZSE,반도체
 300206.SZ,Edan Instruments Inc Class A,SZSE,첨단 의료 장비 및 기술
 300207.SZ,Sunwoda Electronic Co Ltd Class A,SZSE,전기 부품 및 장비
 300209.SZ,Xingyun Technology Co Ltd Class A,SZSE,온라인 서비스
@@ -1455,7 +1454,7 @@ Symbol,Name,Market,Industry
 300347.SZ,Hangzhou Tigermed Consulting Co Ltd Class A,SZSE,생명 공학 및 의학 연구
 300348.SZ,Shenzhen Sunline Tech Co Ltd Class A,SZSE,소프트웨어
 300349.SZ,Goldcard Smart Group Co Ltd Class A,SZSE,전기 부품 및 장비
-300351.SZ,Zhejiang Yonggui Electric Equipment Co Ltd Class A,SZSE,전기 부품 및 장비
+300351.SZ,Yonggui Intelligent Technology Co.  Ltd. Class A,SZSE,전기 부품 및 장비
 300352.SZ,Beijing VRV Software Corp Ltd Class A,SZSE,온라인 서비스
 300353.SZ,Kyland Technology Co Ltd Class A,SZSE,통신 및 네트워킹
 300354.SZ,DongHua Testing Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
@@ -1494,7 +1493,7 @@ Symbol,Name,Market,Industry
 300402.SZ,Nanjing Baose Co Ltd Class A,SZSE,산업용 기계 및 장비
 300403.SZ,Hanyu Group Joint Stock Co Ltd Class A,SZSE,산업용 기계 및 장비
 300406.SZ,Beijing Strong Biotechnologies Inc Class A,SZSE,"의료 장비, 물품 및 유통"
-300408.SZ,Chaozhou Three-circle (Group) Co Ltd Class A,SZSE,전자 장비 및 부품
+300408.SZ,Chaozhou Three-Circle (Group) Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 300409.SZ,Guangdong Dowstone Technology Co Ltd Class A,SZSE,상품 화학
 300411.SZ,Zhejiang Jindun Fans Co Ltd Class A,SZSE,산업용 기계 및 장비
 300413.SZ,Mango Excellent Media Co.  Ltd. Class A,SZSE,엔터테인먼트 제작
@@ -1507,7 +1506,7 @@ Symbol,Name,Market,Industry
 300427.SZ,Red Phase Inc Class A,SZSE,전기 부품 및 장비
 300428.SZ,Lizhong Sitong Light Alloys Group Co Ltd Class A,SZSE,알루미늄
 300429.SZ,Changzhou Tronly New Electronic Materials Co Ltd Class A,SZSE,특수 화학제
-300430.SZ,Beijing Chieftain Control Technology Group Co Ltd Class A,SZSE,산업용 기계 및 장비
+300430.SZ,Beijing Chieftain Control Technology Group Co.  Ltd. Class A,SZSE,산업용 기계 및 장비
 300432.SZ,Fulin Precision Co Ltd Class A,SZSE,상품 화학
 300433.SZ,Lens Technology Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 300434.SZ,Sichuan Goldstone Asia Pharmaceutical Inc Class A,SZSE,제약
@@ -1537,7 +1536,7 @@ Symbol,Name,Market,Industry
 300466.SZ,Saimo Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 300467.SZ,Sichuan Xunyou Network Technology Co.  Ltd. Class A,SZSE,소프트웨어
 300468.SZ,Shenzhen Forms Syntron Information Co.  Ltd. Class A,SZSE,소프트웨어
-300469.SZ,Transportation Telecommunication & Information Development Inc Ltd Zhejiang,SZSE,IT 서비스 및 컨설팅
+300469.SZ,Transportation Telecommunication & Information Development Inc.Ltd.Zhejiang,SZSE,IT 서비스 및 컨설팅
 300470.SZ,Sinoseal Holding Co Ltd Class A,SZSE,산업용 기계 및 장비
 300471.SZ,Houpu Clean Energy Group Co Ltd Class A,SZSE,산업용 기계 및 장비
 300473.SZ,Fuxin Dare Automotive Parts Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
@@ -1556,10 +1555,10 @@ Symbol,Name,Market,Industry
 300488.SZ,EST Tools Co Ltd Class A,SZSE,산업용 기계 및 장비
 300489.SZ,Optics Technology Holding Co Ltd Class A,SZSE,전자 장비 및 부품
 300490.SZ,Hnac Technology Co Ltd Class A,SZSE,전기 부품 및 장비
-300492.SZ,Huatu Cendes Co Ltd Class A,SZSE,기타 교육 서비스 제공
+300492.SZ,Huatu Cendes Technology Co.  Ltd. Class A,SZSE,기타 교육 서비스 제공
 300493.SZ,Shanghai Fortune Techgroup Co Ltd Class A,SZSE,반도체
 300494.SZ,Hubei Century Network Technology Inc Class A,SZSE,온라인 서비스
-300496.SZ,Thunder Software Technology Co Ltd Class A,SZSE,소프트웨어
+300496.SZ,Thunder Software Technology Co.  Ltd. Class A,SZSE,소프트웨어
 300497.SZ,Jiangxi Fushine Pharmaceutical Co Ltd Class A,SZSE,제약
 300498.SZ,Wens Foodstuff Group Co.  Ltd. Class A,SZSE,어업 및 농업
 300499.SZ,Guangzhou Goaland Energy Conservation Tech Co Ltd Class A,SZSE,전기 부품 및 장비
@@ -1567,8 +1566,8 @@ Symbol,Name,Market,Industry
 300503.SZ,Guangzhou Haozhi Industrial Co Ltd Class A,SZSE,전기 부품 및 장비
 300504.SZ,Sichuan Tianyi Comheart Telecom Co Ltd Class A,SZSE,통신 및 네트워킹
 300505.SZ,Kunming Chuan Jin Nuo Chemical Co.  Ltd. Class A,SZSE,농화학제
-300506.SZ,Shenzhen Minkave Technology Co Ltd Class A,SZSE,건설 및 엔지니어링
-300507.SZ,Jiangsu Olive Sensors High-Tech Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
+300506.SZ,Shenzhen Minkave Technology Co.  Ltd. Class A,SZSE,건설 및 엔지니어링
+300507.SZ,Jiangsu Olive Sensors High-Tech Co.  Ltd. Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 300508.SZ,Shanghai Weihong Electronic Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 300510.SZ,Jilin Jinguan Electric Co Ltd Class A,SZSE,중전기장비
 300511.SZ,Shanghai Xuerong Biotechnology Co Ltd Class A,SZSE,어업 및 농업
@@ -1601,13 +1600,13 @@ Symbol,Name,Market,Industry
 300561.SZ,SGSG Science&Technology Co Ltd Zhuhai Class A,SZSE,핀테크
 300563.SZ,Shenyu Communication Technology Inc Class A,SZSE,전기 부품 및 장비
 300565.SZ,Shenzhen Kexin Communication Technologies Co Ltd Class A,SZSE,통신 및 네트워킹
-300566.SZ,Ningbo Exciton Technology Co Ltd Class A,SZSE,전자 장비 및 부품
+300566.SZ,Ningbo Exciton Technology Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 300567.SZ,Wuhan Jingce Electronic Group Co Ltd Class A,SZSE,산업용 기계 및 장비
 300568.SZ,Shenzhen Senior Technology Material Co Ltd Class A,SZSE,상품 화학
 300569.SZ,Qingdao Tianneng Heavy Industries Co Ltd Class A,SZSE,재생 가능 에너지 장비 및 서비스
 300570.SZ,T&S Communications Co Ltd Class A,SZSE,전자 장비 및 부품
 300571.SZ,Hangzhou Anysoft Information Technology Co Ltd Class A,SZSE,통신 및 네트워킹
-300572.SZ,Shenzhen Anche Technologies Co Ltd Class A,SZSE,산업용 기계 및 장비
+300572.SZ,SHENZHEN ANCHE TECHNOLOGIES CO.  LTD. Class A,SZSE,산업용 기계 및 장비
 300573.SZ,Shenyang Xingqi Pharmaceutical Co Ltd Class A,SZSE,제약
 300575.SZ,Jiangsu Flag Chemical Industry Co Ltd Class A,SZSE,농화학제
 300576.SZ,Shenzhen Rongda Photosensitive & Technology Co Ltd Class A,SZSE,특수 화학제
@@ -1708,7 +1707,7 @@ Symbol,Name,Market,Industry
 300724.SZ,Shenzhen S.C New Energy Technology Corp Class A,SZSE,재생 가능 에너지 장비 및 서비스
 300725.SZ,PharmaBlock Sciences Nanjing Inc Class A,SZSE,제약
 300726.SZ,Zhuzhou Hongda Electronics Corp Ltd Class A,SZSE,전자 장비 및 부품
-300727.SZ,Ningbo Runhe High-Tech Materials Co Ltd Class A,SZSE,상품 화학
+300727.SZ,Ningbo Runhe High-Tech Materials Co.  Ltd. Class A,SZSE,상품 화학
 300729.SZ,Loctek Ergonomic Technology Corp Class A,SZSE,가정용 가구
 300731.SZ,Shenzhen Cotran New Material Co.  Ltd Class A,SZSE,타이어 및 고무 제품
 300733.SZ,Chengdu Xiling Power Science & Technology Inc Co Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
@@ -1787,7 +1786,7 @@ Symbol,Name,Market,Industry
 300841.SZ,Chengdu Kanghua Biological Products Co Ltd Class A,SZSE,제약
 300842.SZ,Wuxi DK Electronic Materials Co Ltd Class A,SZSE,반도체
 300843.SZ,Shenglan Technology Co Ltd Class A,SZSE,전자 장비 및 부품
-300846.SZ,Capitalonline Data Service Co Ltd Class A,SZSE,IT 서비스 및 컨설팅
+300846.SZ,Capitalonline Data Service Co.  Ltd. Class A,SZSE,IT 서비스 및 컨설팅
 300847.SZ,HG Technologies Co Ltd Class A,SZSE,특수 화학제
 300848.SZ,Miracll Chemicals Co Ltd Class A,SZSE,상품 화학
 300850.SZ,Luoyang Xinqianglian Slewing Bearing Co Ltd Class A,SZSE,산업용 기계 및 장비
@@ -1823,7 +1822,7 @@ Symbol,Name,Market,Industry
 300904.SZ,Yinchuan Weili Transmission Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 300905.SZ,Poly Plastic Masterbatch SuZhou Co Ltd Class A,SZSE,상품 화학
 300909.SZ,Shenzhen Hui Chuang Da Technology Co Ltd Class A,SZSE,전자 장비 및 부품
-300910.SZ,Xinxiang Richful Lube Additive Co Ltd Class A,SZSE,상품 화학
+300910.SZ,Xinxiang Richful Lube Additive Co.  Ltd. Class A,SZSE,상품 화학
 300911.SZ,Zhejiang Entive Smart Kitchen Appliance Co Ltd Class A,SZSE,"가전제품, 도구 및 가정 용품"
 300913.SZ,Zhejiang Zhaolong Interconnect Technology Co Ltd Class A,SZSE,전기 부품 및 장비
 300916.SZ,Shenzhen Longtech Smart Control Co Ltd Class A,SZSE,전자 장비 및 부품
@@ -1871,7 +1870,7 @@ Symbol,Name,Market,Industry
 301007.SZ,Dalian Demaishi Precision Technology Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301012.SZ,Jiangsu Yangdian Science & Technology Co Ltd Class A,SZSE,중전기장비
 301013.SZ,Shenzhen Lihexing Co Ltd Class A,SZSE,전자 장비 및 부품
-301015.SZ,Qingdao Baheal Medical INC. Class A,SZSE,제약
+301015.SZ,Baheal Pharmaceutical Group Co.  Ltd. Class A,SZSE,제약
 301016.SZ,Nanjing Railway New Technology Co Ltd Class A,SZSE,중장비 및 차량
 301017.SZ,ShuYu Civilian Pharmacy Corp Ltd Class A,SZSE,의약품 소매
 301018.SZ,Guangdong Shenling Environmental Systems Co Ltd Class A,SZSE,전기 부품 및 장비
@@ -1921,7 +1920,7 @@ Symbol,Name,Market,Industry
 301116.SZ,JiangSu YiKe Food Group Co Ltd Class A,SZSE,식품 가공
 301117.SZ,Jiayuan Science and Technology Co Ltd Class A,SZSE,통합 하드웨어 및 소프트웨어
 301120.SZ,Newonder Special Electric Co Ltd Class A,SZSE,중전기장비
-301122.SZ,Caina Technology Co Ltd Class A,SZSE,"의료 장비, 물품 및 유통"
+301122.SZ,Caina Technology Co.  Ltd. Class A,SZSE,"의료 장비, 물품 및 유통"
 301123.SZ,YD Electronic Technology Co Ltd Class A,SZSE,전자 장비 및 부품
 301127.SZ,Wuhan Tianyuan Group Co Ltd Class A,SZSE,환경 서비스 및 장비
 301128.SZ,ShenZhen QiangRui Precision Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
@@ -1946,7 +1945,7 @@ Symbol,Name,Market,Industry
 301177.SZ,Dr Corp Ltd Class A,SZSE,의류 및 액세서리
 301179.SZ,Jiangsu Zeyu Intelligent Electric Power Co Ltd Class A,SZSE,통합 하드웨어 및 소프트웨어
 301180.SZ,Suzhou Wanxiang Technology Co Ltd Class A,SZSE,전자 장비 및 부품
-301182.SZ,Henan Carve Electronics Technology Co Ltd Class A,SZSE,전자 장비 및 부품
+301182.SZ,Henan Carve Electronics Technology Co.  Ltd. Class A,SZSE,전자 장비 및 부품
 301183.SZ,Hubei DOTI Micro Technology Co Ltd Class A,SZSE,전자 장비 및 부품
 301187.SZ,Suzhou Alton Electrical & Mechanical Industry Co Ltd Class A,SZSE,환경 서비스 및 장비
 301188.SZ,Shandong Linuo Pharmaceutical Packaging Co Ltd Class A,SZSE,용기(종이 제외) 및 포장재
@@ -2011,7 +2010,7 @@ Symbol,Name,Market,Industry
 301301.SZ,Yili Chuanning Biotechnology Co Ltd Class A,SZSE,제약
 301302.SZ,Beijing Huaru Technology Co Ltd Class A,SZSE,IT 서비스 및 컨설팅
 301303.SZ,Zenner Metering Technology (Shanghai) Ltd Class A,SZSE,산업용 기계 및 장비
-301305.SZ,Shenzhen Lions King Hi-Tech Co Ltd Class A,SZSE,건설 및 엔지니어링
+301305.SZ,Shenzhen Lions King Hi-Tech Co.  Ltd. Class A,SZSE,건설 및 엔지니어링
 301306.SZ,XiAn Xice Testing Technology Co Ltd Class A,SZSE,경영 지원 서비스
 301307.SZ,Chongqing Millison Technologies Inc Class A,SZSE,특수 채굴 및 금속
 301308.SZ,Shenzhen Longsys Electronics Co.  Ltd. Class A,SZSE,반도체
@@ -2062,7 +2061,7 @@ Symbol,Name,Market,Industry
 301392.SZ,Guangdong Huicheng Vacuum Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 301393.SZ,Suzhou Highfine Biotech Co Ltd Class A,SZSE,상품 화학
 301396.SZ,GloryView Technology Co Ltd Class A,SZSE,소프트웨어
-301397.SZ,Chongqing Sulian Plastic Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
+301397.SZ,Chongqing Sulian Plastic Co.  Ltd. Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301398.SZ,Ningbo Sinyuan ZM Technology Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301399.SZ,Zhejiang Extek Technology Co Ltd Class A,SZSE,전기 부품 및 장비
 301408.SZ,Anhui Huaren Health Pharmaceutical Co Ltd Class A,SZSE,의약품 소매
@@ -2093,7 +2092,7 @@ Symbol,Name,Market,Industry
 301516.SZ,Shenzhen VAPEL Power Supply Technology Co Ltd Class A,SZSE,전기 부품 및 장비
 301517.SZ,Shaanxi Huada Science Technology Co Ltd Class A,SZSE,전자 장비 및 부품
 301518.SZ,Changhua Chemical Technology Co Ltd Class A,SZSE,특수 화학제
-301519.SZ,An Hui Shun Yu Water Co Ltd Class A,SZSE,산업용 기계 및 장비
+301519.SZ,Anhui Shunyu Water Co.  Ltd. Class A,SZSE,산업용 기계 및 장비
 301522.SZ,Zhonghe Shangda Aeronautic Materials Co Ltd Class A,SZSE,철 및 강철
 301525.SZ,Shanghai Ruking Technologies Co Ltd Class A,SZSE,전기 부품 및 장비
 301526.SZ,Chongqing Polycomp International Corp Class A,SZSE,상품 화학
@@ -2110,10 +2109,11 @@ Symbol,Name,Market,Industry
 301557.SZ,Cytech Group Co Ltd Class A,SZSE,상품 화학
 301558.SZ,SFC Holdings Co Ltd Class A,SZSE,온라인 서비스
 301559.SZ,CIMC Safeway Technologies Co Ltd Class A,SZSE,산업용 기계 및 장비
-301563.SZ,ICkey (Shanghai) Internet and Technology Co Ltd Class A,SZSE,통합 통신 서비스
+301563.SZ,YH Group Internet and Technology Co.  Ltd. Class A,SZSE,통합 통신 서비스
 301565.SZ,Sinolong New Materials Co Ltd Class A,SZSE,용기(종이 제외) 및 포장재
 301566.SZ,Dalian Dalicap Technology Co Ltd Class A,SZSE,전자 장비 및 부품
 301568.SZ,XiaMen Sinictek Intelligent Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
+301569.SZ,Novast Laboratories  Limited Class A,SZSE,제약
 301571.SZ,Teemsun Technology Co Ltd Class A,SZSE,항공우주 및 방위
 301575.SZ,Jiangxi Avonflow HVAC Tech Co Ltd Class A,SZSE,건설 자재 및 비품
 301580.SZ,Aidite Qinhuangdao Technology Co Ltd Class A,SZSE,"의료 장비, 물품 및 유통"
@@ -2145,10 +2145,13 @@ Symbol,Name,Market,Industry
 301632.SZ,Guangdong Provincial Academy of Building Research Group Co Ltd Class A,SZSE,건설 및 엔지니어링
 301633.SZ,Wuhan Guide Technology Co Ltd Class A,SZSE,전기 부품 및 장비
 301638.SZ,CSG Digital Power Grid Research Institute Co Ltd Class A,SZSE,소프트웨어
+301655.SZ,Suzhou Lvkon Transmission Technology Co.  Ltd. Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301656.SZ,Suzhou Inovance Automotive Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301658.SZ,Shenzhen SOFARSOLAR Co Ltd Class A,SZSE,재생 가능 에너지 장비 및 서비스
+301660.SZ,CanSemi Technology Inc. Class A,SZSE,반도체
 301662.SZ,Ongoal Technology Co Ltd Class A,SZSE,산업용 기계 및 장비
 301665.SZ,CAC Nantong Chemical Co Ltd Class A,SZSE,농화학제
+301666.SZ,Dapustor Corp Class A,SZSE,반도체
 301667.SZ,Rnbc New Energy Co Ltd Class A,SZSE,"자동차, 트럭 및 오토바이 부품"
 301668.SZ,Beijing HCRT Electrical Equipments Co Ltd Class A,SZSE,전기 부품 및 장비
 301669.SZ,Hangzhou Gold Electronic Equipment Co Ltd Class A,SZSE,전기 부품 및 장비
@@ -2157,9 +2160,15 @@ Symbol,Name,Market,Industry
 301680.SZ,Goode EIS (Suzhou) Corp Ltd Class A,SZSE,전기 부품 및 장비
 301682.SZ,Chengdu Hongming Electronics Co Ltd Class A,SZSE,전자 장비 및 부품
 301683.SZ,Guangzhou Human New Material Science and Technology Co Ltd Class A,SZSE,상품 화학
+301686.SZ,Guangdong Sinoplast Advanced Material Co.  Ltd. Class A,SZSE,상품 화학
 301687.SZ,Suzhou Xinguangyi Electronics Co Ltd Class A,SZSE,전자 장비 및 부품
+301688.SZ,Hangzhou Grascent Co.  Ltd. Class A,SZSE,식품 가공
+301689.SZ,Ceyear Technologies Co.  Ltd. Class A,SZSE,전기 부품 및 장비
 301696.SZ,Nanchang Sanrui Intelligence Technology Co Ltd Class A,SZSE,항공우주 및 방위
+301697.SZ,Suzhou Betely Polymer Materials Co.  Ltd. Class A,SZSE,특수 채굴 및 금속
+301699.SZ,Luoyang Bearing Group Co.  Ltd. Class A,SZSE,산업용 기계 및 장비
 301707.SZ,Jiangsu X-chip Semiconductor Technology Co.  Ltd. Class A,SZSE,반도체
+301716.SZ,Shenzhen HFC Co.  Ltd. Class A,SZSE,
 301717.SZ,Chengdu Ultra Pure Applied Materials Co.  Ltd. Class A,SZSE,반도체 장비 및 테스트
 302132.SZ,AVIC Chengdu Aircraft Co Ltd Class A,SZSE,전기 부품 및 장비
 600000.SS,Shanghai Pudong Development Bank Co.  Ltd. Class A,SSE,은행
@@ -2200,14 +2209,14 @@ Symbol,Name,Market,Industry
 600054.SS,Huangshan Tourism Development Co Ltd Class A,SSE,여가 및 오락시설
 600055.SS,Beijing Wandong Medical Technology Co Ltd Class A,SSE,첨단 의료 장비 및 기술
 600056.SS,China Meheco Group Co Ltd Class A,SSE,제약
-600057.SS,Xiamen Xiangyu Co Ltd Class A,SSE,"배달, 우편, 항공 화물 및 육상 물류"
+600057.SS,Xiamen Xiangyu Co.  Ltd. Class A,SSE,"배달, 우편, 항공 화물 및 육상 물류"
 600058.SS,Minmetals Development Co Ltd Class A,SSE,철 및 강철
 600059.SS,Zhejiang Guyuelongshan Shaoxing Wine Co Ltd Class A,SSE,증류주 및 포도주
 600060.SS,Hisense Visual Technology Co.  Ltd. Class A,SSE,가정용 전자 제품
 600061.SS,SDIC Capital Co Ltd Class A,SSE,투자 은행 및 중개 서비스
 600062.SS,China Resources Double-Crane Pharmaceutical Co Ltd Class A,SSE,제약
 600063.SS,Anhui Wanwei Updated High-tech Material Industry Co Ltd Class A,SSE,상품 화학
-600064.SS,Nanjing Gaoke Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
+600064.SS,Nanjing Gaoke Company Limited Class A,SSE,"부동산 임대, 개발 및 운영"
 600066.SS,Yutong Bus Co Ltd Class A,SSE,중장비 및 차량
 600067.SS,Citychamp Dartong Advanced Materials Co Ltd Class A,SSE,전기 부품 및 장비
 600071.SS,Phenix Optics Co Ltd Class A,SSE,사무기기
@@ -2287,7 +2296,7 @@ Symbol,Name,Market,Industry
 600180.SS,CCS Supply Chain Management Co Ltd Class A,SSE,석탄
 600183.SS,Shengyi Technology Co Ltd Class A,SSE,전자 장비 및 부품
 600184.SS,North Electro-Optic Co Ltd Class A,SSE,항공우주 및 방위
-600185.SS,Zhuhai Zhumian Group Co Ltd Class A,SSE,기타 전문 소매
+600185.SS,Zhuhai Zhumian Group Co.  Ltd. Class A,SSE,기타 전문 소매
 600186.SS,Lotus Holdings Co Ltd Class A,SSE,식품 가공
 600187.SS,Heilongjiang Interchina Water Treatment Co Ltd Class A,SSE,수자원 유틸리티
 600188.SS,Yankuang Energy Group Company Limited Class A,SSE,석탄
@@ -2316,7 +2325,7 @@ Symbol,Name,Market,Industry
 600226.SS,Zhejiang Hengtong Holding Co Ltd Class A,SSE,특수 채굴 및 금속
 600227.SS,Guizhou Chitianhua Co Ltd Class A,SSE,농화학제
 600228.SS,Fanli Digital Technology Co.  Ltd. Class A,SSE,온라인 서비스
-600229.SS,Qingdao Citymedia Co Ltd Class A,SSE,소비자 출판
+600229.SS,Qingdao Citymedia Co.  Ltd. Class A,SSE,소비자 출판
 600230.SS,Cangzhou Dahua Co Ltd Class A,SSE,상품 화학
 600231.SS,Lingyuan Iron & Steel Co Ltd Class A,SSE,철 및 강철
 600233.SS,YTO Express Group Co Ltd Class A,SSE,"배달, 우편, 항공 화물 및 육상 물류"
@@ -2336,7 +2345,7 @@ Symbol,Name,Market,Industry
 600261.SS,Zhejiang Yankon Group Co Ltd Class A,SSE,전기 부품 및 장비
 600262.SS,Inner Mongolia North Hauler Joint Stock Co Ltd Class A,SSE,중장비 및 차량
 600266.SS,Beijing Urban Construction Investment & Development Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
-600267.SS,Zhejiang Hisun Pharmaceutical Co Ltd Class A,SSE,제약
+600267.SS,Zhejiang Hisun Pharmaceutical Co.  Ltd. Class A,SSE,제약
 600268.SS,Guodian Nanjing Automation Co Ltd Class A,SSE,중전기장비
 600269.SS,Jiangxi Ganyue Expressway Co.  Ltd. Class A,SSE,고속도로 및 철도
 600271.SS,Aisino Co Ltd Class A,SSE,통합 하드웨어 및 소프트웨어
@@ -2382,7 +2391,7 @@ Symbol,Name,Market,Industry
 600335.SS,Sinomach Automobile Co Ltd Class A,SSE,자동차 및 트럭 제조
 600336.SS,Aucma Co Ltd Class A,SSE,"가전제품, 도구 및 가정 용품"
 600337.SS,Markor International Home Furnishings Co Ltd Class A,SSE,가정용 가구
-600338.SS,Tibet Summit Resources Co Ltd Class A,SSE,특수 채굴 및 금속
+600338.SS,Xizang Zhufeng Resources Co.  Ltd. Class A,SSE,특수 채굴 및 금속
 600339.SS,China Petroleum Engineering Co Ltd Class A,SSE,건설 및 엔지니어링
 600340.SS,China Fortune Land Development Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
 600343.SS,Shaanxi Aerospace Power Hi-Tech Co Ltd Class A,SSE,산업용 기계 및 장비
@@ -2409,7 +2418,7 @@ Symbol,Name,Market,Industry
 600377.SS,Jiangsu Expressway Co Ltd Class A,SSE,고속도로 및 철도
 600378.SS,Haohua Chemical Science & Technology Corp Ltd Class A,SSE,상품 화학
 600380.SS,Joincare Pharmaceutical Group Industry Co Ltd Class A,SSE,제약
-600381.SS,Qinghai Spring Medicinal Resources Technology Co Ltd Class A,SSE,제약
+600381.SS,Qinghai Spring Medicinal Resources Technology Co.  Ltd. Class A,SSE,제약
 600382.SS,Guangdong Mingzhu Group Co Ltd Class A,SSE,철 및 강철
 600383.SS,Gemdale Corp Class A,SSE,"부동산 임대, 개발 및 운영"
 600386.SS,Beijing Bashi Media Co Ltd Class A,SSE,"자동차 차량, 부품 및 서비스 소매"
@@ -2426,7 +2435,7 @@ Symbol,Name,Market,Industry
 600400.SS,Jiangsu Hongdou Industrial Co.  Ltd. Class A,SSE,의류 및 액세서리
 600403.SS,Henan Dayou Energy Co Ltd Class A,SSE,석탄
 600405.SS,Beijing Dynamic Power Co.  Ltd. Class A,SSE,전기 부품 및 장비
-600406.SS,NARI Technology Co Ltd Class A,SSE,IT 서비스 및 컨설팅
+600406.SS,NARI Technology Co.  Ltd. Class A,SSE,IT 서비스 및 컨설팅
 600409.SS,Tangshan Sanyou Chemical Industries Co Ltd Class A,SSE,상품 화학
 600410.SS,Beijing Teamsun Technology Co.  Ltd. Class A,SSE,IT 서비스 및 컨설팅
 600415.SS,Zhejiang China Commodities City Group Co Ltd Class A,SSE,백화점
@@ -2446,7 +2455,7 @@ Symbol,Name,Market,Industry
 600439.SS,Henan Rebecca Hair Products Co Ltd Class A,SSE,개인 생활 필수 용품
 600446.SS,Shenzhen Kingdom Sci-Tech Co Ltd Class A,SSE,IT 서비스 및 컨설팅
 600449.SS,Ningxia Building Materials Group Co Ltd Class A,SSE,지상 화물 및 물류
-600452.SS,Chongqing Fuling Electric Power Industrial Co Ltd Class A,SSE,전력 유틸리티
+600452.SS,Chongqing Fuling Electric Power Industrial Co.  Ltd. Class A,SSE,전력 유틸리티
 600456.SS,BaoJi Titanium Industry Co Ltd Class A,SSE,특수 채굴 및 금속
 600458.SS,Zhu Zhou Times New Material Technology Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 600459.SS,Sino Platinum Metals Co Ltd Class A,SSE,금 제외 귀금속 및 광물
@@ -2494,7 +2503,7 @@ Symbol,Name,Market,Industry
 600520.SS,HIIG Trinity (Anhui) Technology Co Ltd Class A,SSE,산업용 기계 및 장비
 600521.SS,Zhejiang Huahai Pharmaceutical Co Ltd Class A,SSE,제약
 600522.SS,Jiangsu Zhongtian Technology Co Ltd Class A,SSE,통신 및 네트워킹
-600523.SS,Guizhou Guihang Automotive Components Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
+600523.SS,Guizhou Guihang Automotive Components Co.  Ltd. Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 600525.SS,ChangYuan Technology Group Ltd Class A,SSE,전기 부품 및 장비
 600526.SS,Zhejiang Feida Environmental Science & Technology Co Ltd Class A,SSE,환경 서비스 및 장비
 600527.SS,Jiangsu Jiangnan High Polymer Fiber Co Ltd Class A,SSE,특수 화학제
@@ -2558,7 +2567,7 @@ Symbol,Name,Market,Industry
 600605.SS,Shanghai Huitong Energy Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
 600606.SS,Greenland Holdings Corp Ltd Class A,SSE,건설 및 엔지니어링
 600609.SS,Jinbei Automotive Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
-600610.SS,Guizhou Zhongyida Co Ltd Class A,SSE,상품 화학
+600610.SS,Guizhou Zhongyida Co.  Ltd. Class A,SSE,상품 화학
 600611.SS,Dazhong Transportation (Group) Co Ltd Class A,SSE,지상 및 해상 여객 운송
 600612.SS,Lao Feng Xiang Co Ltd Class A,SSE,의류 및 액세서리
 600613.SS,Shanghai Shenqi Pharmaceutical Investment Management Co Ltd Class A,SSE,제약
@@ -2584,7 +2593,7 @@ Symbol,Name,Market,Industry
 600642.SS,Shenergy Co Ltd Class A,SSE,복합 유틸리티
 600643.SS,Shanghai AJ Group Co Ltd Class A,SSE,투자 관리 및 펀드 운영
 600644.SS,Leshan Electric Power Co Ltd Class A,SSE,전력 유틸리티
-600645.SS,Vcanbio Cell & Gene Engineering Corp Ltd Class A,SSE,"의료 장비, 물품 및 유통"
+600645.SS,VCANBIO Cell and Gene Engineering Corp.  Ltd. Class A,SSE,"의료 장비, 물품 및 유통"
 600648.SS,Shanghai Waigaoqiao Free Trade Zone Group Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
 600649.SS,Shanghai Chengtou Holding Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
 600650.SS,Shanghai Jin Jiang Online Network Service Co Ltd Class A,SSE,"배달, 우편, 항공 화물 및 육상 물류"
@@ -2702,7 +2711,7 @@ Symbol,Name,Market,Industry
 600814.SS,Hangzhou Jiebai Group Co Ltd Class A,SSE,백화점
 600815.SS,Xiamen XGMA Machinery Co Ltd Class A,SSE,중장비 및 차량
 600816.SS,J-Yuan Trust Co Ltd Class A,SSE,투자 관리 및 펀드 운영
-600817.SS,Yutong Heavy Industries Co Ltd Class A,SSE,중장비 및 차량
+600817.SS,Yutong Heavy Industries Co.  Ltd. Class A,SSE,중장비 및 차량
 600818.SS,Zhonglu Co Ltd Class A,SSE,오락용 제품
 600819.SS,Shanghai Yaohua Pilkington Glass Group Co Ltd Class A,SSE,상품 화학
 600820.SS,Shanghai Tunnel Engineering Co Ltd Class A,SSE,건설 및 엔지니어링
@@ -2726,9 +2735,9 @@ Symbol,Name,Market,Industry
 600846.SS,Shanghai Tongji Science&Technology Industrial Co Ltd Class A,SSE,건설 및 엔지니어링
 600848.SS,Shanghai Lingang Holdings Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
 600850.SS,CETC Digital Technology Co Ltd Class A,SSE,IT 서비스 및 컨설팅
-600851.SS,Shanghai Haixin Group Co Ltd Class A,SSE,제약
+600851.SS,SHANGHAI HAIXIN GROUP CO.  LTD. Class A,SSE,제약
 600855.SS,Beijing Aerospace Changfeng Co Ltd Class A,SSE,항공우주 및 방위
-600858.SS,Inzone Group Co Ltd Class A,SSE,백화점
+600858.SS,INZONE GROUP CO.  LTD. Class A,SSE,백화점
 600859.SS,Wangfujing Group Co Ltd Class A,SSE,백화점
 600860.SS,Beijing Jingcheng Machinery Electric Co Ltd Class A,SSE,산업용 기계 및 장비
 600861.SS,FESCO Group Co Ltd Class A,SSE,고용 서비스
@@ -2776,8 +2785,8 @@ Symbol,Name,Market,Industry
 600927.SS,Yongan Futures Co Ltd Class A,SSE,투자 관리 및 펀드 운영
 600928.SS,Bank of XiAn Co Ltd Class A,SSE,은행
 600929.SS,Snowsky Salt Industry Group Co Ltd Class A,SSE,식품 가공
-600930.SS,Huadian New Energy Group Corp Ltd Class A,SSE,민자 발전 사업
-600933.SS,IKD Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
+600930.SS,Huadian New Energy Group Corporation Limited Class A,SSE,민자 발전 사업
+600933.SS,IKD Co.  Ltd. Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 600935.SS,Anhui Hwasu Co Ltd Class A,SSE,상품 화학
 600936.SS,Guangxi Beitou Technology Co Ltd Class A,SSE,방송
 600938.SS,CNOOC Ltd Class A,SSE,통합 오일 및 가스
@@ -2788,7 +2797,7 @@ Symbol,Name,Market,Industry
 600958.SS,Orient Securities Company Limited Class A,SSE,투자 은행 및 중개 서비스
 600959.SS,Jiangsu Broadcasting Cable Information Network Corp Ltd Class A,SSE,방송
 600961.SS,Zhuzhou Smelter Group Co Ltd Class A,SSE,특수 채굴 및 금속
-600962.SS,SDIC Zhonglu Fruit Juice Co Ltd Class A,SSE,무알콜 음료
+600962.SS,SDIC Electronics Industry Group Co.  Ltd. Class A,SSE,건설 및 엔지니어링
 600963.SS,Yueyang Forest & Paper Co Ltd Class A,SSE,종이 제품
 600965.SS,Fortune Ng Fung Food Hebei Co Ltd Class A,SSE,식품 가공
 600966.SS,Shandong Bohui Paper Industry Co Ltd Class A,SSE,종이 제품
@@ -2796,7 +2805,7 @@ Symbol,Name,Market,Industry
 600968.SS,CNOOC Energy Technology & Services Ltd Class A,SSE,오일 관련 서비스 및 장비
 600970.SS,Sinoma International Engineering Co Ltd Class A,SSE,건설 및 엔지니어링
 600971.SS,Anhui Hengyuan Coal Industry and Electricity Power Co Ltd Class A,SSE,석탄
-600973.SS,Baosheng Science and Technology Innovation Co Ltd Class A,SSE,전기 부품 및 장비
+600973.SS,Baosheng Science and Technology Innovation Co.  Ltd. Class A,SSE,전기 부품 및 장비
 600975.SS,Hunan New Wellful Co Ltd Class A,SSE,어업 및 농업
 600976.SS,Jianmin Pharmaceutical Group Co Ltd Class A,SSE,제약
 600977.SS,China Film Group Co Ltd Class A,SSE,엔터테인먼트 제작
@@ -2804,7 +2813,7 @@ Symbol,Name,Market,Industry
 600981.SS,Jiangsu Soho High Hope Group Corp Class A,SSE,다각적 산업용 제품 도매
 600982.SS,Ningbo Energy Group Co Ltd Class A,SSE,수자원 유틸리티
 600983.SS,Whirlpool China Co Ltd Class A,SSE,"가전제품, 도구 및 가정 용품"
-600984.SS,Shaanxi Construction Machinery Co Ltd Class A,SSE,경영 지원 서비스
+600984.SS,Shaanxi Construction Machinery Co.  Ltd. Class A,SSE,경영 지원 서비스
 600985.SS,Huaibei Mining Holdings Co Ltd Class A,SSE,석탄
 600986.SS,Zhewen Interactive Group Co Ltd Class A,SSE,광고 및 마케팅
 600987.SS,Zhejiang Hangmin Co Ltd Class A,SSE,직물 및 가죽제품
@@ -2817,7 +2826,7 @@ Symbol,Name,Market,Industry
 600996.SS,Guizhou BC&TV Information Network Co Ltd Class A,SSE,방송
 600997.SS,Kailuan Energy Chemical Co Ltd Class A,SSE,석탄
 600998.SS,Jointown Pharmaceutical Group Co Ltd Class A,SSE,제약
-600999.SS,China Merchants Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
+600999.SS,CHINA MERCHANTS SECURITIES CO.  LTD. Class A,SSE,투자 은행 및 중개 서비스
 601000.SS,Tangshan Port Group Co Ltd Class A,SSE,항만 운영 및 서비스
 601001.SS,Jinneng Holding Shanxi Coal Industry Co Ltd Class A,SSE,석탄
 601002.SS,Gem-Year Industrial Co Ltd Class A,SSE,산업용 기계 및 장비
@@ -2836,14 +2845,14 @@ Symbol,Name,Market,Industry
 601020.SS,Tibet Huayu Mining Co Ltd Class A,SSE,특수 채굴 및 금속
 601021.SS,Spring Airlines Co.  Ltd. Class A,SSE,항공사
 601022.SS,Ningbo Ocean Shipping Co Ltd Class A,SSE,해양 화물 및 물류
+601026.SS,Techstorm Advanced Material Corp Ltd Class A,SSE,특수 화학제
 601033.SS,Grandtop Yongxing Group Co Ltd Class A,SSE,전력 유틸리티
 601038.SS,First Tractor Co Ltd Class A,SSE,중장비 및 차량
 601058.SS,Sailun Group Co.  Ltd. Class A,SSE,타이어 및 고무 제품
-601059.SS,Cinda Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
 601061.SS,CITIC Metal Co Ltd Class A,SSE,철 및 강철
 601065.SS,Jiangxi Salt Industry Group Co Ltd Class A,SSE,상품 화학
 601066.SS,China Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
-601068.SS,China Aluminum International Engineering Corp Ltd Class A,SSE,건설 및 엔지니어링
+601068.SS,China Aluminum International Engineering Corporation Limited Class A,SSE,건설 및 엔지니어링
 601069.SS,Western Region Gold Co Ltd Class A,SSE,금
 601077.SS,Chongqing Rural Commercial Bank Co Ltd Class A,SSE,은행
 601083.SS,Shanghai Jinjiang Shipping Group Co Ltd Class A,SSE,해양 화물 및 물류
@@ -2859,7 +2868,7 @@ Symbol,Name,Market,Industry
 601107.SS,SICHUAN EXPRESSWAY GROUP COMPANY LIMITED Class A,SSE,고속도로 및 철도
 601108.SS,Caitong Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
 601111.SS,Air China Limited Class A,SSE,항공사
-601113.SS,Yiwu Huading Nylon Co Ltd Class A,SSE,특수 화학제
+601113.SS,Yiwu Huading Nylon Co.  Ltd. Class A,SSE,특수 화학제
 601116.SS,Sanjiang Shopping Club Co Ltd Class A,SSE,식품 소매 및 유통
 601117.SS,China National Chemical Engineering Co Ltd Class A,SSE,건설 및 엔지니어링
 601118.SS,China Hainan Rubber Industry Group Co Ltd Class A,SSE,타이어 및 고무 제품
@@ -2884,7 +2893,6 @@ Symbol,Name,Market,Industry
 601179.SS,China XD Electric Co Ltd Class A,SSE,중전기장비
 601186.SS,China Railway Construction Corp Ltd Class A,SSE,건설 및 엔지니어링
 601187.SS,Xiamen Bank Co Ltd Class A,SSE,은행
-601198.SS,Dongxing Securities Corp Ltd Class A,SSE,투자 은행 및 중개 서비스
 601199.SS,Jiangsu Jiangnan Water Co Ltd Class A,SSE,수자원 유틸리티
 601200.SS,Shanghai Environment Group Co Ltd Class A,SSE,환경 서비스 및 장비
 601208.SS,Sichuan Em Technology Co Ltd Class A,SSE,전기 부품 및 장비
@@ -2902,7 +2910,7 @@ Symbol,Name,Market,Industry
 601236.SS,Hongta Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
 601238.SS,Guangzhou Automobile Group Co Ltd Class A,SSE,자동차 및 트럭 제조
 601279.SS,Changchun Engley Automobile Industry Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
-601288.SS,Agricultural Bank of China Ltd Class A,SSE,은행
+601288.SS,AGRICULTURAL BANK OF CHINA LIMITED Class A,SSE,은행
 601298.SS,Qingdao Port International Co Ltd Class A,SSE,항만 운영 및 서비스
 601311.SS,Camel Group Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 601318.SS,Ping An Insurance (Group) Company of China  Ltd. Class A,SSE,생명 및 건강 보험
@@ -2932,7 +2940,7 @@ Symbol,Name,Market,Industry
 601555.SS,Soochow Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
 601566.SS,Joeone Co Ltd Class A,SSE,의류 및 액세서리
 601567.SS,NINGBO SANXING MEDICAL ELECTRIC Co. Ltd. Class A,SSE,전기 부품 및 장비
-601568.SS,Shaanxi Beiyuan Chemical Industry Group Co Ltd Class A,SSE,상품 화학
+601568.SS,Shaanxi Beiyuan Chemical Industry Group Co.  Ltd. Class A,SSE,상품 화학
 601577.SS,Bank of Changsha Co Ltd Class A,SSE,은행
 601579.SS,Kuaijishan Shaoxing Rice Wine Co Ltd Class A,SSE,증류주 및 포도주
 601588.SS,Beijing North Star Co Ltd Class A,SSE,"부동산 임대, 개발 및 운영"
@@ -2955,7 +2963,7 @@ Symbol,Name,Market,Industry
 601665.SS,Qilu Bank Co Ltd Class A,SSE,은행
 601666.SS,Pingdingshan Tianan Coal Mining Co Ltd Class A,SSE,석탄
 601668.SS,China State Construction Engineering Corp Ltd Class A,SSE,건설 및 엔지니어링
-601669.SS,Power Construction Corporation of China Ltd Class A,SSE,건설 및 엔지니어링
+601669.SS,Power Construction Corporation of China  Ltd. Class A,SSE,건설 및 엔지니어링
 601677.SS,Henan Mingtai Al Industrial Co Ltd Class A,SSE,알루미늄
 601678.SS,Befar Group Co Ltd Class A,SSE,상품 화학
 601686.SS,Tianjin You Fa Steel Pipe Group Stock Co Ltd Class A,SSE,철 및 강철
@@ -2970,7 +2978,7 @@ Symbol,Name,Market,Industry
 601718.SS,Jihua Group Corp Ltd Class A,SSE,의류 및 액세서리
 601727.SS,Shanghai Electric Group Co Ltd Class A,SSE,중전기장비
 601728.SS,China Telecom Corp Ltd Class A,SSE,통합 통신 서비스
-601766.SS,Crrc Corp Ltd Class A,SSE,중장비 및 차량
+601766.SS,CRRC Corporation Limited Class A,SSE,중장비 및 차량
 601777.SS,Chongqing Afari Technology Co.  Ltd. Class A,SSE,자동차 및 트럭 제조
 601778.SS,Jinko Power Technology Co Ltd Class A,SSE,민자 발전 사업
 601788.SS,Everbright Securities Co Ltd Class A,SSE,투자 은행 및 중개 서비스
@@ -3047,7 +3055,7 @@ Symbol,Name,Market,Industry
 603011.SS,Hefei Metalforming Intelligent Manufacturing Co.  Ltd. Class A,SSE,산업용 기계 및 장비
 603012.SS,Shanghai Chuangli Group Co Ltd Class A,SSE,채굴 지원 서비스 및 장비
 603013.SS,YAPP Automotive Systems Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
-603014.SS,Shandong Weigao Blood Purification Products Co Ltd Class A,SSE,첨단 의료 장비 및 기술
+603014.SS,Shandong Weigao Blood Purification Products Co.  Ltd. Class A,SSE,첨단 의료 장비 및 기술
 603015.SS,Ningbo Techmation Co Ltd Class A,SSE,산업용 기계 및 장비
 603016.SS,Wuxi New Hongtai Electrical Technology Co Ltd Class A,SSE,전기 부품 및 장비
 603018.SS,China Design Group Co Ltd Class A,SSE,건설 및 엔지니어링
@@ -3088,7 +3096,7 @@ Symbol,Name,Market,Industry
 603082.SS,BZS (Beijing) Technology Development Co.  Ltd. Class A,SSE,통합 하드웨어 및 소프트웨어
 603083.SS,CIG ShangHai Co Ltd Class A,SSE,통신 및 네트워킹
 603087.SS,Gan & Lee Pharmaceuticals Class A,SSE,제약
-603088.SS,JDM Jingda Machine (Ningbo) Co Ltd Class A,SSE,산업용 기계 및 장비
+603088.SS,JDM Jingda Machine (Ningbo) Co.  Ltd. Class A,SSE,산업용 기계 및 장비
 603090.SS,Wuxi Hongsheng Heat Exchanger Manufacturing Co Ltd Class A,SSE,산업용 기계 및 장비
 603091.SS,Zhejiang Zhongxin Environmental Protection Technology Group Co Ltd Class A,SSE,종이 제품
 603093.SS,Nanhua Futures Co Ltd Class A,SSE,투자 은행 및 중개 서비스
@@ -3140,6 +3148,7 @@ Symbol,Name,Market,Industry
 603170.SS,Shanghai Bolex Food Technology Co Ltd Class A,SSE,식품 가공
 603171.SS,Servyou Software Group Co Ltd Class A,SSE,소프트웨어
 603173.SS,Hangzhou Fortune Gas Cryogenic Group Co Ltd Class A,SSE,산업용 기계 및 장비
+603175.SS,Dynamic Electronics Co Ltd Class A,SSE,반도체
 603178.SS,Ningbo Shenglong Automotive Powertrain System Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603179.SS,Jiangsu Xinquan Automotive Trim Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603180.SS,GoldenHome Living Co Ltd Class A,SSE,가정용 가구
@@ -3155,7 +3164,7 @@ Symbol,Name,Market,Industry
 603195.SS,Goneo Group Co Ltd Class A,SSE,전기 부품 및 장비
 603196.SS,Shanghai Porigine Chemical Material Group Co.  Ltd. Class A,SSE,의류 및 액세서리
 603197.SS,Shanghai Baolong Automotive Corp Class A,SSE,"자동차, 트럭 및 오토바이 부품"
-603198.SS,Anhui Yingjia Distillery Co Ltd Class A,SSE,증류주 및 포도주
+603198.SS,Anhui Yingjia Distillery Co.  Ltd. Class A,SSE,증류주 및 포도주
 603200.SS,Shanghai Emperor of Cleaning Hi-Tech Co Ltd Class A,SSE,환경 서비스 및 장비
 603202.SS,Heilongjiang Tianyouwei Electronics Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603203.SS,Quick Intelligent Equipment Co Ltd Class A,SSE,전자 장비 및 부품
@@ -3166,7 +3175,7 @@ Symbol,Name,Market,Industry
 603210.SS,Zhejiang Tion Vanly Tech Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603211.SS,Jintuo Technology Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603212.SS,Cybrid Technologies Inc Class A,SSE,재생 가능 에너지 장비 및 서비스
-603213.SS,Zhejiang Oceanking Development Co Ltd Class A,SSE,상품 화학
+603213.SS,Zhejiang Oceanking Development Co.  Ltd. Class A,SSE,상품 화학
 603216.SS,Mengtian Home Group Inc Class A,SSE,건설 자재 및 비품
 603217.SS,Yuanli Chemical Group Co Ltd Class A,SSE,특수 화학제
 603218.SS,Riyue Heavy Industry Co Ltd Class A,SSE,철 및 강철
@@ -3181,7 +3190,7 @@ Symbol,Name,Market,Industry
 603229.SS,Zhejiang Ausun Pharmaceutical Co Ltd Class A,SSE,제약
 603230.SS,Inner Mongolia Xinhua Distribution Group Co Ltd Class A,SSE,소비자 출판
 603232.SS,Koal Software Co Ltd Class A,SSE,소프트웨어
-603233.SS,DaShenLin Pharmaceutical Group Co Ltd Class A,SSE,의약품 소매
+603233.SS,DaShenLin Pharmaceutical Group Co.  Ltd. Class A,SSE,의약품 소매
 603235.SS,JiangXi Tianxin Pharmaceutical Co Ltd Class A,SSE,제약
 603236.SS,Quectel Wireless Solutions Co Ltd Class A,SSE,무선 통신 서비스
 603239.SS,Zhejiang Xiantong Rubber&Plastic Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
@@ -3191,9 +3200,9 @@ Symbol,Name,Market,Industry
 603258.SS,Hangzhou Electronic Soul Network Technology Co Ltd Class A,SSE,소프트웨어
 603259.SS,WuXi AppTec Co.  Ltd. Class A,SSE,생명 공학 및 의학 연구
 603260.SS,Hoshine Silicon Industry Co Ltd Class A,SSE,특수 화학제
-603262.SS,TSI Group Co Ltd Class A,SSE,식품 가공
+603262.SS,TSI Group Co.  Ltd. Class A,SSE,식품 가공
 603267.SS,Beijing Yuanliu Hongyuan Electronic Technology Co Ltd Class A,SSE,전기 부품 및 장비
-603268.SS,Guangdong Songfa Ceramics Co Ltd Class A,SSE,조선
+603268.SS,Hengli Shipbuilding Heavy Industry Co.  Ltd. Class A,SSE,조선
 603270.SS,Shandong Golden Empire Precision Machinery Technology Co Ltd Class A,SSE,산업용 기계 및 장비
 603271.SS,Yong Jie New Material Co Ltd Class A,SSE,알루미늄
 603275.SS,Shanghai Zhongchen Electronic Technology Co Ltd Class A,SSE,전기 부품 및 장비
@@ -3219,7 +3228,7 @@ Symbol,Name,Market,Industry
 603309.SS,Well Lead Medical Co Ltd Class A,SSE,"의료 장비, 물품 및 유통"
 603310.SS,Zhejiang Weihua New Material Co Ltd Class A,SSE,상품 화학
 603312.SS,Suzhou West Deane New Power Electric Co Ltd Class A,SSE,전기 부품 및 장비
-603313.SS,Healthcare Co Ltd Class A,SSE,가정용 가구
+603313.SS,Healthcare Co.  Ltd. Class A,SSE,가정용 가구
 603315.SS,Liaoning Fu-An Heavy Industry Co Ltd Class A,SSE,철 및 강철
 603317.SS,Sichuan Teway Food Group Co Ltd Class A,SSE,식품 가공
 603319.SS,Hunan Meihu Intelligent Manufacturing Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
@@ -3252,7 +3261,8 @@ Symbol,Name,Market,Industry
 603366.SS,Solareast Holdings Co Ltd Class A,SSE,전기 부품 및 장비
 603367.SS,Cisen Pharmaceutical Co Ltd Class A,SSE,제약
 603368.SS,Guangxi LiuYao Group Co Ltd Class A,SSE,제약
-603369.SS,Jiangsu King's Luck Brewery Joint-Stock Co Ltd Class A,SSE,증류주 및 포도주
+603369.SS,Jiangsu King's Luck Brewery Joint-Stock Co.  Ltd. Class A,SSE,증류주 및 포도주
+603370.SS,Jiangyin Huaxin Precision Technology Corp Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603373.SS,Anbang Save-Guard Group Co Ltd Class A,SSE,경영 지원 서비스
 603377.SS,Eastern Pioneer Driving School Co.  Ltd. Class A,SSE,기타 교육 서비스 제공
 603378.SS,Asia Cuanon Technology Shanghai Co Ltd Class A,SSE,상품 화학
@@ -3273,6 +3283,7 @@ Symbol,Name,Market,Industry
 603406.SS,Yangzhou Tinfulong Group Co Ltd Class A,SSE,직물 및 가죽제품
 603408.SS,Runner (Xiamen) Corp Class A,SSE,건설 자재 및 비품
 603416.SS,WuXi Xinje Electric Co Ltd Class A,SSE,산업용 기계 및 장비
+603418.SS,Shanghai Unison Aluminium Products Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603421.SS,Qingdao Topscomm Communication Co Ltd Class A,SSE,전기 부품 및 장비
 603429.SS,Anhui Genuine New Materials Co.  Ltd. Class A,SSE,상업 인쇄 서비스
 603439.SS,Guizhou Sanli Pharmaceutical Co Ltd Class A,SSE,제약
@@ -3317,11 +3328,11 @@ Symbol,Name,Market,Industry
 603598.SS,Inly Media Co Ltd Class A,SSE,광고 및 마케팅
 603599.SS,Anhui Guangxin Agrochemical Co Ltd Class A,SSE,농화학제
 603600.SS,UE Furniture Co Ltd Class A,SSE,비즈니스 지원 용품
-603601.SS,Chongqing Zaisheng Technology Co Ltd Class A,SSE,특수 화학제
+603601.SS,Chongqing Zaisheng Technology Corp.  Ltd. Class A,SSE,특수 화학제
 603605.SS,Proya Cosmetics Co Ltd Class A,SSE,개인 생활 필수 용품
 603606.SS,Ningbo Orient Wires & Cables Co Ltd Class A,SSE,전기 부품 및 장비
 603609.SS,Wellhope Foods Co Ltd Class A,SSE,어업 및 농업
-603610.SS,Keeson Technology Corp Ltd Class A,SSE,가정용 가구
+603610.SS,Keeson Technology Corporation Limited Class A,SSE,가정용 가구
 603611.SS,Noblelift Intelligent Equipment Co Ltd Class A,SSE,산업용 기계 및 장비
 603612.SS,Sunstone Development Co Ltd Class A,SSE,상품 화학
 603613.SS,Beijing United Information Technology Co.  Ltd. Class A,SSE,온라인 서비스
@@ -3370,7 +3381,7 @@ Symbol,Name,Market,Industry
 603712.SS,TianJin 712 Communication & Broadcasting Co Ltd Class A,SSE,통신 및 네트워킹
 603713.SS,Milkyway Intelligent Supply Chain Service Group Co Ltd Class A,SSE,"배달, 우편, 항공 화물 및 육상 물류"
 603716.SS,Thalys Medical Technology Group Corp Class A,SSE,"의료 장비, 물품 및 유통"
-603718.SS,Shanghai Hile Bio-Technology Co Ltd Class A,SSE,제약
+603718.SS,SHANGHAI HILE BIO-TECHNOLOGY CO.  LTD. Class A,SSE,제약
 603719.SS,Bestore Co Ltd Class A,SSE,식품 소매 및 유통
 603727.SS,BOMESC Offshore Engineering Co Ltd Class A,SSE,오일 관련 서비스 및 장비
 603728.SS,Shanghai Moons' Electric Co Ltd Class A,SSE,전기 부품 및 장비
@@ -3385,7 +3396,7 @@ Symbol,Name,Market,Industry
 603773.SS,WG Tech JiangXi Group Co Ltd Class A,SSE,전자 장비 및 부품
 603776.SS,Youon Technology Co Ltd Class A,SSE,소프트웨어
 603777.SS,Shanghai Laiyifen Co Ltd Class A,SSE,식품 소매 및 유통
-603778.SS,Grand Sunergy Tech Co Ltd Class A,SSE,반도체
+603778.SS,Grand Sunergy Tech Co Ltd Class A,SSE,재생 가능 에너지 장비 및 서비스
 603786.SS,Keboda Technology Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603798.SS,Qingdao Copton Technology Co Ltd Class A,SSE,"오일, 가스 정제 및 마케팅"
 603799.SS,Zhejiang Huayou Cobalt Co Ltd Class A,SSE,특수 채굴 및 금속
@@ -3455,7 +3466,7 @@ Symbol,Name,Market,Industry
 603982.SS,Nanjing Chervon Auto Precision Technology Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 603983.SS,Guangdong Marubi Biotechnology Co.  Ltd. Class A,SSE,개인 생활 필수 용품
 603985.SS,Jiangyin Hengrun Heavy Industries Co Ltd Class A,SSE,산업용 기계 및 장비
-603986.SS,GigaDevice Semiconductor Inc Class A,SSE,반도체
+603986.SS,GigaDevice Semiconductor Inc. Class A,SSE,반도체
 603987.SS,Shanghai Kindly Enterprise Development Group Co Ltd Class A,SSE,"의료 장비, 물품 및 유통"
 603988.SS,SEC Electric Machinery Co Ltd Class A,SSE,중전기장비
 603989.SS,Hunan Aihua Group Co Ltd Class A,SSE,전자 장비 및 부품
@@ -3491,7 +3502,7 @@ Symbol,Name,Market,Industry
 605118.SS,Xiamen Leading Optics Co Ltd Class A,SSE,가정용 전자 제품
 605123.SS,Wuxi Paike New Materials Technology Co Ltd Class A,SSE,철 및 강철
 605128.SS,Shanghai Yanpu Precision Technology (Group) Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
-605133.SS,Jiangsu Rongtai Industry Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
+605133.SS,Jiangsu Rongtai Industry Co.  Ltd. Class A,SSE,"자동차, 트럭 및 오토바이 부품"
 605136.SS,Shanghai Lily & Beauty Cosmetics Co Ltd Class A,SSE,온라인 서비스
 605138.SS,Sunrise Manufacture Group Co Ltd Class A,SSE,의류 및 액세서리
 605167.SS,Jiangsu Libert Inc Class A,SSE,건설 및 엔지니어링
@@ -3537,7 +3548,7 @@ Symbol,Name,Market,Industry
 605389.SS,JiangSu Changling Hydraulic Co Ltd Class A,SSE,산업용 기계 및 장비
 605398.SS,Shanghai New Centurion Network Information Technology Co Ltd Class A,SSE,IT 서비스 및 컨설팅
 605399.SS,Jiangxi Chenguang New Materials Co Ltd Class A,SSE,상품 화학
-605488.SS,Zhejiang Fulai New Material Co Ltd Class A,SSE,특수 화학제
+605488.SS,Zhejiang Fulai New Material Co.  Ltd. Class A,SSE,특수 화학제
 605499.SS,Eastroc Beverage (Group) Co Ltd Class A,SSE,무알콜 음료
 605507.SS,Guobang Pharma Ltd Class A,SSE,제약
 605555.SS,Ningbo Dechang Electrical Machinery Made Co Ltd Class A,SSE,"가전제품, 도구 및 가정 용품"
@@ -3568,7 +3579,7 @@ Symbol,Name,Market,Industry
 688026.SS,Guangzhou Jet Bio-Filtration Co Ltd Class A,SSE,"의료 장비, 물품 및 유통"
 688027.SS,Quantum CTEK Co Ltd Class A,SSE,통신 및 네트워킹
 688028.SS,Beijing Worldia Diamond Tools Co Ltd Class A,SSE,산업용 기계 및 장비
-688029.SS,Micro-Tech (Nanjing) Co Ltd Class A,SSE,"의료 장비, 물품 및 유통"
+688029.SS,MICRO-TECH Medical Corporation Class A,SSE,"의료 장비, 물품 및 유통"
 688031.SS,Transwarp Technology (Shanghai) Co.  Ltd. Class A,SSE,소프트웨어
 688032.SS,Hoymiles Power Electronics Inc Class A,SSE,전기 부품 및 장비
 688033.SS,Beijing Tianyishangjia High-tech Materials Corp Ltd Class A,SSE,반도체 장비 및 테스트
@@ -3585,7 +3596,7 @@ Symbol,Name,Market,Industry
 688052.SS,Suzhou Novosense Microelectronics Co Ltd Class A,SSE,반도체
 688053.SS,Chengdu Screen Micro Electronics Co Ltd Class A,SSE,경영 지원 서비스
 688055.SS,InfoVision Optoelectronics Kunshan Co Ltd Class A,SSE,전자 장비 및 부품
-688059.SS,Zhuzhou Huarui Precision Cutting Tools Co Ltd Class A,SSE,산업용 기계 및 장비
+688059.SS,Zhuzhou Huarui Precision Cutting Tools Co.  Ltd. Class A,SSE,산업용 기계 및 장비
 688061.SS,Shanghai Orient-Chip Technology Co Ltd Class A,SSE,반도체
 688062.SS,Mabwell (Shanghai) Bioscience Co.  Ltd. Class A,SSE,생명 공학 및 의학 연구
 688063.SS,Pylon Technologies Co Ltd Class A,SSE,전기 부품 및 장비
@@ -3622,12 +3633,11 @@ Symbol,Name,Market,Industry
 688110.SS,Dosilicon Co Ltd Class A,SSE,반도체
 688111.SS,Beijing Kingsoft Office Software  Inc. Class A,SSE,소프트웨어
 688112.SS,Siglent Technologies Co Ltd Class A,SSE,산업용 기계 및 장비
-688114.SS,MGI Tech Co Ltd Class A,SSE,첨단 의료 장비 및 기술
+688114.SS,MGI Tech Co.  Ltd. Class A,SSE,첨단 의료 장비 및 기술
 688116.SS,Jiangsu Cnano Technology Co Ltd Class A,SSE,상품 화학
 688117.SS,ChengDu Sheng Nuo Biotec Co Ltd Class A,SSE,제약
 688119.SS,Sinosteel Luonai Materials Technology Co Ltd Class A,SSE,건설 자재
 688120.SS,Hwatsing Technology Co Ltd Class A,SSE,반도체 장비 및 테스트
-688121.SS,Shanghai Supezet Engineering Technology Corp Ltd Class A,SSE,오일 관련 서비스 및 장비
 688122.SS,Western Superconducting Technologies Co Ltd Class A,SSE,특수 채굴 및 금속
 688123.SS,Giantec Semiconductor Corp Class A,SSE,반도체
 688125.SS,Guangdong Anda Automation Solutions Co Ltd Class A,SSE,산업용 기계 및 장비
@@ -3640,7 +3650,7 @@ Symbol,Name,Market,Industry
 688136.SS,Kexing Biopharm Co Ltd Class A,SSE,제약
 688138.SS,Shenzhen Qingyi Photomask Ltd Class A,SSE,전자 장비 및 부품
 688139.SS,Qingdao Haier Biomedical Co Ltd Class A,SSE,첨단 의료 장비 및 기술
-688141.SS,JoulWatt Technology Co Ltd Class A,SSE,반도체
+688141.SS,JoulWatt Technology Co.  Ltd. Class A,SSE,반도체
 688143.SS,Yangtze Optical Electronic Co Ltd Class A,SSE,반도체
 688146.SS,Peric Special Gases Co Ltd Class A,SSE,상품 화학
 688147.SS,Jiangsu Leadmicro Nano Technology Co Ltd Class A,SSE,반도체 장비 및 테스트
@@ -3672,7 +3682,7 @@ Symbol,Name,Market,Industry
 688185.SS,CanSino Biologics Inc. Class A,SSE,제약
 688186.SS,Zhangjiagang Guangda Special Material Co Ltd Class A,SSE,철 및 강철
 688187.SS,Zhuzhou CRRC Times Electric Co Ltd Class A,SSE,중전기장비
-688188.SS,Shanghai BOCHU Electronic Technology Corp Ltd Class A,SSE,산업용 기계 및 장비
+688188.SS,Shanghai BOCHU Electronic Technology Corporation Limited Class A,SSE,산업용 기계 및 장비
 688190.SS,Qingdao Yunlu Advanced Materials Technology Co Ltd Class A,SSE,철 및 강철
 688191.SS,Zhiyang Innovation Technology Co Ltd Class A,SSE,통합 하드웨어 및 소프트웨어
 688192.SS,Dizal Pharmaceutical Co Ltd Class A,SSE,생명 공학 및 의학 연구
@@ -3697,7 +3707,7 @@ Symbol,Name,Market,Industry
 688221.SS,Frontier Biotechnologies Inc Class A,SSE,제약
 688222.SS,HitGen Inc Class A,SSE,생명 공학 및 의학 연구
 688223.SS,Jinko Solar Co Ltd Class A,SSE,재생 가능 에너지 장비 및 서비스
-688225.SS,Asiainfo Security Technologies Co Ltd Class A,SSE,소프트웨어
+688225.SS,Asiainfo Intelligent Technologies Group Co.  Ltd. Class A,SSE,소프트웨어
 688226.SS,Wetown Electric Group Co Ltd Class A,SSE,전기 부품 및 장비
 688227.SS,Bingo Software Co Ltd Class A,SSE,소프트웨어
 688228.SS,Ucap Cloud Information Technology Co Ltd Class A,SSE,소프트웨어
@@ -3768,7 +3778,7 @@ Symbol,Name,Market,Industry
 688331.SS,RemeGen Co.  Ltd. Class A,SSE,생명 공학 및 의학 연구
 688332.SS,Shenzhen Bluetrum Technology Co Ltd Class A,SSE,반도체
 688333.SS,XiAn Bright Laser Technologies Co Ltd Class A,SSE,전자 장비 및 부품
-688334.SS,XiAn High Voltage Apparatus Research Institute Co Ltd Class A,SSE,경영 지원 서비스
+688334.SS,Xi'an High Voltage Apparatus Research Institute Co.  Ltd. Class A,SSE,경영 지원 서비스
 688336.SS,Sunshine Guojian Pharmaceutical Shanghai Co Ltd Class A,SSE,제약
 688337.SS,Rigol Technologies Co Ltd Class A,SSE,전기 부품 및 장비
 688339.SS,Beijing SinoHytec Co Ltd Class A,SSE,"자동차, 트럭 및 오토바이 부품"
@@ -3841,7 +3851,6 @@ Symbol,Name,Market,Industry
 688486.SS,Lontium Semiconductor Corp Class A,SSE,반도체
 688488.SS,Jiangsu Aidea Pharmaceutical Group Co Ltd Class A,SSE,제약
 688489.SS,Sansec Technology Co Ltd Class A,SSE,통합 하드웨어 및 소프트웨어
-688496.SS,Suzhou Qingyue Optoelectronics Technology Co Ltd Class A,SSE,전자 장비 및 부품
 688498.SS,Yuanjie Semiconductor Technology Co Ltd Class A,SSE,반도체
 688499.SS,Guangdong Lyric Robot Automation Co Ltd Class A,SSE,전자 장비 및 부품
 688502.SS,MLoptic Corp Class A,SSE,사무기기
@@ -3917,7 +3926,7 @@ Symbol,Name,Market,Industry
 688615.SS,Intsig Information Co Ltd Class A,SSE,소프트웨어
 688617.SS,APT Medical Inc Class A,SSE,"의료 장비, 물품 및 유통"
 688621.SS,Beijing Sun-Novo Pharmaceutical Research Co.  Ltd. Class A,SSE,생명 공학 및 의학 연구
-688622.SS,Guangzhou Hexin Instrument Co Ltd Class A,SSE,산업용 기계 및 장비
+688622.SS,Guangzhou Hexin Instrument Co.  Ltd. Class A,SSE,산업용 기계 및 장비
 688623.SS,Zhejiang Shuangyuan Technology Co Ltd Class A,SSE,산업용 기계 및 장비
 688625.SS,GCH Technology Co Ltd Class A,SSE,상품 화학
 688626.SS,Xiangyu Medical Co Ltd Class A,SSE,첨단 의료 장비 및 기술
@@ -3928,6 +3937,7 @@ Symbol,Name,Market,Industry
 688631.SS,Nanjing Les Information Technology Co Ltd Class A,SSE,통합 하드웨어 및 소프트웨어
 688636.SS,Chengdu Zhimingda Electronics Co Ltd Class A,SSE,통합 하드웨어 및 소프트웨어
 688639.SS,Anhui Huaheng Biotechnology Co Ltd Class A,SSE,식품 가공
+688646.SS,Wuhan Yifi Laser Corp Ltd Class A,SSE,산업용 기계 및 장비
 688648.SS,China Post Technology Co Ltd Class A,SSE,산업용 기계 및 장비
 688652.SS,Beijing Jingyi Automation Equipment Co Ltd Class A,SSE,반도체 장비 및 테스트
 688653.SS,Grand Kangxi Communication Technologies Shanghai Co Ltd Class A,SSE,반도체
@@ -3976,6 +3986,8 @@ Symbol,Name,Market,Industry
 688750.SS,Hunan Xiangtou Goldsky Titanium Industry Technology Co Ltd Class A,SSE,특수 채굴 및 금속
 688757.SS,Wintech Nano Suzhou Co Ltd Class A,SSE,반도체 장비 및 테스트
 688758.SS,Suzhou Sepax Technologies Co Ltd Class A,SSE,상품 화학
+688759.SS,BeBetter Med Inc Class A,SSE,생명 공학 및 의학 연구
+688765.SS,Wuhan Healthgen Biotechnology Corp Class A,SSE,생명 공학 및 의학 연구
 688766.SS,Puya Semiconductor (Shanghai) Co Ltd Class A,SSE,반도체
 688767.SS,Hangzhou Biotest Biotech Co Ltd Class A,SSE,"의료 장비, 물품 및 유통"
 688768.SS,Anhui Ronds Science and Technology Incorporated Company Class A,SSE,산업용 기계 및 장비
@@ -3985,6 +3997,7 @@ Symbol,Name,Market,Industry
 688777.SS,SUPCON Technology Co.  Ltd. Class A,SSE,산업용 기계 및 장비
 688778.SS,XTC New Energy Materials Xiamen Co Ltd Class A,SSE,특수 화학제
 688779.SS,Minmetals New Energy Materials Hunan Co Ltd Class A,SSE,전기 부품 및 장비
+688783.SS,XiAn ESWIN Material Technology Co Ltd Class A,SSE,반도체
 688787.SS,Beijing Haitian Ruisheng Science Technology Ltd Class A,SSE,IT 서비스 및 컨설팅
 688788.SS,ShenZhen Consys Science&Technology Co Ltd Class A,SSE,전자 장비 및 부품
 688789.SS,Hangzhou Honghua Digital Technology Stock Co Ltd Class A,SSE,산업용 기계 및 장비
@@ -3993,4 +4006,5 @@ Symbol,Name,Market,Industry
 688799.SS,Hunan Warrant Pharmaceutical Co Ltd Class A,SSE,제약
 688800.SS,Suzhou Recodeal Interconnect System Co Ltd Class A,SSE,전자 장비 및 부품
 688819.SS,Tianneng Battery Group Co Ltd Class A,SSE,전기 부품 및 장비
-688981.SS,Semiconductor Manufacturing International Corp Class A,SSE,반도체
+688825.SS,CXMT Corporation,SSE,반도체
+688981.SS,Semiconductor Manufacturing International Corporation Class A,SSE,반도체
