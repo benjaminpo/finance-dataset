@@ -159,6 +159,7 @@ APPS.TO,AppLovin CDR (CAD Hedged),TSX
 APR-UN.TO,Automotive Properties Real Estate Investment Trust,TSX
 APTX.TO,Apotex Health Corp.,TSX
 APX.V,Apex Resources Inc.,TSXV
+AQM.V,Aquitaine Metals Corp.,TSXV
 AQN.TO,Algonquin Power & Utilities Corp.,TSX
 ARA.TO,Aclara Resources Inc.,TSX
 ARB.TO,Accelerate Arbitrage Fund,TSX
@@ -1416,6 +1417,7 @@ GOOS.TO,Canada Goose Holdings Inc.,TSX
 GORO.V,Goldgroup Mining Inc.,TSXV
 GOST-P.V,Georgia Street Capital Corp.,TSXV
 GOT.V,Goliath Resources Limited,TSXV
+GOWC-P.V,Can-Gow Capital Inc.,TSXV
 GPAC.V,Great Pacific Gold Corp.,TSXV
 GPCC-P.V,Green Panda Capital Corp.,TSXV
 GPG.V,Grande Portage Resources Ltd.,TSXV
@@ -1431,7 +1433,6 @@ GRC.TO,Gold Springs Resource Corp.,TSX
 GRCC.TO,Global X Growth Asset Allocation Covered Call ETF,TSX
 GRD.V,Grounded Lithium Corp.,TSXV
 GRDM.V,Grid Metals Corp.,TSXV
-GRF.V,Green Rise Foods Inc.,TSXV
 GRG.V,GRG Resources Corp.,TSXV
 GRGD.TO,Groupe Dynamite Inc.,TSX
 GRI.V,Galore Resources Inc.,TSXV
@@ -2254,7 +2255,7 @@ NMRK.V,Northmark Metals Corp.,TSXV
 NNRG.TO,Ninepoint Energy Fund,TSX
 NNX.V,Nickel North Exploration Corp.,TSXV
 NOA.TO,North American Construction Group Ltd.,TSX
-NOAL.V,NOA Lithium Brines Inc,TSXV
+NOAL.V,NOA Lithium Brines Inc.,TSXV
 NOB.V,Noble Mineral Exploration Inc.,TSXV
 NOBL.V,Noble Plains Uranium Corp.,TSXV
 NOC.TO,Northrop Grumman CDR (CAD Hedged),TSX
@@ -2923,14 +2924,14 @@ SKP.V,Strikepoint Gold Inc.,TSXV
 SKRR.V,SKRR Exploration Inc.,TSXV
 SKYG.V,Sky Gold Corp.,TSXV
 SKYY.TO,First Trust Cloud Computing ETF,TSX
-SLCA.TO,Sun Life Core Advantage Credit Private Pool,TSX
+SLCA.TO,GreenOak Core Advantage Credit Fund,TSX
 SLF.TO,Sun Life Financial Inc.,TSX
 SLG.V,San Lorenzo Gold Corp.,TSXV
 SLGC.TO,Sun Life MFS Global Core Plus Bond Fund,TSX
 SLI.V,Standard Lithium Ltd.,TSXV
 SLR.TO,Solitario Resources Corp.,TSX
 SLS.TO,Solaris Resources Inc.,TSX
-SLSC.TO,Sun Life Crescent Specialty Credit Private Pool,TSX
+SLSC.TO,GreenOak Specialty Credit Fund,TSX
 SLT.TO,Saltire Capital Ltd.,TSX
 SLVD.TO,BetaPro Silver -2x Daily Bear ETF,TSX
 SLVR.TO,Silver Tiger Metals Inc.,TSX
@@ -3503,6 +3504,7 @@ WSRD.TO,Wealthsimple Developed Markets ex North America Socially Responsible Ind
 WSRI.TO,Wealthsimple North America Socially Responsible Index ETF,TSX
 WSTR.V,WELLSTAR Technologies Corp.,TSXV
 WTE.TO,Westshore Terminals Investment Corporation,TSX
+WTWO.V,W2 Critical Minerals Corp.,TSXV
 WVM.V,West Vault Mining Inc.,TSXV
 WWA-P.V,Whitewater Acquisition Corp.,TSXV
 WXM.TO,CI Morningstar Canada Momentum Index ETF,TSX

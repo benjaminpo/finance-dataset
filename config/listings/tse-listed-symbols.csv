@@ -1376,7 +1376,7 @@ Symbol,Name,Industry
 4370.T,Mobilus Corp,IT 서비스 및 컨설팅
 4371.T,Core Concept Technologies Inc,IT 서비스 및 컨설팅
 4372.T,Ymirlink Inc,IT 서비스 및 컨설팅
-4373.T,Simplex Holdings Inc,IT 서비스 및 컨설팅
+4373.T,Simplex Holdings  Inc.,IT 서비스 및 컨설팅
 4374.T,ROBOT PAYMENT INC.,경영 지원 서비스
 4375.T,Safie Inc,소프트웨어
 4376.T,Kufu Company Holdings Inc,온라인 서비스
@@ -1454,7 +1454,6 @@ Symbol,Name,Industry
 4461.T,DKS Co Ltd,다각적 화학 산업
 4462.T,Ishihara Chemical Co Ltd,특수 화학제
 4463.T,Nicca Chemical Co Ltd,특수 화학제
-4464.T,SOFT99corporation,"자동차, 트럭 및 오토바이 부품"
 4465.T,Niitaka Co Ltd,가정용 제품
 446A.T,Northsand Inc,IT 서비스 및 컨설팅
 4471.T,SANYO CHEMICAL INDUSTRIES  LTD.,상품 화학
@@ -2455,7 +2454,7 @@ Symbol,Name,Industry
 6554.T,SUS Co Ltd,고용 서비스
 6555.T,Ms&Consulting Co Ltd,광고 및 마케팅
 6557.T,AIAI Group Corp,개인 서비스
-6558.T,Cookbiz Co. ltd,고용 서비스
+6558.T,Cookbiz Co. Ltd.,고용 서비스
 6560.T,LTS Inc,경영 지원 서비스
 6561.T,Hanatour Japan Co Ltd,여가 및 오락시설
 6562.T,Geniee  Inc.,광고 및 마케팅
@@ -2630,6 +2629,7 @@ Symbol,Name,Industry
 6866.T,Hioki EE Corp,전기 부품 및 장비
 6867.T,Leader Electronics Corp,산업용 기계 및 장비
 6869.T,SYSMEX CORPORATION,"의료 장비, 물품 및 유통"
+686A.T,IG Holdings Corporation,컴퓨터 하드웨어
 6870.T,Fenwal Controls of Japan Ltd,비즈니스 지원 용품
 6871.T,MICRONICS JAPAN CO. LTD.,반도체 장비 및 테스트
 6874.T,Kyoritsu Electric Corp,전기 부품 및 장비
@@ -2637,6 +2637,7 @@ Symbol,Name,Industry
 6877.T,Obara Group Inc,산업용 기계 및 장비
 6882.T,Sansha Electric Manufacturing Co Ltd,전기 부품 및 장비
 6888.T,Acmos Inc,IT 서비스 및 컨설팅
+688A.T,Connecty Inc.,소프트웨어
 6890.T,Ferrotec Corporation,반도체
 6894.T,Pulstec Industrial Co Ltd,전자 장비 및 부품
 6897.T,Twinbird Corp,"가전제품, 도구 및 가정 용품"
@@ -2759,6 +2760,7 @@ Symbol,Name,Industry
 7098.T,AGENT  Inc.,고용 서비스
 7102.T,Nippon Sharyo Ltd,중장비 및 차량
 7105.T,Mitsubishi Logisnext Co Ltd,중장비 및 차량
+710A.T,GROWTH VERSE Co.  Ltd.,IT 서비스 및 컨설팅
 7110.T,Kurashicom Inc,가정용 가구 소매
 7111.T,Inest Inc,컴퓨터 및 전자 제품 소매
 7112.T,Cube Co Ltd,의류 및 액세서리
@@ -2788,6 +2790,7 @@ Symbol,Name,Industry
 7162.T,Astmax Co Ltd,전력 유틸리티
 7164.T,Zenkoku Hosho Co Ltd,소비자 대출
 7167.T,Mebuki Financial Group Inc,은행
+716A.T,LANDPIA INC.,"부동산 임대, 개발 및 운영"
 7170.T,Chuou International Group Co Ltd,복합보험 및 중개인
 7172.T,Japan Investment Adviser Co Ltd,기업 금융 서비스
 7173.T,Tokyo Kiraboshi Financial Group Inc,은행
