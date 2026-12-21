@@ -33,7 +33,7 @@ ABDL.NS,Allied Blenders and Distillers Limited,EQ
 ABFRL.NS,Aditya Birla Fashion and Retail Limited,EQ
 ABINFRA.NS,A B Infrabuild Limited,EQ
 ABLBL.NS,Aditya Birla Lifestyle Brands Limited,EQ
-ABMINTLLTD.NS,ABM International Limited,BE
+ABMINTLLTD.NS,ABM International Limited,EQ
 ABMKNO.NS,ABM Knowledgeware Limited,EQ
 ABREL.NS,Aditya Birla Real Estate Limited,EQ
 ABSLAMC.NS,Aditya Birla Sun Life AMC Limited,EQ
@@ -73,7 +73,7 @@ AEPL.NS,Artemis Electricals and Projects Limited,EQ
 AEQUS.NS,Aequs Limited,EQ
 AEROENTER.NS,Aeroflex Enterprises Limited,EQ
 AEROFLEX.NS,Aeroflex Industries Limited,EQ
-AERONEU.NS,Aeroflex Neu Limited,EQ
+AERONEU.NS,Aeroflex Neu Limited,BE
 AEROPLANE.NS,Amir Chand Jagdish Kumar (Exports) Limited,EQ
 AETHER.NS,Aether Industries Limited,EQ
 AFCONS.NS,Afcons Infrastructure Limited,EQ
@@ -139,7 +139,7 @@ AMBER.NS,Amber Enterprises India Limited,EQ
 AMBICAAGAR.NS,Ambica Agarbathies & Aroma industries Limited,EQ
 AMBIKCO.NS,Ambika Cotton Mills Limited,EQ
 AMBUJACEM.NS,Ambuja Cements Limited,EQ
-AMDIND.NS,AMD Industries Limited,BE
+AMDIND.NS,AMD Industries Limited,EQ
 AMJLAND.NS,Amj Land Holdings Limited,EQ
 AMNPLST.NS,Amines & Plasticizers Limited,EQ
 AMRUTANJAN.NS,Amrutanjan Health Care Limited,EQ
@@ -150,7 +150,7 @@ ANDHRSUGAR.NS,The Andhra Sugars Limited,EQ
 ANDREWYU.NS,Andrew Yule & Company Limited,EQ
 ANGELONE.NS,Angel One Limited,EQ
 ANIKINDS.NS,Anik Industries Limited,EQ
-ANMOL.NS,Anmol India Limited,BE
+ANMOL.NS,Anmol India Limited,EQ
 ANNAPURNA.NS,Annapurna Swadisht Limited,EQ
 ANNU.NS,Annu Projects Limited,EQ
 ANSALBU.NS,Ansal Buildwell Limited,EQ
@@ -464,7 +464,7 @@ CENTURYPLY.NS,Century Plyboards (India) Limited,EQ
 CERA.NS,Cera Sanitaryware Limited,EQ
 CESC.NS,CESC Limited,EQ
 CEWATER.NS,Concord Enviro Systems Limited,EQ
-CFEL.NS,Confidence Futuristic Energetech Limited,BE
+CFEL.NS,Confidence Futuristic Energetech Limited,EQ
 CGCL.NS,Capri Global Capital Limited,EQ
 CGPOWER.NS,CG Power and Industrial Solutions Limited,EQ
 CGVAK.NS,CG Vak Software & Exports Limited,EQ
@@ -580,7 +580,7 @@ DDEVPLSTIK.NS,Ddev Plastiks Industries Limited,EQ
 DECCANCE.NS,Deccan Cements Limited,EQ
 DECNGOLD.NS,Deccan Gold Mines Limited,EQ
 DEEDEV.NS,DEE Development Engineers Limited,EQ
-DEEP.NS,Deep Polymers Limited,BE
+DEEP.NS,Deep Polymers Limited,EQ
 DEEPA.NS,Deepa Jewellers Limited,EQ
 DEEPAKFERT.NS,Deepak Fertilizers and Petrochemicals Corporation Limited,EQ
 DEEPAKNTR.NS,Deepak Nitrite Limited,EQ
@@ -867,13 +867,13 @@ GPIL.NS,Godawari Power And Ispat limited,EQ
 GPPL.NS,Gujarat Pipavav Port Limited,EQ
 GPTHEALTH.NS,GPT Healthcare Limited,EQ
 GPTINFRA.NS,GPT Infraprojects Limited,EQ
-GRADIENTE.NS,Gradiente Infotainment Limited,BE
+GRADIENTE.NS,Gradiente Infotainment Limited,EQ
 GRANDOAK.NS,Grand Oak Canyons Distillery Limited,EQ
 GRANULES.NS,Granules India Limited,EQ
 GRAPHITE.NS,Graphite India Limited,EQ
 GRASIM.NS,Grasim Industries Limited,EQ
 GRAUWEIL.NS,Grauer & Weil India Limited,EQ
-GRAVISSHO.NS,Graviss Hospitality Limited,BE
+GRAVISSHO.NS,Graviss Hospitality Limited,EQ
 GRAVITA.NS,Gravita India Limited,EQ
 GREAVESCOT.NS,Greaves Cotton Limited,EQ
 GREENLAM.NS,Greenlam Industries Limited,EQ
@@ -1298,12 +1298,12 @@ KSHINTL.NS,KSH International Limited,EQ
 KSHITIJPOL.NS,Kshitij Polyline Limited,BE
 KSL.NS,Kalyani Steels Limited,EQ
 KSOLVES.NS,Ksolves India Limited,EQ
-KSR.NS,KSR Footwear Limited,BE
+KSR.NS,KSR Footwear Limited,EQ
 KTKBANK.NS,The Karnataka Bank Limited,EQ
 KUANTUM.NS,Kuantum Papers Limited,EQ
 KUSUMGAR.NS,Kusumgar Limited,EQ
 KWIL.NS,Kwality Wall's (India) Limited,EQ
-LADDERUP.NS,Ladderup Finance Limited,BE
+LADDERUP.NS,Ladderup Finance Limited,EQ
 LAGNAM.NS,Lagnam Spintex Limited,EQ
 LAHOTIOV.NS,Lahoti Overseas Limited,EQ
 LAKSHMIMIL.NS,Lakshmi Mills Company Limited,EQ
@@ -1316,6 +1316,7 @@ LANCORHOL.NS,Lancor Holdings Limited,EQ
 LANDMARK.NS,Landmark Cars Limited,EQ
 LANDSMILL.NS,Landsmill Green Limited,BE
 LAOPALA.NS,La Opala RG Limited,EQ
+LASA.NS,Lasa Supergenerics Limited,BE
 LASERPOWER.NS,Laser Power & Infra Limited,EQ
 LATENTVIEW.NS,Latent View Analytics Limited,EQ
 LATTEYS.NS,Latteys Industries Limited,EQ
@@ -1449,7 +1450,7 @@ MCLOUD.NS,Magellanic Cloud Limited,EQ
 MCX.NS,Multi Commodity Exchange of India Limited,EQ
 MEDANTA.NS,Global Health Limited,EQ
 MEDIASSIST.NS,Medi Assist Healthcare Services Limited,EQ
-MEDICAMEQ.NS,Medicamen Biotech Limited,BE
+MEDICAMEQ.NS,Medicamen Biotech Limited,EQ
 MEDICAPQ.NS,Medi Caps Limited,EQ
 MEDICO.NS,Medico Remedies Limited,EQ
 MEDPLUS.NS,Medplus Health Services Limited,EQ
@@ -1536,7 +1537,7 @@ MUFIN.NS,Mufin Green Finance Limited,EQ
 MUFTI.NS,Credo Brands Marketing Limited,EQ
 MUKANDLTD.NS,Mukand Limited,EQ
 MUKESHB.NS,Mukesh Babu Financial Services Limited,EQ
-MUKKA.NS,Mukka Proteins Limited,BE
+MUKKA.NS,Mukka Proteins Limited,EQ
 MUKTAARTS.NS,Mukta Arts Limited,EQ
 MUNJALAU.NS,Munjal Auto Industries Limited,EQ
 MUNJALSHOW.NS,Munjal Showa Limited,EQ
@@ -1847,7 +1848,7 @@ QUINTEGRA.NS,Quintegra Solutions Limited,BE
 RACE.NS,Race Eco Chain Limited,EQ
 RACLGEAR.NS,RACL Geartech Limited,EQ
 RADAAN.NS,Radaan Mediaworks India Limited,EQ
-RADHIKAJWE.NS,Radhika Jeweltech Limited,BE
+RADHIKAJWE.NS,Radhika Jeweltech Limited,EQ
 RADIANTCMS.NS,Radiant Cash Management Services Limited,EQ
 RADICO.NS,Radico Khaitan Limited,EQ
 RADIOCITY.NS,Music Broadcast Limited,EQ
@@ -2039,6 +2040,7 @@ SEDEMAC.NS,SEDEMAC Mechatronics Limited,EQ
 SEIL.NS,Shanti Educational Initiatives Limited,EQ
 SEJALLTD.NS,Sejal Glass Limited,EQ
 SEKURITIND.NS,Saint Gobain Sekurit India Limited,EQ
+SELMC.NS,SEL Manufacturing Company Limited,BE
 SEMAC.NS,Semac Construction Limited,EQ
 SENCO.NS,Senco Gold Limited,EQ
 SENORES.NS,Senores Pharmaceuticals Limited,EQ
@@ -2074,7 +2076,7 @@ SHARDAMOTR.NS,Sharda Motor Industries Limited,EQ
 SHARDUL.NS,Shardul Securities Limited,EQ
 SHAREINDIA.NS,Share India Securities Limited,EQ
 SHBAJRG.NS,Shri Bajrang Alliance Limited,EQ
-SHEKHAWATI.NS,Shekhawati Industries Limited,BE
+SHEKHAWATI.NS,Shekhawati Industries Limited,EQ
 SHEMAROO.NS,Shemaroo Entertainment Limited,EQ
 SHERVANI.NS,Shervani Industrial Syndicate Limited,EQ
 SHILCTECH.NS,Shilchar Technologies Limited,EQ
@@ -2120,7 +2122,7 @@ SIGMAADV.NS,SIGMA ADVANCED SYSTEMS LIMITED,BE
 SIGNATURE.NS,Signatureglobal (India) Limited,EQ
 SIGNPOST.NS,Signpost India Limited,EQ
 SIKA.NS,Sika Interplant Systems Limited,EQ
-SIKKO.NS,Sikko Industries Limited,BE
+SIKKO.NS,Sikko Industries Limited,EQ
 SIL.NS,Standard Industries Limited,EQ
 SILGO.NS,Silgo Retail Limited,EQ
 SILINV.NS,SIL Investments Limited,EQ
@@ -2326,7 +2328,7 @@ TECHM.NS,Tech Mahindra Limited,EQ
 TECHNOCRAF.NS,Technocraft Ventures Limited,EQ
 TECHNOE.NS,Techno Electric & Engineering Company Limited,EQ
 TECHNVISN.NS,TechNVision Ventures Limited,EQ
-TECILCHEM.NS,TECIL Chemicals and Hydro Power Limited,EQ
+TECILCHEM.NS,TECIL Chemicals and Hydro Power Limited,BE
 TEGA.NS,Tega Industries Limited,EQ
 TEJASNET.NS,Tejas Networks Limited,EQ
 TEMBO.NS,Tembo Global Industries Limited,EQ
@@ -2450,6 +2452,7 @@ UNITDSPR.NS,United Spirits Limited,EQ
 UNITECH.NS,Unitech Limited,EQ
 UNITEDPOLY.NS,United Polyfab Gujarat Limited,EQ
 UNITEDTEA.NS,The United Nilgiri Tea Estates Company Limited,EQ
+UNIVAFOODS.NS,Univa Foods Limited,BE
 UNIVASTU.NS,Univastu India Limited,EQ
 UNIVCABLES.NS,Universal Cables Limited,EQ
 UNIVPHOTO.NS,Universus Photo Imagings Limited,BE
@@ -2520,7 +2523,7 @@ VINCOFE.NS,Vintage Coffee And Beverages Limited,EQ
 VINDHYATEL.NS,Vindhya Telelinks Limited,EQ
 VINEETLAB.NS,Vineet Laboratories Limited,EQ
 VINNY.NS,Vinny Overseas Limited,EQ
-VINYLINDIA.NS,Vinyl Chemicals (India) Limited,EQ
+VINYLINDIA.NS,Vinyl Chemicals (India) Limited,BE
 VIPCLOTHNG.NS,VIP Clothing Limited,EQ
 VIPIND.NS,VIP Industries Limited,EQ
 VIPULLTD.NS,Vipul Limited,EQ
