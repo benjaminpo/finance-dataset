@@ -393,7 +393,6 @@ Symbol,Name,Industry
 2497.T,UNITED  Inc.,투자 관리 및 펀드 운영
 2498.T,Oriental Consultants Holdings Co Ltd,건설 및 엔지니어링
 2499.T,Nihonwasou Holdings Inc,의류 및 액세서리
-249A.T,HUMAN ADJUST Co. Ltd.,의료 시설 및 서비스
 2501.T,Sapporo Breweries Ltd.,양조업
 2502.T,Asahi Group Holdings  Ltd.,양조업
 2503.T,Kirin Holdings Company  Limited,양조업
@@ -2767,6 +2766,7 @@ Symbol,Name,Industry
 7114.T,Foodison  Inc.,어업 및 농업
 7115.T,AlphaPurchase Corp,다각적 산업용 제품 도매
 7119.T,Halmek Holdings Co Ltd,소비자 출판
+711A.T,UNITEC FOODS CO. LTD.,식품 가공
 7120.T,SHINKO Inc,IT 서비스 및 컨설팅
 7122.T,THE KINKI SHARYO CO.  LTD.,중장비 및 차량
 7126.T,Global Style Co Ltd,의류 및 액세서리
@@ -3080,7 +3080,6 @@ Symbol,Name,Industry
 7735.T,Screen Holdings Co Ltd,반도체 장비 및 테스트
 7740.T,Tamron Co Ltd,가정용 전자 제품
 7741.T,HOYA CORPORATION,"의료 장비, 물품 및 유통"
-7743.T,SEED Co.  Ltd.,"의료 장비, 물품 및 유통"
 7744.T,Noritsu Koki Co Ltd,오락용 제품
 7745.T,A&D Holon Holdings Co Ltd,산업용 기계 및 장비
 7746.T,Okamoto Glass Co Ltd,가정용 전자 제품
@@ -3466,7 +3465,7 @@ Symbol,Name,Industry
 8750.T,Daiichi Life Group  Inc.,생명 및 건강 보험
 8766.T,Tokio Marine Holdings  Inc.,손해보험
 8769.T,Advantage Risk Management Co Ltd,의료 시설 및 서비스
-8771.T,eGuarantee Inc,기업 금융 서비스
+8771.T,eGuarantee Inc.,기업 금융 서비스
 8772.T,Asax Co Ltd,기업 금융 서비스
 8783.T,abc Co Ltd,투자 관리 및 펀드 운영
 8789.T,FinTech Global Inc,투자 은행 및 중개 서비스

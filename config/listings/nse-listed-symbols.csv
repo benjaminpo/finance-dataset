@@ -977,7 +977,6 @@ HINDZINC.NS,Hindustan Zinc Limited,EQ
 HIRECT.NS,Hirect Limited,EQ
 HISARMETAL.NS,Hisar Metal Industries Limited,EQ
 HITECH.NS,Hi-Tech Pipes Limited,EQ
-HITECHCORP.NS,Hitech Corporation Limited,BE
 HITECHGEAR.NS,The Hi-Tech Gears Limited,BE
 HLEGLAS.NS,HLE Glascoat Limited,EQ
 HLVLTD.NS,HLV LIMITED,EQ
@@ -1316,7 +1315,6 @@ LANCORHOL.NS,Lancor Holdings Limited,EQ
 LANDMARK.NS,Landmark Cars Limited,EQ
 LANDSMILL.NS,Landsmill Green Limited,BE
 LAOPALA.NS,La Opala RG Limited,EQ
-LASA.NS,Lasa Supergenerics Limited,BE
 LASERPOWER.NS,Laser Power & Infra Limited,EQ
 LATENTVIEW.NS,Latent View Analytics Limited,EQ
 LATTEYS.NS,Latteys Industries Limited,EQ
@@ -1430,7 +1428,7 @@ MASFIN.NS,MAS Financial Services Limited,EQ
 MASKINVEST.NS,Mask Investments Limited,EQ
 MASTEK.NS,Mastek Limited,EQ
 MASTERTR.NS,Master Trust Limited,EQ
-MATANGI.NS,Matangi Rubber Limited,BE
+MATANGI.NS,Matangi Rubber Limited,EQ
 MATRIMONY.NS,Matrimony.Com Limited,EQ
 MAWANASUG.NS,Mawana Sugars Limited,BE
 MAXESTATES.NS,Max Estates Limited,EQ
@@ -1735,7 +1733,7 @@ PDSL.NS,PDS Limited,EQ
 PEARLPOLY.NS,Pearl Polymers Limited,EQ
 PENIND.NS,Pennar Industries Limited,EQ
 PENINLAND.NS,Peninsula Land Limited,EQ
-PERMAGN.NS,Permanent Magnets Limited,EQ
+PERMAGN.NS,Permanent Magnets Limited,BE
 PERNIASPOP.NS,Purple Style Labs Limited,EQ
 PERSISTENT.NS,Persistent Systems Limited,EQ
 PETRONET.NS,Petronet LNG Limited,EQ
@@ -2040,7 +2038,6 @@ SEDEMAC.NS,SEDEMAC Mechatronics Limited,EQ
 SEIL.NS,Shanti Educational Initiatives Limited,EQ
 SEJALLTD.NS,Sejal Glass Limited,EQ
 SEKURITIND.NS,Saint Gobain Sekurit India Limited,EQ
-SELMC.NS,SEL Manufacturing Company Limited,BE
 SEMAC.NS,Semac Construction Limited,EQ
 SENCO.NS,Senco Gold Limited,EQ
 SENORES.NS,Senores Pharmaceuticals Limited,EQ
@@ -2228,7 +2225,7 @@ SUDEEPPHRM.NS,Sudeep Pharma Limited,EQ
 SUKHJITS.NS,Sukhjit Starch & Chemicals Limited,EQ
 SULA.NS,Sula Vineyards Limited,EQ
 SUMEDHA.NS,Sumedha Fiscal Services Limited,EQ
-SUMEETINDS.NS,Sumeet Industries Limited,EQ
+SUMEETINDS.NS,Sumeet Industries Limited,BE
 SUMICHEM.NS,Sumitomo Chemical India Limited,EQ
 SUMIT.NS,Sumit Woods Limited,EQ
 SUMMITSEC.NS,Summit Securities Limited,EQ
@@ -2452,7 +2449,6 @@ UNITDSPR.NS,United Spirits Limited,EQ
 UNITECH.NS,Unitech Limited,EQ
 UNITEDPOLY.NS,United Polyfab Gujarat Limited,EQ
 UNITEDTEA.NS,The United Nilgiri Tea Estates Company Limited,EQ
-UNIVAFOODS.NS,Univa Foods Limited,BE
 UNIVASTU.NS,Univastu India Limited,EQ
 UNIVCABLES.NS,Universal Cables Limited,EQ
 UNIVPHOTO.NS,Universus Photo Imagings Limited,BE
