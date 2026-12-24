@@ -1606,7 +1606,6 @@ Symbol,Name,Industry
 4719.T,Alpha Systems Inc,소프트웨어
 471A.T,NS Group Inc,경영 지원 서비스
 4720.T,Johnan Academic Preparatory Institute Inc,기타 교육 서비스 제공
-4722.T,Future Corporation,IT 서비스 및 컨설팅
 4725.T,CAC Holdings Corp,IT 서비스 및 컨설팅
 4728.T,Tose Co Ltd,소프트웨어
 472A.T,Mirrativ Inc,온라인 서비스
@@ -2093,7 +2092,7 @@ Symbol,Name,Industry
 597A.T,andUS. Inc,개인 생활 필수 용품
 5981.T,TOKYO ROPE MFG. CO.  LTD.,철 및 강철
 5982.T,Maruzen Co Ltd,산업용 기계 및 장비
-5983.T,Iwabuchi Corp,산업용 기계 및 장비
+5983.T,IWABUCHI CORPORATION,산업용 기계 및 장비
 5984.T,Kanefusa Corp,산업용 기계 및 장비
 5985.T,Suncall Corp,"자동차, 트럭 및 오토바이 부품"
 5986.T,Molitec Steel Co Ltd,철 및 강철
@@ -2782,6 +2781,7 @@ Symbol,Name,Industry
 7137.T,Grantomato Co Ltd,식품 소매 및 유통
 7138.T,Torico Co Ltd,온라인 서비스
 7139.T,Tokyo Koatsu Co Ltd,상품 화학
+713A.T,MAC OFFICE Inc.,건설 및 엔지니어링
 7140.T,Petgo Corp,기타 전문 소매
 7148.T,Financial Partners Group Co. Ltd.,투자 관리 및 펀드 운영
 7150.T,THE SHIMANE BANK  LTD.,은행

@@ -173,6 +173,7 @@ APOLLOPIPE.NS,Apollo Pipes Limited,EQ
 APOLLOTYRE.NS,Apollo Tyres Limited,EQ
 APOLSINHOT.NS,Apollo Sindoori Hotels Limited,EQ
 APOORVA.NS,Apoorva Leasing Finance and Investment Company Limited,EQ
+APPLCONTNR.NS,APPL Containers Limited,EQ
 APTECHT.NS,Aptech Limited,EQ
 APTUS.NS,Aptus Value Housing Finance India Limited,EQ
 AQYLON.NS,Aqylon Nexus Limited,BE
@@ -359,7 +360,7 @@ BI.NS,Bilcare Limited,BE
 BIGBLOC.NS,Bigbloc Construction Limited,EQ
 BIKAJI.NS,Bikaji Foods International Limited,EQ
 BIL.NS,Bhartiya International Limited,EQ
-BILVYAPAR.NS,BIL VYAPAR LIMITED,BE
+BILVYAPAR.NS,BIL VYAPAR LIMITED,EQ
 BIMETAL.NS,Bimetal Bearings Limited,EQ
 BIOCON.NS,Biocon Limited,EQ
 BIOFILCHEM.NS,Biofil Chemicals & Pharmaceuticals Limited,EQ
@@ -440,6 +441,7 @@ CAPLIPOINT.NS,Caplin Point Laboratories Limited,EQ
 CAPTRUST.NS,Capital Trust Limited,BE
 CARBORUNIV.NS,Carborundum Universal Limited,EQ
 CARERATING.NS,CARE Ratings Limited,EQ
+CARLINDIA.NS,Carlsberg India Limited,EQ
 CARRARO.NS,Carraro India Limited,EQ
 CARTRADE.NS,Cartrade Tech Limited,EQ
 CARYSIL.NS,CARYSIL LIMITED,EQ
@@ -654,7 +656,7 @@ EASEMYTRIP.NS,Easy Trip Planners Limited,EQ
 EASTSILK.NS,Eastern Silk Industries Limited,BE
 EASTWEST.NS,East West Freight Carriers Limited,EQ
 EBGNG.NS,GNG Electronics Limited,EQ
-EBIX.NS,EBIX Limited,EQ
+EBIX.NS,EBIX Limited,BE
 ECLERX.NS,eClerx Services Limited,EQ
 ECORECO.NS,Eco Recycling Limited,EQ
 ECOSMOBLTY.NS,Ecos (India) Mobility & Hospitality Limited,EQ
@@ -827,7 +829,7 @@ GLAND.NS,Gland Pharma Limited,EQ
 GLASSWALL.NS,Glass Wall Systems (India) Limited,EQ
 GLAXO.NS,GlaxoSmithKline Pharmaceuticals Limited,EQ
 GLENMARK.NS,Glenmark Pharmaceuticals Limited,EQ
-GLFL.NS,Gujarat Lease Financing Limited,EQ
+GLFL.NS,Gujarat Lease Financing Limited,BE
 GLOBAL.NS,Global Education Limited,BE
 GLOBALE.NS,Globale Tessile Limited,EQ
 GLOBALVECT.NS,Global Vectra Helicorp Limited,EQ
@@ -988,6 +990,7 @@ HONASA.NS,Honasa Consumer Limited,EQ
 HONAUT.NS,Honeywell Automation India Limited,EQ
 HONDAPOWER.NS,Honda India Power Products Limited,EQ
 HORIZONIND.NS,Horizon Industrial Parks Limited,EQ
+HOTELPOLO.NS,Hotel Polo Towers Limited,EQ
 HPAL.NS,HP Adhesives Limited,EQ
 HPIL.NS,Hindprakash Industries Limited,EQ
 HPL.NS,HPL Electric & Power Limited,EQ
@@ -1440,7 +1443,7 @@ MAZDOCK.NS,Mazagon Dock Shipbuilders Limited,EQ
 MBAPL.NS,Madhya Bharat Agro Products Limited,EQ
 MBECL.NS,Mcnally Bharat Engineering Company Limited,BE
 MBEL.NS,M & B Engineering Limited,EQ
-MBLINFRA.NS,MBL Infrastructure Limited,EQ
+MBLINFRA.NS,MBL Infrastructure Limited,BE
 MCCHRLS-B.NS,Mac Charles India Limited,EQ
 MCL.NS,M TEK COPPER LIMITED,EQ
 MCLEODRUSS.NS,Mcleod Russel India Limited,EQ
@@ -1479,7 +1482,7 @@ MILKYMIST.NS,Milky Mist Dairy Food Limited,EQ
 MINALIND.NS,Minal Industries Limited,EQ
 MINDACORP.NS,Minda Corporation Limited,EQ
 MINDTECK.NS,Mindteck (India) Limited,EQ
-MIRZAINT.NS,Mirza International Limited,EQ
+MIRZAINT.NS,Mirza International Limited,BE
 MITCON.NS,MITCON Consultancy & Engineering Services Limited,EQ
 MITSU.NS,Mitsu Chem Plast Limited,EQ
 MKEXIM.NS,M.K. Exim (India) Limited,EQ
@@ -2354,7 +2357,7 @@ THOMASCOOK.NS,Thomas Cook  (India)  Limited,EQ
 THOMASCOTT.NS,Thomas Scott (India) Limited,BE
 THYROCARE.NS,Thyrocare Technologies Limited,EQ
 TI.NS,Tilaknagar Industries Limited,EQ
-TICL.NS,Twamev Construction and Infrastructure Limited,EQ
+TICL.NS,Twamev Construction and Infrastructure Limited,BE
 TIERAMET.NS,Tieramet Limited,BE
 TIGERLOGS.NS,Tiger Logistics (India) Limited,EQ
 TIIL.NS,Technocraft Industries (India) Limited,EQ
@@ -2434,6 +2437,7 @@ UFLEX.NS,UFLEX Limited,EQ
 UFO.NS,UFO Moviez India Limited,EQ
 UGARSUGAR.NS,The Ugar Sugar Works Limited,BE
 UGROCAP.NS,Ugro Capital Limited,EQ
+UJINPHARMA.NS,Ujin Pharma Limited,EQ
 UJJIVANSFB.NS,Ujjivan Small Finance Bank Limited,EQ
 ULTRACEMCO.NS,UltraTech Cement Limited,EQ
 ULTRAMAR.NS,Ultramarine & Pigments Limited,EQ

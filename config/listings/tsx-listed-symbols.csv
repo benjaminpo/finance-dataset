@@ -323,7 +323,6 @@ BK.TO,Canadian Banc Corp.,TSX
 BKCC.TO,Global X Equal Weight Canadian Bank Covered Call ETF,TSX
 BKCL.TO,Global X Enhanced Equal Weight Canadian Banks Covered Call ETF,TSX
 BKI.TO,Black Iron Inc.,TSX
-BKM.V,Pacific Booker Minerals Inc.,TSXV
 BKMT.V,Blockmint Technologies Inc.,TSXV
 BKNG.TO,Booking CDR (CAD Hedged),TSX
 BLCC-P.V,Bow Lake Capital Corp.,TSXV
@@ -695,6 +694,7 @@ COIN.TO,Coinbase CDR (CAD Hedged),TSX
 COIU.TO,SavvyLong (2X) COIN ETF,TSX
 COLA.TO,Coca-Cola CDR (CAD Hedged),TSX
 COLL-P.V,Collingwood Resources Corp.,TSXV
+COLT.V,Colt Silver Corp.,TSXV
 COMM.TO,BMO Global Communications Index ETF,TSX
 COMP.V,Uniserve Communications Corporation,TSXV
 COMU.TO,SavvyLong 2X CIBC (CM) Equity-Linked ETF,TSX
@@ -1058,7 +1058,7 @@ EMP-A.TO,Empire Company Limited,TSX
 EMPR.V,Empress Royalty Corp.,TSXV
 EMR.V,Emergent Metals Corp.,TSXV
 EMV-B.TO,CI Emerging Markets Dividend Index ETF,TSX
-ENA.V,Enablence Technologies Inc.,TSXV
+ENA.TO,Enablence Technologies Inc.,TSX
 ENB.TO,Enbridge Inc.,TSX
 ENBE.TO,Harvest Enbridge Enhanced High Income Shares ETF,TSX
 ENCC.TO,Global X Canadian Oil and Gas Equity Covered Call ETF,TSX
@@ -1843,8 +1843,8 @@ LAS-A.TO,Lassonde Industries Inc.,TSX
 LBIT.TO,Evolve Levered Bitcoin ETF,TSX
 LBNK.V,LithiumBank Resources Corp.,TSXV
 LBS.TO,Life & Banc Split Corp.,TSX
+LCC.V,Libra Copper Corporation,TSXV
 LCE.V,Century Lithium Corp.,TSXV
-LCFS.TO,Tidewater Renewables Ltd.,TSX
 LCS.TO,Brompton Lifeco Split Corp.,TSX
 LCX.V,Lycos Energy Inc.,TSXV
 LEAD-B.TO,Evolve Future Leadership Fund,TSX
