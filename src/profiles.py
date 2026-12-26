@@ -114,6 +114,7 @@ def update_profiles(
     config_path: Path,
     data_dir: Path,
     *,
+    asset_classes: tuple[str, ...] | None = None,
     max_new: int = DEFAULT_MAX_NEW,
     max_refresh: int = DEFAULT_MAX_REFRESH,
     refresh_days: int = DEFAULT_REFRESH_DAYS,
@@ -125,7 +126,8 @@ def update_profiles(
     Update ``data_dir/profiles.csv`` in place and return run counts.
 
     A failed request leaves any existing row untouched. Rows for tickers that
-    left the config are kept, as their price files are.
+    left the config are kept, as their price files are. *asset_classes* limits
+    the lookups to one market.
     """
     fetch = fetch or fetch_profile
     path = Path(data_dir) / PROFILES_NAME
@@ -134,6 +136,7 @@ def update_profiles(
         symbol: asset_class
         for asset_class, symbols in load_tickers(Path(config_path)).items()
         if asset_class.startswith(STOCK_CLASS_PREFIX)
+        and (asset_classes is None or asset_class in asset_classes)
         for symbol in symbols
     }
     new, due = select_symbols(

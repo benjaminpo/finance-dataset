@@ -1,6 +1,6 @@
 # Finance Dataset Pipeline
 
-Automated pipeline that pulls historical and intradaily market data from [Yahoo Finance](https://finance.yahoo.com/) via `[yfinance](https://github.com/ranaroussi/yfinance)` and writes partitioned CSV files under `data/`. GitHub Actions run on a **split schedule** (daily bars in one job; intradaily across region/symbol shards), publish to **two Kaggle datasets** ([daily](https://www.kaggle.com/datasets/benjaminpo/finance-dataset) / [intraday](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday)), and commit listing CSV updates (not the bulk price files) back to this repository.
+Automated pipeline that pulls historical and intradaily market data from [Yahoo Finance](https://finance.yahoo.com/) via `[yfinance](https://github.com/ranaroussi/yfinance)` and writes partitioned CSV files under `data/`. GitHub Actions run on a **split schedule** (daily and intradaily), with one job per market, publish **one daily and one intraday Kaggle dataset per market** ([list](#kaggle-publish)), and commit listing CSV updates (not the bulk price files) back to this repository.
 
 ## Asset classes
 
@@ -100,7 +100,7 @@ CSV index column is `Datetime` (UTC, ISO-8601). Columns: Open, High, Low, Close,
 | ------ | ---------- | ------ | -------- | --------- |
 | `TSLA` | `stocks_us` | Consumer Cyclical | Auto Manufacturers | 2026-12-26T00:00:00Z |
 
-Only `stocks_*` classes are included. Sector and industry are blank where Yahoo has none (such as ETFs). `Symbol` is the Yahoo ticker; price file names replace special characters with `_` (`M&M.NS` → `M_M.NS.csv`).
+Only `stocks_*` classes are included, and each daily stock dataset carries the rows for its own market. Sector and industry are blank where Yahoo has none (such as ETFs). `Symbol` is the Yahoo ticker; price file names replace special characters with `_` (`M&M.NS` → `M_M.NS.csv`).
 
 ```bash
 python scripts/update_profiles.py                    # one incremental run
@@ -113,9 +113,10 @@ python scripts/update_profiles.py --max-new 30000    # look up every missing tic
 | `--max-refresh` | `1000` | Max existing rows to refresh per run |
 | `--refresh-days` | `30` | Refresh rows older than this many days |
 | `--workers` / `--sleep` | `8` / `0.25` | Parallel requests / pause after each |
+| `--market` | all | Only look up one market's tickers |
 | `--config` / `--data-dir` | `config/tickers.yaml` / `data` | Ticker lists / output root |
 
-Yahoo needs one request per ticker, so the first fill (~27k stocks) takes about six daily runs at the default limit. A failed request keeps the existing row, and the run stops early if Yahoo rate-limits it. Read the file with `pd.read_csv(path, keep_default_na=False)` so a ticker such as `NA` is not parsed as missing.
+Yahoo needs one request per ticker, so a first fill takes several runs. The limits apply per run, and CI runs once per market. A failed request keeps the existing row, and the run stops early if Yahoo rate-limits it. Read the file with `pd.read_csv(path, keep_default_na=False)` so a ticker such as `NA` is not parsed as missing.
 
 ## Repository layout
 
@@ -123,15 +124,15 @@ Yahoo needs one request per ticker, so the first fill (~27k stocks) takes about 
 ├── .github/workflows/
 │   ├── data_fetch_daily.yml
 │   ├── data_fetch_intraday.yml
-│   ├── split_kaggle_datasets.yml   # one-time combined → dual-dataset migration
+│   ├── split_kaggle_datasets.yml   # one-time split into per-market datasets
 │   └── tests.yml
 ├── config/
 │   ├── tickers.yaml            # full universe (daily/weekly)
 │   ├── tickers_intraday.yaml   # full listings (intraday CI)
-│   ├── intraday_shards.yaml    # sequential shard plan for intradaily CI
+│   ├── intraday_shards.yaml    # shard plan per market for intradaily CI
 │   └── kaggle/
-│       ├── dataset-metadata.json           # daily/weekly Kaggle dataset
-│       └── dataset-metadata-intraday.json  # intradaily Kaggle dataset
+│       ├── dataset-metadata.json           # template: daily/weekly Kaggle datasets
+│       └── dataset-metadata-intraday.json  # template: intradaily Kaggle datasets
 ├── notebooks/
 │   └── kaggle-returns-demo/    # public Kaggle quickstart (daily + intraday)
 │       ├── finance-dataset-usage-demo.ipynb
@@ -142,12 +143,13 @@ Yahoo needs one request per ticker, so the first fill (~27k stocks) takes about 
 │   ├── kaggle_util.py           # Ready polling / pull-state / slice helpers
 │   ├── pull_kaggle.py           # download latest Ready Kaggle version into data/
 │   ├── publish_kaggle.py        # upload data/ as a Kaggle dataset version
-│   ├── run_intraday_shards.py   # run all intradaily shards in one job
+│   ├── run_intraday_shards.py   # run a market's intradaily shards in one job
 │   ├── update_profiles.py       # sector / industry → data/profiles.csv
-│   └── split_kaggle_datasets.py # one-time daily/intraday split migration
+│   └── split_kaggle_datasets.py # one-time split into per-market datasets
 ├── src/
 │   ├── __init__.py
 │   ├── fetcher.py      # download + CSV merge logic
+│   ├── markets.py      # market → asset classes and Kaggle slug suffix
 │   ├── listings.py     # remote and exchange listing refresh
 │   ├── main.py         # CLI entry point
 │   ├── profiles.py     # sector / industry lookup
@@ -215,13 +217,14 @@ python src/main.py --config config/tickers.yaml --data-dir data --workers 12 --s
 | `--skip-listings-refresh` | off                    | Skip remote and exchange listing updates                                       |
 | `--listings-only`         | off                    | Refresh listings without fetching market data                                  |
 | `--asset-classes`         | all in config          | Restrict fetch to named asset classes                                          |
+| `--market`                | all                    | Fetch one market and refresh only its listings (not with `--asset-classes`)     |
 | `--shard-index`           | `0`                    | Zero-based slice when splitting a class in CI                                  |
 | `--shard-count`           | `1`                    | Number of shards (`1` = no split)                                              |
 | `--summary-path`          | off                    | Write JSON (+ sibling `.md`) fetch failure report                              |
 | `-v`                      | off                    | Debug logging                                                                  |
 
 
-CI splits the work so Actions stays practical: **daily** refreshes `1d`, `1wk`, `1mo`, and `3mo` for the full listing universe (~27k symbols) into [finance-dataset](https://www.kaggle.com/datasets/benjaminpo/finance-dataset); **intraday** refreshes `1m`…`90m` into [finance-dataset-intraday](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday) in one job that runs symbol shards sequentially (`[config/intraday_shards.yaml](config/intraday_shards.yaml)`) so each Kaggle dataset is pulled and published **once** per run. `5d` stays off the schedule and is uploaded only when those files are already present. Prefer `--intervals 1d` for the first local backfill, then publish. Use `--skip-existing` to resume after an interrupt.
+CI runs one job per market ([`src/markets.py`](src/markets.py)), at most four at a time. **Daily** refreshes `1d`, `1wk`, `1mo`, and `3mo`; **intraday** refreshes `1m`…`90m` and runs that market's symbol shards in order ([`config/intraday_shards.yaml`](config/intraday_shards.yaml)). Each job pulls and publishes only its own dataset, **once** per run, so one market failing does not affect the others. `5d` stays off the schedule and is uploaded only when those files are already present. Prefer `--intervals 1d` for the first local backfill, then publish. Use `--skip-existing` to resume after an interrupt.
 
 Progress is printed per job, e.g. `Fetching AAPL [1d]... Success — 2 new/updated row(s)`.
 
@@ -232,24 +235,24 @@ Progress is printed per job, e.g. `Fetching AAPL [1d]... Success — 2 new/updat
 | ------------------------- | -------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- | ---------------------- |
 | **Fetch Daily Bars**      | `[data_fetch_daily.yml](.github/workflows/data_fetch_daily.yml)`           | `0 23 * * `* (23:00 UTC daily)   | `tickers.yaml`                                                                  | `1d` `1wk` `1mo` `3mo` |
 | **Fetch Intraday Bars**   | `[data_fetch_intraday.yml](.github/workflows/data_fetch_intraday.yml)`     | `15 15,18,21 * * 1-5` (weekdays) | `tickers_intraday.yaml` + `[intraday_shards.yaml](config/intraday_shards.yaml)` | `1m`…`90m`              |
-| **Split Kaggle Datasets** | `[split_kaggle_datasets.yml](.github/workflows/split_kaggle_datasets.yml)` | manual (`workflow_dispatch`)     | —                                                                               | one-time migration     |
+| **Split Kaggle Datasets** | `[split_kaggle_datasets.yml](.github/workflows/split_kaggle_datasets.yml)` | manual (`workflow_dispatch`)     | —                                                                               | one-time split by market |
 
 
-Fetch workflows also support `workflow_dispatch`. They use **separate** concurrency groups (`finance-dataset-kaggle-daily` / `finance-dataset-kaggle-intraday`) and **separate Kaggle datasets**, so daily and intradaily Ready queues do not block each other.
+Fetch workflows also support `workflow_dispatch`. They use **separate** concurrency groups (`finance-dataset-kaggle-daily` / `finance-dataset-kaggle-intraday`) and **separate Kaggle datasets**, so daily and intradaily Ready queues do not block each other. Both stay off until the repository variable `KAGGLE_MARKET_SPLIT` is `true` (see [Splitting the datasets](#splitting-the-datasets-by-market)).
 
 Listing commits fast-forward the default branch as `github-actions[bot]`. They are not opened as pull requests. The pull-request ruleset (`default-2`) bypasses that bot (and repository admins). The force-push and branch-deletion ruleset (`default-1`) has no bypass; the fetch jobs only fast-forward, so they are unaffected.
 
-Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --optional](scripts/pull_kaggle.py)` (wait until that slice’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for all intradaily shards in one job) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[update_profiles.py](scripts/update_profiles.py)` (daily only; a failure here does not block the price publish) → `[publish_kaggle.py --slice …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
+Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --market …](scripts/pull_kaggle.py)` (wait until that dataset’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for that market’s intradaily shards) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[update_profiles.py](scripts/update_profiles.py)` (daily only; a failure here does not block the price publish) → `[publish_kaggle.py --slice … --market …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
 
-`--optional` only soft-fails when the dataset does not exist yet (first publish). Auth / permission errors fail the job. Publish records counts per interval at pull time and refuses any reduction within that slice. Before upload it also rejects CSVs that are missing OHLCV columns, have no bars, or fail a row-level OHLC check (every file’s header and first bar, plus a full scan of 200 files spread across the tree — or every file when the tree is smaller). Each workflow requires only its own intervals (`1d`/`1wk`/`1mo`/`3mo` or `1m`…`90m`).
+CI does not pass `--optional`: it soft-fails when a dataset does not exist yet, which would start that market again without its history. Publish also refuses to run when the pulled version holds other markets, since uploading one market would remove them. Auth / permission errors fail the job. Publish records counts per interval at pull time and refuses any reduction within that slice. Before upload it also rejects CSVs that are missing OHLCV columns, have no bars, or fail a row-level OHLC check (every file’s header and first bar, plus a full scan of 200 files spread across the tree — or every file when the tree is smaller). Each workflow requires only its own intervals (`1d`/`1wk`/`1mo`/`3mo` or `1m`…`90m`).
 
 The summary includes success/fail/skip counts, **failure rate** (failed ÷ attempted), breakdowns by interval and asset class, and per-ticker failure messages so Yahoo blanks / rate-limit gaps are visible without digging through the full log. Exit behavior is unchanged: the job only fails the fetch step when *every* ticker fails.
 
 ### Kaggle demo notebook
 
-`[notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb](notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb)` is a public Kaggle kernel that attaches both datasets and shows how to:
+`[notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb](notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb)` is a public Kaggle kernel that attaches the US, indices, crypto and FX datasets and shows how to:
 
-1. Locate the **daily** and **intraday** roots on Kaggle (including nested `/kaggle/input/datasets/…` mounts) or a local `data/` checkout
+1. Locate the attached dataset roots on Kaggle (including nested `/kaggle/input/datasets/…` mounts) or a local `data/` checkout
 2. Explore asset classes / intervals
 3. Load cumulative daily bars, plot **normalized prices**, and run a **hybrid ARIMA–LSTM** price forecast
 4. Load consolidated intradaily bars and plot a single session
@@ -264,51 +267,67 @@ Kernel: [Quickstart: Using the Global Markets OHLCV Dataset](https://www.kaggle.
 ### Kaggle publish
 
 
-| Slice        | Dataset                                                                                                    | Intervals                                    |
-| ------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **daily**    | [benjaminpo/finance-dataset](https://www.kaggle.com/datasets/benjaminpo/finance-dataset)                   | `1d` `1wk` `1mo` `3mo` (+ `5d` when present) |
-| **intraday** | [benjaminpo/finance-dataset-intraday](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday) | `1m`…`90m`                                    |
+| `--market` | Market | Asset classes | `--slice daily` | `--slice intraday` |
+| ---------- | ------ | ------------- | --------------- | ------------------ |
+| `us` | US Stocks | `stocks_us` | [finance-dataset](https://www.kaggle.com/datasets/benjaminpo/finance-dataset) | [finance-dataset-intraday](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday) |
+| `kr` | Korean Stocks | `stocks_kr` | [finance-dataset-kr](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-kr) | [finance-dataset-intraday-kr](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-kr) |
+| `jp` | Japanese Stocks | `stocks_jp` | [finance-dataset-jp](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-jp) | [finance-dataset-intraday-jp](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-jp) |
+| `cn` | Chinese Stocks | `stocks_cn` | [finance-dataset-cn](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-cn) | [finance-dataset-intraday-cn](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-cn) |
+| `in` | Indian Stocks | `stocks_in` | [finance-dataset-in](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-in) | [finance-dataset-intraday-in](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-in) |
+| `tw` | Taiwanese Stocks | `stocks_tw` | [finance-dataset-tw](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-tw) | [finance-dataset-intraday-tw](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-tw) |
+| `ca` | Canadian Stocks | `stocks_ca` | [finance-dataset-ca](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-ca) | [finance-dataset-intraday-ca](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-ca) |
+| `au` | Australian Stocks | `stocks_au` | [finance-dataset-au](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-au) | [finance-dataset-intraday-au](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-au) |
+| `eu` | European Stocks | `stocks_eu` | [finance-dataset-eu](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-eu) | [finance-dataset-intraday-eu](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-eu) |
+| `hk` | Hong Kong Stocks | `stocks_hk` | [finance-dataset-hk](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-hk) | [finance-dataset-intraday-hk](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-hk) |
+| `crypto` | Crypto | `crypto` | [finance-dataset-crypto](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-crypto) | [finance-dataset-intraday-crypto](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-crypto) |
+| `fx` | FX | `currencies` | [finance-dataset-fx](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-fx) | [finance-dataset-intraday-fx](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-fx) |
+| `indices` | Global Indices | `indices`, `rates` | [finance-dataset-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-indices) | [finance-dataset-intraday-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-indices) |
+| `futures` | Futures | `futures` | [finance-dataset-futures](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-futures) | [finance-dataset-intraday-futures](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-futures) |
 
-
-Splitting keeps each Ready queue smaller: daily publishes only cumulative CSVs; intradaily publishes one cumulative CSV per ticker×interval. Upload is still ~1–2 min; most remaining wait is Kaggle indexing of that slice’s files.
+Daily datasets hold `1d` `1wk` `1mo` `3mo` (+ `5d` when present); intraday datasets hold `1m`…`90m`. The US keeps the original slugs. `rates` is in the daily dataset only.
 
 ```bash
 export KAGGLE_API_TOKEN=...          # from https://www.kaggle.com/settings/api
 
 # Daily
-python scripts/pull_kaggle.py --slice daily --optional
-python src/main.py --intervals 1d 1wk 1mo 3mo
-python scripts/update_profiles.py
-python scripts/publish_kaggle.py --slice daily
+python scripts/pull_kaggle.py --slice daily --market kr
+python src/main.py --market kr --intervals 1d 1wk 1mo 3mo
+python scripts/update_profiles.py --market kr
+python scripts/publish_kaggle.py --slice daily --market kr
 
 # Intraday
-python scripts/pull_kaggle.py --slice intraday --optional
-python scripts/run_intraday_shards.py
-python scripts/publish_kaggle.py --slice intraday
+python scripts/pull_kaggle.py --slice intraday --market kr
+python scripts/run_intraday_shards.py --market kr
+python scripts/publish_kaggle.py --slice intraday --market kr
 
 # Or validate without uploading:
-python scripts/publish_kaggle.py --slice daily --dry-run
+python scripts/publish_kaggle.py --slice daily --market kr --dry-run
 ```
 
-**One-time migration** from the old combined dataset (preserves historical intradaily snapshots). Prefer CI if local disk is tight:
+#### Splitting the datasets by market
 
-1. Merge/push this branch.
-2. GitHub → **Actions** → **Split Kaggle Datasets** → **Run workflow** (optional dry-run first).
-3. After it succeeds, run the normal daily/intradaily fetch workflows.
-  If intradaily already uploaded but the job failed on Ready wait, re-run with
-   **only = daily** (skips re-uploading intradaily, waits for it, then publishes daily).
+One-time migration from the two all-market datasets. It keeps all history.
 
-Or locally:
+1. Merge this change. The fetch workflows stay off, so nothing publishes during the split.
+2. GitHub → **Actions** → **Split Kaggle Datasets**, for `daily` and for `intraday`: run phase **create** (dry-run first). It uploads each non-US market to its own new dataset and leaves the current one unchanged.
+3. On Kaggle, new datasets start **private** and are titled with their slug. Check them, make them public, and set the title and description:
 
-```bash
-python scripts/split_kaggle_datasets.py
-# or: python scripts/split_kaggle_datasets.py --dry-run
-```
+   ```bash
+   python scripts/publish_kaggle.py --slice daily --market kr --write-metadata /tmp/kr
+   kaggle datasets metadata benjaminpo/finance-dataset-kr --update -p /tmp/kr
+   ```
+
+4. Run phase **trim** for each slice. It downloads every new dataset, checks that no file is missing, then republishes the current dataset with US data only.
+5. Set the repository variable `KAGGLE_MARKET_SPLIT` to `true` (Settings → Secrets and variables → Actions → Variables) to turn the fetch workflows back on.
+
+Both phases can be re-run after a failure. Notebooks that read non-US files from the current datasets need to attach the new ones.
 
 
 | Flag / env                           | Default                                       | Description                                            |
 | ------------------------------------ | --------------------------------------------- | ------------------------------------------------------ |
-| `--slice`                            | off                                           | `daily` or `intraday` (sets handle/metadata/intervals) |
+| `--slice`                            | off                                           | `daily` or `intraday`; needs `--market`                |
+| `--market`                           | off                                           | Market to pull/publish; needs `--slice`                |
+| `--write-metadata`                   | off                                           | Write the dataset’s title/description JSON and exit    |
 | `--handle` / `KAGGLE_DATASET_HANDLE` | slice default or `benjaminpo/finance-dataset` | Kaggle dataset slug                                    |
 | `--data-dir`                         | `data`                                        | Local OHLCV root                                       |
 | `--metadata`                         | slice default under `config/kaggle/`          | Dataset title/id/license metadata                      |
@@ -336,8 +355,7 @@ Auth: set `KAGGLE_API_TOKEN`, or legacy `KAGGLE_USERNAME` + `KAGGLE_KEY`, or `~/
   - Set workflow permissions to **Read and write** (Settings → Actions → General → Workflow permissions) so `GITHUB_TOKEN` can push.
   - If a ruleset requires a pull request before merging into the default branch, add `github-actions[bot]` as a bypass actor on that rule. Leave force-push and branch-deletion rules with no bypass.
 4. The Kaggle targets must be **normal file datasets** (CSV trees), not “Create from GitHub” / repo-synced datasets. A GitHub-synced slug returns `Incompatible Dataset Type` on upload — delete it (or use a new `--handle`) before the first publish. After create, set the public title/description on the Kaggle UI if needed (`kagglehub` creates private datasets titled with the slug).
-5. If you still have the **combined** `benjaminpo/finance-dataset`, run the **Split Kaggle Datasets** workflow once (or `[scripts/split_kaggle_datasets.py](scripts/split_kaggle_datasets.py)` locally) before relying on the split CI fetch jobs. Otherwise run **Fetch Daily Bars** / **Fetch Intraday Bars** and let `--optional` create empty-history datasets on first publish.
-
+5. For a new Kaggle account, pull each market with `--optional` once so its first publish can start without history. To split existing all-market datasets, see [Splitting the datasets by market](#splitting-the-datasets-by-market).
 
 
 ## Robustness

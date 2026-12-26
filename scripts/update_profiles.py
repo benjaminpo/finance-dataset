@@ -13,6 +13,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from src.fetcher import DEFAULT_WORKERS, REQUEST_DELAY_SECONDS
+from src.markets import MARKETS, get_market
 from src.profiles import (
     DEFAULT_MAX_NEW,
     DEFAULT_MAX_REFRESH,
@@ -34,6 +35,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--config", type=Path, default=_ROOT / "config" / "tickers.yaml")
     parser.add_argument("--data-dir", type=Path, default=_ROOT / "data")
+    parser.add_argument(
+        "--market",
+        choices=list(MARKETS),
+        default=None,
+        help="Only look up this market's tickers (default: all)",
+    )
     parser.add_argument(
         "--max-new",
         type=_non_negative_int,
@@ -71,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         counts = update_profiles(
             args.config,
             args.data_dir,
+            asset_classes=get_market(args.market).asset_classes if args.market else None,
             max_new=args.max_new,
             max_refresh=args.max_refresh,
             refresh_days=args.refresh_days,

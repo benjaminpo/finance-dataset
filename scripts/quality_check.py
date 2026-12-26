@@ -55,6 +55,7 @@ def check_ohlcv_tree(
     data_dir: Path,
     *,
     intervals: tuple[str, ...] | list[str] | None = None,
+    asset_classes: tuple[str, ...] | list[str] | None = None,
     sample_size: int = DEFAULT_QUALITY_SAMPLE,
     max_failures: int = DEFAULT_MAX_FAILURES,
     repair_missing_prices: bool = False,
@@ -70,7 +71,7 @@ def check_ohlcv_tree(
     """
     root = Path(data_dir)
     files = sorted(
-        iter_data_files(root, intervals=intervals),
+        iter_data_files(root, intervals=intervals, asset_classes=asset_classes),
         key=lambda path: path.relative_to(root).as_posix(),
     )
     if not files:

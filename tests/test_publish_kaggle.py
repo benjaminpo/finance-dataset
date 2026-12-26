@@ -406,12 +406,13 @@ def test_parse_args_defaults() -> None:
 
 
 def test_parse_args_slice() -> None:
-    args = parse_args(["--slice", "intraday"])
+    args = parse_args(["--slice", "intraday", "--market", "kr"])
     assert args.slice == "intraday"
     from scripts.publish_kaggle import _resolve_publish_args
 
     resolved = _resolve_publish_args(args)
-    assert resolved["handle"] == "benjaminpo/finance-dataset-intraday"
+    assert resolved["handle"] == "benjaminpo/finance-dataset-intraday-kr"
+    assert resolved["asset_classes"] == ("stocks_kr",)
     assert "1m" in resolved["include_intervals"]
     assert "1d" not in resolved["include_intervals"]
     assert resolved["required_intervals"][0] == "1m"
@@ -537,3 +538,17 @@ def test_publish_profiles_only_with_daily_slice(
     }
     assert "TSLA.csv" in files
     assert ("profiles.csv" in files) is uploaded
+
+
+def test_write_metadata_only_writes_the_file(tmp_path: Path) -> None:
+    out = tmp_path / "meta"
+    assert main(["--slice", "daily", "--market", "kr", "--write-metadata", str(out)]) == 0
+    meta = json.loads((out / "dataset-metadata.json").read_text(encoding="utf-8"))
+    assert meta["id"] == "benjaminpo/finance-dataset-kr"
+    assert "stocks_kr/" in meta["description"]
+    assert "stocks_jp/" not in meta["description"]
+
+
+def test_main_requires_market_with_slice(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--slice", "daily", "--dry-run"]) == 1
+    assert "--market" in capsys.readouterr().err
