@@ -5,7 +5,8 @@ One-time migration: split a multi-market Kaggle dataset into one per market.
 Run it once per slice, in two phases:
 
   1. ``--phase create`` uploads every non-US market from the current dataset to
-     its own new dataset. The current dataset is not changed.
+     its own new dataset. The current dataset is not changed. A re-run uploads
+     only datasets that are missing or have no downloadable archive.
   2. ``--phase trim`` downloads each new dataset, checks that it holds every
      file, and only then republishes the current dataset with US data alone.
 
@@ -39,6 +40,7 @@ from scripts.kaggle_util import (
     is_transient_dataset_access_error,
     iter_data_files,
     list_own_datasets,
+    version_has_archive,
     wait_until_ready,
 )
 from scripts.publish_kaggle import publish
@@ -89,14 +91,21 @@ def _publish_market(target: DatasetSlice, data_dir: Path, *, dry_run: bool, wait
 
 
 def _already_created(handle: str) -> bool:
-    """True when *handle*, a dataset we own, has a live or processing version."""
+    """
+    True when *handle*, a dataset we own, needs no further upload.
+
+    Kaggle sometimes marks a version ready but never builds its archive, which
+    trim and the fetch jobs need. Only another version gets another archive.
+    """
     try:
         snapshot = get_dataset_snapshot(handle)
     except Exception as exc:  # noqa: BLE001 — Kaggle answers 403 right after a create
         if is_transient_dataset_access_error(exc):
             return True
         raise
-    return snapshot.max_version > 0 and snapshot.max_version not in snapshot.failed_versions
+    if snapshot.max_version <= 0 or snapshot.max_version in snapshot.failed_versions:
+        return False
+    return not snapshot.is_ready or version_has_archive(handle, snapshot.current_version)
 
 
 def create(slice_name: str, data_dir: Path, *, dry_run: bool = False) -> None:
@@ -113,7 +122,7 @@ def create(slice_name: str, data_dir: Path, *, dry_run: bool = False) -> None:
         if not any(counts.get(name) for name in target.asset_classes):
             raise RuntimeError(f"The source has no files for {target.name}")
         if target.handle in owned and _already_created(target.handle):
-            print(f"\n=== {target.handle} already exists; skipping ===", flush=True)
+            print(f"\n=== {target.handle} is already complete; skipping ===", flush=True)
             continue
         # Kaggle processes the uploads side by side; wait for all of them below.
         _publish_market(target, data_dir, dry_run=dry_run, wait=False)
