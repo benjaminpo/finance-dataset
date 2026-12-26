@@ -28,6 +28,7 @@ class FakeKaggle:
         self.root = root
         self.versions: dict[str, int] = {}
         self.uploads: list[str] = []
+        self.no_archive: set[tuple[str, int]] = set()
 
     def path(self, handle: str) -> Path:
         return self.root / "store" / handle
@@ -69,6 +70,11 @@ def kaggle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> FakeKaggle:
         monkeypatch.setattr(module, "get_dataset_snapshot", fake.snapshot)
         monkeypatch.setattr(module, "wait_until_ready", fake.snapshot)
     monkeypatch.setattr(split_kaggle_datasets, "list_own_datasets", lambda: set(fake.versions))
+    monkeypatch.setattr(
+        split_kaggle_datasets,
+        "version_has_archive",
+        lambda handle, version: (handle, version) not in fake.no_archive,
+    )
     for module in (split_kaggle_datasets, pull_kaggle):
         monkeypatch.setattr(module, "_download_dataset", fake.download)
 
@@ -125,6 +131,18 @@ def test_create_rerun_only_uploads_what_is_missing(tmp_path: Path, kaggle: FakeK
     kaggle.uploads.clear()
     assert _run(tmp_path, "create") == 0
     assert kaggle.uploads == [missing]
+
+
+def test_create_rerun_replaces_versions_without_an_archive(
+    tmp_path: Path, kaggle: FakeKaggle
+) -> None:
+    assert _run(tmp_path, "create") == 0
+    broken = get_slice("daily", "cn").handle
+    kaggle.no_archive.add((broken, 1))
+    kaggle.uploads.clear()
+    assert _run(tmp_path, "create") == 0
+    assert kaggle.uploads == [broken]
+    assert kaggle.versions[broken] == 2
 
 
 @pytest.mark.parametrize("damage", ["missing", "truncated"])

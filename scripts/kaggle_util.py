@@ -390,6 +390,37 @@ def versioned_dataset_handle(handle: str, version: int | None) -> str:
     return f"{base}/versions/{int(version)}"
 
 
+def version_has_archive(handle: str, version: int) -> bool:
+    """
+    True when *version* has a downloadable zip bundle.
+
+    Probes DownloadDataset and closes the response without reading the archive.
+    """
+    import requests
+    from kagglehub.clients import build_kaggle_client
+    from kagglesdk.datasets.types.dataset_api_service import ApiDownloadDatasetRequest
+
+    req = ApiDownloadDatasetRequest()
+    req.owner_slug, req.dataset_slug = split_handle(handle)
+    req.dataset_version_number = version
+    try:
+        with build_kaggle_client() as api_client:
+            resp = api_client.datasets.dataset_api_client.download_dataset(req)
+    except requests.HTTPError as exc:
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        if status == 404 or is_missing_archive_error(exc):
+            return False
+        raise
+    except Exception as exc:  # noqa: BLE001 — kaggle client wraps some HTTP errors
+        if is_missing_archive_error(exc) or is_missing_dataset_error(exc):
+            return False
+        raise
+    close = getattr(resp, "close", None)
+    if callable(close):
+        close()
+    return True
+
+
 def newest_archived_version(
     handle: str,
     current_version: int,
@@ -399,38 +430,14 @@ def newest_archived_version(
     """
     Newest version strictly older than *current_version* whose zip bundle exists.
 
-    Probes DownloadDataset and closes the response without reading the archive.
     Returns None when no recent version has a GCS bundle URL.
     """
     if current_version <= 1:
         return None
 
-    import requests
-    from kagglehub.clients import build_kaggle_client
-    from kagglesdk.datasets.types.dataset_api_service import ApiDownloadDatasetRequest
-
-    owner, slug = split_handle(handle)
     oldest = max(1, current_version - max_back)
-    with build_kaggle_client() as api_client:
-        for version in range(current_version - 1, oldest - 1, -1):
-            req = ApiDownloadDatasetRequest()
-            req.owner_slug = owner
-            req.dataset_slug = slug
-            req.dataset_version_number = version
-            try:
-                resp = api_client.datasets.dataset_api_client.download_dataset(req)
-            except requests.HTTPError as exc:
-                status = getattr(getattr(exc, "response", None), "status_code", None)
-                if status == 404 or is_missing_archive_error(exc):
-                    continue
-                raise
-            except Exception as exc:  # noqa: BLE001 — kaggle client wraps some HTTP errors
-                if is_missing_archive_error(exc) or is_missing_dataset_error(exc):
-                    continue
-                raise
-            close = getattr(resp, "close", None)
-            if callable(close):
-                close()
+    for version in range(current_version - 1, oldest - 1, -1):
+        if version_has_archive(handle, version):
             return version
     return None
 
