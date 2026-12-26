@@ -16,6 +16,8 @@ class Market:
     # Appended to the base slug. The US keeps the original, unsuffixed slugs so
     # existing links, votes and notebooks still resolve.
     suffix: str
+    # Slices that have a dataset for this market.
+    slices: tuple[str, ...] = ("daily", "intraday")
 
     @property
     def asset_classes(self) -> tuple[str, ...]:
@@ -47,20 +49,23 @@ _MARKETS = (
     Market("hk", "Hong Kong Stocks", {"stocks_hk": "Hang Seng Index (`.HK`)"}, "-hk"),
     Market("crypto", "Crypto", {"crypto": "BTC, ETH, SOL, …"}, "-crypto"),
     Market("fx", "FX", {"currencies": "Major FX pairs"}, "-fx"),
+    Market("indices", "Global Indices", {"indices": "Major global equity indices"}, "-indices"),
     Market(
-        "indices",
-        "Global Indices",
-        {
-            "indices": "Major global equity indices",
-            # Yahoo quotes Treasury yields as index symbols, so they live here.
-            "rates": "US Treasury yield proxies, `^IRX` … `^TYX` (daily dataset only)",
-        },
-        "-indices",
+        "rates",
+        "US Treasury Yields",
+        {"rates": "US Treasury yield proxies (`^IRX` … `^TYX`)"},
+        "-rates",
+        # No intraday shard fetches these.
+        slices=("daily",),
     ),
     Market("futures", "Futures", {"futures": "e.g. `CL=F`, `ES=F`"}, "-futures"),
 )
 
 MARKETS: dict[str, Market] = {market.key: market for market in _MARKETS}
+
+
+def markets_for_slice(name: str) -> list[Market]:
+    return [market for market in MARKETS.values() if name in market.slices]
 
 
 def get_market(key: str) -> Market:

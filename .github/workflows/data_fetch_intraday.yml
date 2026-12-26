@@ -27,7 +27,7 @@ jobs:
       # Limits how many runners call Yahoo at once.
       max-parallel: 4
       matrix:
-        # Keys of src/markets.py, slowest first.
+        # Keys of src/markets.py that have an intraday dataset, slowest first.
         market: [us, cn, jp, ca, kr, in, au, tw, hk, eu, crypto, fx, indices, futures]
 
     steps:

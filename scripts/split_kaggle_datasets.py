@@ -42,14 +42,18 @@ from scripts.kaggle_util import (
 )
 from scripts.publish_kaggle import publish
 from scripts.pull_kaggle import _download_dataset, pull
-from src.markets import BASE_MARKET, MARKETS
+from src.markets import BASE_MARKET, MARKETS, markets_for_slice
 
 # Publishing may drop blank-price bars, so a copy can be slightly smaller.
 MIN_SIZE_RATIO = 0.99
 
 
 def _targets(slice_name: str) -> list[DatasetSlice]:
-    return [get_slice(slice_name, key) for key in MARKETS if key != BASE_MARKET]
+    return [
+        get_slice(slice_name, market.key)
+        for market in markets_for_slice(slice_name)
+        if market.key != BASE_MARKET
+    ]
 
 
 def _pull_source(slice_name: str, data_dir: Path) -> dict[str, int]:
@@ -59,7 +63,7 @@ def _pull_source(slice_name: str, data_dir: Path) -> dict[str, int]:
     if pull(handle=source.handle, data_dir=data_dir, intervals=source.intervals) <= 0:
         raise RuntimeError(f"No files pulled from {source.handle}")
     counts = count_data_files_by_asset_class(data_dir, intervals=source.intervals)
-    known = {name for market in MARKETS.values() for name in market.asset_classes}
+    known = {name for market in markets_for_slice(slice_name) for name in market.asset_classes}
     unknown = sorted(set(counts) - known)
     if unknown:
         # Trimming would silently drop these.

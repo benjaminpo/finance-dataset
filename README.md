@@ -281,10 +281,11 @@ Kernel: [Quickstart: Using the Global Markets OHLCV Dataset](https://www.kaggle.
 | `hk` | Hong Kong Stocks | `stocks_hk` | [finance-dataset-hk](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-hk) | [finance-dataset-intraday-hk](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-hk) |
 | `crypto` | Crypto | `crypto` | [finance-dataset-crypto](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-crypto) | [finance-dataset-intraday-crypto](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-crypto) |
 | `fx` | FX | `currencies` | [finance-dataset-fx](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-fx) | [finance-dataset-intraday-fx](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-fx) |
-| `indices` | Global Indices | `indices`, `rates` | [finance-dataset-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-indices) | [finance-dataset-intraday-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-indices) |
+| `indices` | Global Indices | `indices` | [finance-dataset-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-indices) | [finance-dataset-intraday-indices](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-indices) |
+| `rates` | US Treasury Yields | `rates` | [finance-dataset-rates](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-rates) | — |
 | `futures` | Futures | `futures` | [finance-dataset-futures](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-futures) | [finance-dataset-intraday-futures](https://www.kaggle.com/datasets/benjaminpo/finance-dataset-intraday-futures) |
 
-Daily datasets hold `1d` `1wk` `1mo` `3mo` (+ `5d` when present); intraday datasets hold `1m`…`90m`. The US keeps the original slugs. `rates` is in the daily dataset only.
+Daily datasets hold `1d` `1wk` `1mo` `3mo` (+ `5d` when present); intraday datasets hold `1m`…`90m`. The US keeps the original slugs. `rates` is daily only.
 
 ```bash
 export KAGGLE_API_TOKEN=...          # from https://www.kaggle.com/settings/api

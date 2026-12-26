@@ -90,6 +90,8 @@ def get_slice(name: str, market: str | None = None) -> DatasetSlice:
     if market is None:
         return base
     found = get_market(market)
+    if key not in found.slices:
+        raise ValueError(f"Market {found.key!r} has no {key} dataset")
     return replace(
         base,
         name=f"{base.name}-{found.key}",

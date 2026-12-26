@@ -13,7 +13,7 @@ from scripts.publish_kaggle import load_metadata
 from scripts.run_intraday_shards import DEFAULT_SHARDS, load_shards, run_shards, shards_for_market
 from src.listings import refresh_listings
 from src.main import main
-from src.markets import MARKETS, get_market
+from src.markets import MARKETS, get_market, markets_for_slice
 from src.profiles import update_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,13 +31,15 @@ def test_every_configured_asset_class_has_exactly_one_market() -> None:
 def test_workflow_matrix_covers_every_market(name: str) -> None:
     path = ROOT / ".github" / "workflows" / f"data_fetch_{name}.yml"
     (job,) = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values()
-    assert sorted(job["strategy"]["matrix"]["market"]) == sorted(MARKETS)
+    assert sorted(job["strategy"]["matrix"]["market"]) == sorted(
+        market.key for market in markets_for_slice(name)
+    )
     assert "--optional" not in str(job)
 
 
 def test_every_shard_runs_in_exactly_one_market() -> None:
     shards = load_shards(DEFAULT_SHARDS)
-    selected = [s["id"] for key in MARKETS for s in shards_for_market(shards, key)]
+    selected = [s["id"] for m in markets_for_slice("intraday") for s in shards_for_market(shards, m.key)]
     assert sorted(selected) == sorted(s["id"] for s in shards)
 
 
@@ -53,8 +55,21 @@ def test_handles() -> None:
     assert get_slice("intraday", "us").handle == "benjaminpo/finance-dataset-intraday"
     assert get_slice("daily", "kr").handle == "benjaminpo/finance-dataset-kr"
     assert get_slice("intraday", "fx").handle == "benjaminpo/finance-dataset-intraday-fx"
-    handles = {get_slice(s, m).handle for s in SLICES for m in MARKETS}
-    assert len(handles) == 2 * len(MARKETS)
+    handles = [get_slice(s, m.key).handle for s in SLICES for m in markets_for_slice(s)]
+    assert len(handles) == len(set(handles)) == 29
+
+
+def test_rates_is_daily_only() -> None:
+    target = get_slice("daily", "rates")
+    assert target.handle == "benjaminpo/finance-dataset-rates"
+    assert target.asset_classes == ("rates",)
+    meta = load_metadata(ROOT / target.metadata, target.handle, "rates")
+    assert "finance-dataset-intraday" not in meta["description"]
+    with pytest.raises(ValueError, match="no intraday dataset"):
+        get_slice("intraday", "rates")
+
+
+def test_unknown_market() -> None:
     with pytest.raises(ValueError, match="Unknown market"):
         get_market("mars")
 
@@ -66,8 +81,10 @@ def test_slice_and_market_must_be_combined() -> None:
             resolve_cli_slice(*args)
 
 
-@pytest.mark.parametrize("market", [None, *MARKETS])
-@pytest.mark.parametrize("name", ["daily", "intraday"])
+@pytest.mark.parametrize(
+    ("name", "market"),
+    [(s, m) for s in SLICES for m in (None, *(x.key for x in markets_for_slice(s)))],
+)
 def test_metadata_is_rendered_within_kaggle_limits(name: str, market: str | None) -> None:
     target = get_slice(name, market)
     meta = load_metadata(ROOT / target.metadata, target.handle, market)
@@ -87,9 +104,9 @@ def test_main_market_limits_fetch_and_listings(tmp_path: Path) -> None:
         patch("src.main.run_pipeline", return_value=summary) as pipeline,
     ):
         args = ["--config", str(config), "--data-dir", str(tmp_path / "data")]
-        assert main([*args, "--market", "indices"]) == 0
-    assert refresh.call_args.kwargs["asset_classes"] == ("indices", "rates")
-    assert pipeline.call_args.kwargs["asset_classes"] == ("indices", "rates")
+        assert main([*args, "--market", "rates"]) == 0
+    assert refresh.call_args.kwargs["asset_classes"] == ("rates",)
+    assert pipeline.call_args.kwargs["asset_classes"] == ("rates",)
 
 
 def test_run_shards_market_runs_only_its_shards(tmp_path: Path) -> None:

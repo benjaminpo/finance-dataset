@@ -40,7 +40,7 @@ from scripts.kaggle_util import (
 )
 from scripts.quality_check import DEFAULT_QUALITY_SAMPLE, check_ohlcv_tree
 from src.fetcher import consolidate_intraday_layout
-from src.markets import MARKETS
+from src.markets import MARKETS, markets_for_slice
 
 DEFAULT_HANDLE = DAILY_HANDLE
 DEFAULT_DATA_DIR = "data"
@@ -63,9 +63,15 @@ def _render_metadata(text: str, market: str | None) -> str:
         values[f"{name}_handle"] = base.handle + (selected[0].suffix if market else "")
         values[f"{name}_markets"] = "\n".join(
             f"- [{item.label}](https://www.kaggle.com/datasets/{base.handle}{item.suffix})"
-            for item in MARKETS.values()
+            for item in markets_for_slice(name)
             if item.key != market
         )
+    handle = values["intraday_handle"]
+    values["intraday_link"] = (
+        f"**Intraday** bars for the same tickers: [{handle}](https://www.kaggle.com/datasets/{handle}).\n\n"
+        if "intraday" in selected[0].slices
+        else ""
+    )
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", value)
     return text

@@ -28,7 +28,7 @@ jobs:
       max-parallel: 4
       matrix:
         # Keys of src/markets.py, slowest first.
-        market: [us, cn, jp, ca, kr, in, au, tw, hk, eu, crypto, fx, indices, futures]
+        market: [us, cn, jp, ca, kr, in, au, tw, hk, eu, crypto, fx, indices, rates, futures]
 
     steps:
       - name: Free disk space
