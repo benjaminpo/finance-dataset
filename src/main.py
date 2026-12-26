@@ -20,6 +20,7 @@ from src.fetcher import (  # noqa: E402
     run_pipeline,
 )
 from src.listings import refresh_listings  # noqa: E402
+from src.markets import MARKETS, get_market  # noqa: E402
 from src.summary import write_fetch_summary  # noqa: E402
 
 
@@ -87,11 +88,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Write fetch counts/failure details as JSON (also writes sibling "
         ".md). Under GitHub Actions, Markdown is appended to the job summary.",
     )
-    parser.add_argument(
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument(
         "--asset-classes",
         nargs="+",
         default=None,
         help="Only fetch these asset classes (default: all in the config)",
+    )
+    scope.add_argument(
+        "--market",
+        choices=list(MARKETS),
+        default=None,
+        help="Only fetch this market's asset classes, and refresh only its listings",
     )
     parser.add_argument(
         "--shard-index",
@@ -117,6 +125,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    market_classes = get_market(args.market).asset_classes if args.market else None
 
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
@@ -129,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if not args.skip_listings_refresh:
-        listing_summary = refresh_listings(args.config)
+        listing_summary = refresh_listings(args.config, asset_classes=market_classes)
         print(
             f"Listings: checked={listing_summary['checked']} "
             f"updated={listing_summary['updated']} "
@@ -150,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         sleep_seconds=args.sleep,
         workers=args.workers,
         skip_existing=args.skip_existing,
-        asset_classes=args.asset_classes,
+        asset_classes=args.asset_classes or market_classes,
         shard_index=args.shard_index,
         shard_count=args.shard_count,
     )

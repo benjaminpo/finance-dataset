@@ -17,6 +17,7 @@ if str(_ROOT) not in sys.path:
 
 from src.fetcher import consolidate_intraday_layout, run_pipeline  # noqa: E402
 from src.listings import refresh_listings  # noqa: E402
+from src.markets import MARKETS, get_market  # noqa: E402
 from src.summary import write_fetch_summary  # noqa: E402
 from scripts.kaggle_util import (  # noqa: E402
     clear_pull_state,
@@ -31,7 +32,10 @@ DEFAULT_INTERVALS = ("1m", "2m", "5m", "15m", "30m", "60m", "90m")
 
 
 def _sync_pull_state_file_counts(
-    data_dir: Path, *, intervals: tuple[str, ...] | list[str] | None
+    data_dir: Path,
+    *,
+    intervals: tuple[str, ...] | list[str] | None,
+    asset_classes: tuple[str, ...] | None = None,
 ) -> None:
     """Rewrite pull-state counts after consolidation (dated → per-ticker)."""
     state = read_pull_state(data_dir)
@@ -46,8 +50,9 @@ def _sync_pull_state_file_counts(
         data_dir,
         handle,
         version,
-        count_data_files(data_dir, intervals=intervals),
+        count_data_files(data_dir, intervals=intervals, asset_classes=asset_classes),
         intervals=intervals,
+        asset_classes=asset_classes,
     )
 
 
@@ -62,6 +67,21 @@ def load_shards(path: Path) -> list[dict[str, Any]]:
         if "asset_classes" not in shard:
             raise ValueError(f"Shard {shard['id']!r} missing asset_classes")
     return shards
+
+
+def shards_for_market(shards: list[dict[str, Any]], market: str) -> list[dict[str, Any]]:
+    """Shards that belong to *market*; a shard may not span two markets."""
+    wanted = set(get_market(market).asset_classes)
+    selected = []
+    for shard in shards:
+        classes = set(shard["asset_classes"])
+        if classes <= wanted:
+            selected.append(shard)
+        elif classes & wanted:
+            raise ValueError(f"Shard {shard['id']!r} mixes {market!r} with other markets")
+    if not selected:
+        raise ValueError(f"No shards for market {market!r}")
+    return selected
 
 
 def merge_summaries(parts: list[dict[str, Any]]) -> dict[str, Any]:
@@ -112,11 +132,16 @@ def run_shards(
     sleep_seconds: float = 0.25,
     skip_existing: bool = False,
     summary_path: Path | None = None,
+    market: str | None = None,
 ) -> dict[str, Any]:
     """Fetch every configured shard into *data_dir* and return merged summary."""
     data_root = data_dir or (_ROOT / "data")
     data_root.mkdir(parents=True, exist_ok=True)
     shards = load_shards(shards_path)
+    market_classes = None
+    if market is not None:
+        shards = shards_for_market(shards, market)
+        market_classes = get_market(market).asset_classes
 
     # Collapse any pulled legacy dated snapshots into cumulative files before
     # fetching so later Kaggle Ready indexing stays one file per ticker.
@@ -128,9 +153,11 @@ def run_shards(
             f"tickers_merged={stats['tickers_consolidated']}",
             flush=True,
         )
-    _sync_pull_state_file_counts(data_root, intervals=intervals)
+    _sync_pull_state_file_counts(
+        data_root, intervals=intervals, asset_classes=market_classes
+    )
 
-    listing_summary = refresh_listings(config_path)
+    listing_summary = refresh_listings(config_path, asset_classes=market_classes)
     print(
         f"Listings: checked={listing_summary['checked']} "
         f"updated={listing_summary['updated']} "
@@ -185,6 +212,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=DEFAULT_SHARDS,
         help=f"Shard plan YAML (default: {DEFAULT_SHARDS.relative_to(_ROOT)})",
+    )
+    parser.add_argument(
+        "--market",
+        choices=list(MARKETS),
+        default=None,
+        help="Only run this market's shards (default: all)",
     )
     parser.add_argument(
         "--config",
@@ -255,6 +288,7 @@ def main(argv: list[str] | None = None) -> int:
             sleep_seconds=args.sleep,
             skip_existing=args.skip_existing,
             summary_path=args.summary_path,
+            market=args.market,
         )
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(exc, file=sys.stderr)

@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,21 +22,25 @@ from scripts.kaggle_util import (
     DAILY_HANDLE,
     INTRADAY_INTERVALS,
     METADATA_NAME,
+    PROFILES_NAME,
     PULL_STATE_NAME,
+    SLICES,
+    asset_class_ignore_patterns,
     clear_pull_state,
     count_data_files,
     count_data_files_by_interval,
     get_dataset_snapshot,
-    get_slice,
     has_kaggle_credentials,
     interval_ignore_patterns,
     is_missing_dataset_error,
     read_pull_state,
+    resolve_cli_slice,
     wait_until_ready,
     write_pull_state,
 )
 from scripts.quality_check import DEFAULT_QUALITY_SAMPLE, check_ohlcv_tree
 from src.fetcher import consolidate_intraday_layout
+from src.markets import MARKETS, markets_for_slice
 
 DEFAULT_HANDLE = DAILY_HANDLE
 DEFAULT_DATA_DIR = "data"
@@ -43,8 +50,40 @@ DEFAULT_READY_POLL_SEC = 60
 BASE_IGNORE_PATTERNS = [".DS_Store", ".gitkeep", "**/__pycache__/", "*.pyc", PULL_STATE_NAME]
 
 
-def load_metadata(path: Path, handle: str) -> dict:
+def _render_metadata(text: str, market: str | None) -> str:
+    """Fill the ``{{…}}`` placeholders in a metadata string for *market*."""
+    selected = [MARKETS[market]] if market else list(MARKETS.values())
+    coverage = {name: text for item in selected for name, text in item.coverage.items()}
+    values = {
+        "label": selected[0].label if market else "Global Markets",
+        "base_class": next(iter(coverage)),
+        "coverage": "\n".join(f"| `{name}/` | {what} |" for name, what in coverage.items()),
+    }
+    for name, base in SLICES.items():
+        values[f"{name}_handle"] = base.handle + (selected[0].suffix if market else "")
+        values[f"{name}_markets"] = "\n".join(
+            f"- [{item.label}](https://www.kaggle.com/datasets/{base.handle}{item.suffix})"
+            for item in markets_for_slice(name)
+            if item.key != market
+        )
+    handle = values["intraday_handle"]
+    values["intraday_link"] = (
+        f"**Intraday** bars for the same tickers: [{handle}](https://www.kaggle.com/datasets/{handle}).\n\n"
+        if "intraday" in selected[0].slices
+        else ""
+    )
+    for name, value in values.items():
+        text = text.replace("{{" + name + "}}", value)
+    return text
+
+
+def load_metadata(path: Path, handle: str, market: str | None = None) -> dict:
     meta = json.loads(path.read_text(encoding="utf-8"))
+    for key in ("title", "subtitle", "description"):
+        if key in meta:
+            meta[key] = _render_metadata(meta[key], market)
+    if market:
+        meta["id"] = handle
     if "id" not in meta:
         meta["id"] = handle
     if "title" not in meta:
@@ -60,16 +99,18 @@ def write_upload_metadata(
     handle: str,
     *,
     intervals: tuple[str, ...] | None = None,
+    asset_classes: tuple[str, ...] | None = None,
+    market: str | None = None,
 ) -> Path:
     """Write dataset-metadata.json into *data_dir* for the Kaggle upload API."""
     if not data_dir.is_dir():
         raise FileNotFoundError(f"Data directory not found: {data_dir}")
-    n_files = count_data_files(data_dir, intervals=intervals)
+    n_files = count_data_files(data_dir, intervals=intervals, asset_classes=asset_classes)
     if n_files == 0:
         raise FileNotFoundError(f"No data files to publish under {data_dir}")
 
     dest = data_dir / METADATA_NAME
-    meta = load_metadata(metadata_path, handle)
+    meta = load_metadata(metadata_path, handle, market)
     dest.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return dest
 
@@ -90,6 +131,7 @@ def _refresh_pull_state_after_consolidate(
     data_dir: Path,
     *,
     intervals: tuple[str, ...] | None,
+    asset_classes: tuple[str, ...] | None = None,
 ) -> None:
     """Rewrite pull-state counts after a dated→consolidated migration."""
     state = read_pull_state(data_dir)
@@ -104,9 +146,68 @@ def _refresh_pull_state_after_consolidate(
         data_dir,
         handle,
         version,
-        count_data_files(data_dir, intervals=intervals),
+        count_data_files(data_dir, intervals=intervals, asset_classes=asset_classes),
         intervals=intervals,
+        asset_classes=asset_classes,
     )
+
+
+def _guard_other_markets(
+    data_dir: Path,
+    asset_classes: tuple[str, ...] | None,
+    *,
+    allow_shrink: bool,
+) -> None:
+    """Refuse to drop markets that the pulled version still holds."""
+    state = read_pull_state(data_dir)
+    if asset_classes is None or not state:
+        return
+    dropped = {
+        name: count
+        for name, count in (state.get("asset_class_counts") or {}).items()
+        if name not in asset_classes and int(count) > 0
+    }
+    if not dropped:
+        return
+    details = ", ".join(f"{name} ({count})" for name, count in sorted(dropped.items()))
+    msg = (
+        f"{state.get('handle')} v{state.get('version')} also holds other markets: {details}. "
+        f"Publishing only {', '.join(asset_classes)} would remove them."
+    )
+    if allow_shrink:
+        print(f"WARNING: {msg} Continuing because --allow-shrink was set.", flush=True)
+        return
+    raise RuntimeError(
+        f"Refusing to publish: {msg} Run scripts/split_kaggle_datasets.py first."
+    )
+
+
+@contextmanager
+def _only_market_profiles(
+    data_dir: Path, asset_classes: tuple[str, ...] | None
+) -> Iterator[bool]:
+    """
+    Cut profiles.csv down to *asset_classes* while uploading, then restore it.
+
+    Yields False when no row is left, so the file should not be uploaded.
+    """
+    path = data_dir / PROFILES_NAME
+    if asset_classes is None or not path.is_file():
+        yield True
+        return
+    original = path.read_bytes()
+    with path.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        fields = list(reader.fieldnames or [])
+        rows = [row for row in reader if row.get("AssetClass") in asset_classes]
+    try:
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.DictWriter(fh, fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        yield bool(rows)
+    finally:
+        path.write_bytes(original)
 
 
 def _guard_no_shrink(
@@ -116,9 +217,12 @@ def _guard_no_shrink(
     allow_shrink: bool,
     required_intervals: tuple[str, ...] = (),
     include_intervals: tuple[str, ...] | None = None,
+    asset_classes: tuple[str, ...] | None = None,
 ) -> None:
     """Refuse to publish a tree missing required or previously pulled intervals."""
-    current_intervals = count_data_files_by_interval(data_dir, intervals=include_intervals)
+    current_intervals = count_data_files_by_interval(
+        data_dir, intervals=include_intervals, asset_classes=asset_classes
+    )
     missing = [interval for interval in required_intervals if current_intervals.get(interval, 0) == 0]
     if missing:
         raise RuntimeError(
@@ -183,12 +287,16 @@ def publish(
     include_intervals: tuple[str, ...] | None = None,
     skip_quality_check: bool = False,
     quality_sample: int = DEFAULT_QUALITY_SAMPLE,
+    asset_classes: tuple[str, ...] | None = None,
+    market: str | None = None,
 ) -> str:
     """
     Upload *data_dir* as a new version of the Kaggle dataset *handle*.
 
     When *include_intervals* is set, only those interval directories are counted
     and uploaded (other known intervals are ignored via kagglehub patterns).
+    *asset_classes* does the same for the top-level directories, and *market*
+    fills in the metadata text.
 
     Before upload, CSVs are checked for an OHLCV header, a usable first bar,
     and (for a sample of files) sorted unique timestamps and High/Low consistency.
@@ -223,18 +331,22 @@ def publish(
         # Sync pull-state counts even when shards already consolidated (removed=0),
         # otherwise the shrink guard still sees the pre-migration file count.
         _refresh_pull_state_after_consolidate(
-            data_path, intervals=include_intervals
+            data_path, intervals=include_intervals, asset_classes=asset_classes
         )
 
-    n_files = count_data_files(data_path, intervals=include_intervals)
+    n_files = count_data_files(
+        data_path, intervals=include_intervals, asset_classes=asset_classes
+    )
     if n_files == 0:
         raise FileNotFoundError(f"No data files to publish under {data_path}")
+    _guard_other_markets(data_path, asset_classes, allow_shrink=allow_shrink)
     _guard_no_shrink(
         data_path,
         n_files,
         allow_shrink=allow_shrink,
         required_intervals=required_intervals,
         include_intervals=include_intervals,
+        asset_classes=asset_classes,
     )
     if skip_quality_check:
         print(
@@ -246,6 +358,7 @@ def publish(
         check_ohlcv_tree(
             data_path,
             intervals=include_intervals,
+            asset_classes=asset_classes,
             sample_size=quality_sample,
             repair_missing_prices=True,
         )
@@ -258,6 +371,8 @@ def publish(
     ignore_patterns = list(BASE_IGNORE_PATTERNS)
     if include_intervals is not None:
         ignore_patterns.extend(interval_ignore_patterns(include_intervals))
+    if asset_classes is not None:
+        ignore_patterns.extend(asset_class_ignore_patterns(data_path, asset_classes))
 
     # Use max_version (not current) so the next upload number skips prior failures
     # ahead of the READY current (e.g. current=11, failed=12/13 → next is 14).
@@ -270,7 +385,12 @@ def publish(
                 print(f"WARNING: could not read current Kaggle version ({exc})", flush=True)
 
     meta_dest = write_upload_metadata(
-        data_path, meta_path, handle, intervals=include_intervals
+        data_path,
+        meta_path,
+        handle,
+        intervals=include_intervals,
+        asset_classes=asset_classes,
+        market=market,
     )
     try:
         if dry_run:
@@ -278,6 +398,8 @@ def publish(
             print(f"[dry-run] Upload root: {data_path.resolve()}")
             if include_intervals is not None:
                 print(f"[dry-run] Intervals: {', '.join(include_intervals)}")
+            if asset_classes is not None:
+                print(f"[dry-run] Asset classes: {', '.join(asset_classes)}")
             print(f"[dry-run] Version notes: {notes}")
             return notes
 
@@ -290,12 +412,15 @@ def publish(
         )
         upload_started = time.monotonic()
         try:
-            kagglehub.dataset_upload(
-                handle,
-                str(data_path),
-                version_notes=notes,
-                ignore_patterns=ignore_patterns,
-            )
+            with _only_market_profiles(data_path, asset_classes) as has_profiles:
+                if not has_profiles:
+                    ignore_patterns.append(PROFILES_NAME)
+                kagglehub.dataset_upload(
+                    handle,
+                    str(data_path),
+                    version_notes=notes,
+                    ignore_patterns=ignore_patterns,
+                )
         except BackendError as exc:
             message = str(exc)
             if "Incompatible Dataset Type" in message:
@@ -341,7 +466,23 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--slice",
         choices=sorted(["daily", "intraday"]),
         default=None,
-        help="Publish daily or intradaily dataset (sets handle/metadata/intervals)",
+        help="Publish daily or intradaily bars (needs --market; sets handle/metadata/intervals)",
+    )
+    parser.add_argument(
+        "--market",
+        choices=list(MARKETS),
+        default=None,
+        help="Market whose dataset to publish (with --slice)",
+    )
+    parser.add_argument(
+        "--write-metadata",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "Only write DIR/dataset-metadata.json for the chosen dataset, for use "
+            "with `kaggle datasets metadata --update -p DIR`; uploads nothing"
+        ),
     )
     parser.add_argument(
         "--handle",
@@ -420,7 +561,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def _resolve_publish_args(args: argparse.Namespace) -> dict:
-    slice_cfg = get_slice(args.slice) if args.slice else None
+    slice_cfg = resolve_cli_slice(args.slice, args.market)
     handle = (
         args.handle
         or (slice_cfg.handle if slice_cfg else None)
@@ -449,6 +590,8 @@ def _resolve_publish_args(args: argparse.Namespace) -> dict:
         "metadata": metadata,
         "include_intervals": include,
         "required_intervals": require,
+        "asset_classes": slice_cfg.asset_classes if slice_cfg else None,
+        "market": slice_cfg.market if slice_cfg else None,
     }
 
 
@@ -456,6 +599,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         resolved = _resolve_publish_args(args)
+        if args.write_metadata is not None:
+            meta = load_metadata(
+                Path(resolved["metadata"]), resolved["handle"], resolved["market"]
+            )
+            args.write_metadata.mkdir(parents=True, exist_ok=True)
+            dest = args.write_metadata / METADATA_NAME
+            dest.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote {dest}")
+            return 0
         publish(
             handle=resolved["handle"],
             data_dir=args.data_dir,
@@ -470,6 +622,8 @@ def main(argv: list[str] | None = None) -> int:
             include_intervals=resolved["include_intervals"],
             skip_quality_check=args.skip_quality_check,
             quality_sample=args.quality_sample,
+            asset_classes=resolved["asset_classes"],
+            market=resolved["market"],
         )
     except (FileNotFoundError, RuntimeError, OSError, TimeoutError, ValueError) as exc:
         print(exc, file=sys.stderr)

@@ -20,15 +20,16 @@ from scripts.kaggle_util import (
     clear_pull_state,
     count_data_files,
     get_dataset_snapshot,
-    get_slice,
     has_kaggle_credentials,
     is_missing_archive_error,
     is_missing_dataset_error,
     newest_archived_version,
+    resolve_cli_slice,
     versioned_dataset_handle,
     wait_until_ready,
     write_pull_state,
 )
+from src.markets import MARKETS
 
 DEFAULT_HANDLE = DAILY_HANDLE
 DEFAULT_DATA_DIR = "data"
@@ -101,6 +102,7 @@ def pull(
     download_retries: int = DEFAULT_DOWNLOAD_RETRIES,
     download_retry_sec: float = DEFAULT_DOWNLOAD_RETRY_SEC,
     intervals: tuple[str, ...] | None = None,
+    asset_classes: tuple[str, ...] | None = None,
 ) -> int:
     """
     Download *handle* into *data_dir*.
@@ -118,8 +120,8 @@ def pull(
     while individual files exist). That case downloads the newest older version
     that still has an archive so the incremental fetch can publish a new version.
 
-    When *intervals* is set, pull-state file counts are restricted to those
-    interval directories (used by --slice daily|intraday).
+    When *intervals* / *asset_classes* are set, pull-state file counts are
+    restricted to those directories (used by --slice and --market).
     """
     dest = Path(data_dir)
     dest.mkdir(parents=True, exist_ok=True)
@@ -191,11 +193,11 @@ def pull(
     # Prefer copying from the cache path so we merge into an existing data/
     # tree instead of requiring an empty output_dir.
     if cache_path.resolve() == dest.resolve():
-        n = count_data_files(dest, intervals=intervals)
+        n = count_data_files(dest, intervals=intervals, asset_classes=asset_classes)
         print(f"Dataset already at {dest} ({n} file(s), v{version})", flush=True)
     else:
         n_merged = _merge_tree(cache_path, dest)
-        n = count_data_files(dest, intervals=intervals)
+        n = count_data_files(dest, intervals=intervals, asset_classes=asset_classes)
         print(
             f"Pulled {n_merged} file(s) into {dest} (v{version}"
             + (f", {n} in slice" if intervals is not None else "")
@@ -210,7 +212,9 @@ def pull(
         except OSError as exc:
             print(f"WARNING: could not remove kagglehub cache ({exc})", flush=True)
 
-    write_pull_state(dest, handle, version, n, intervals=intervals)
+    write_pull_state(
+        dest, handle, version, n, intervals=intervals, asset_classes=asset_classes
+    )
     return n
 
 
@@ -222,7 +226,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--slice",
         choices=sorted(["daily", "intraday"]),
         default=None,
-        help="Pull daily or intradaily dataset (sets handle + interval counts)",
+        help="Pull daily or intradaily bars (needs --market; sets handle + counts)",
+    )
+    parser.add_argument(
+        "--market",
+        choices=list(MARKETS),
+        default=None,
+        help="Market whose dataset to pull (with --slice)",
     )
     parser.add_argument(
         "--handle",
@@ -267,7 +277,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
-        slice_cfg = get_slice(args.slice) if args.slice else None
+        slice_cfg = resolve_cli_slice(args.slice, args.market)
         handle = (
             args.handle
             or (slice_cfg.handle if slice_cfg else None)
@@ -284,6 +294,7 @@ def main(argv: list[str] | None = None) -> int:
             ready_timeout_sec=args.ready_timeout_sec,
             ready_poll_sec=args.ready_poll_sec,
             intervals=intervals,
+            asset_classes=slice_cfg.asset_classes if slice_cfg else None,
         )
     except (RuntimeError, OSError, TimeoutError, ValueError) as exc:
         print(exc, file=sys.stderr)

@@ -9,16 +9,26 @@ on:
 permissions:
   contents: write
 
-# Independent of the daily dataset (separate Kaggle handle / Ready queue).
+# Independent of the daily datasets (separate Kaggle handle / Ready queue).
 concurrency:
   group: finance-dataset-kaggle-intraday
   cancel-in-progress: false
 
 jobs:
   fetch-intraday:
+    # Off until the datasets are split (scripts/split_kaggle_datasets.py).
+    if: vars.KAGGLE_MARKET_SPLIT == 'true'
     runs-on: ubuntu-latest
-    # All shards in one job: one Kaggle pull + one publish (not per shard).
-    timeout-minutes: 480
+    # GitHub-hosted runners stop every job at 6 hours.
+    timeout-minutes: 355
+    strategy:
+      # One market failing must not stop the others.
+      fail-fast: false
+      # Limits how many runners call Yahoo at once.
+      max-parallel: 4
+      matrix:
+        # Keys of src/markets.py that have an intraday dataset, slowest first.
+        market: [us, cn, jp, ca, kr, in, au, tw, hk, eu, crypto, fx, indices, futures]
 
     steps:
       - name: Free disk space
@@ -39,21 +49,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Not --optional: a missing dataset would restart its history from scratch.
       - name: Pull latest intradaily Kaggle dataset
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-        run: python scripts/pull_kaggle.py --slice intraday --optional
+        run: python scripts/pull_kaggle.py --slice intraday --market ${{ matrix.market }}
 
-      - name: Fetch all intradaily shards
+      - name: Fetch intradaily shards
         run: >
           python scripts/run_intraday_shards.py
+          --market ${{ matrix.market }}
           --summary-path artifacts/fetch-summary.json
 
       - name: Upload fetch summary
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fetch-summary-intraday
+          name: fetch-summary-intraday-${{ matrix.market }}
           path: |
             artifacts/fetch-summary.json
             artifacts/fetch-summary.md
@@ -65,7 +77,8 @@ jobs:
         run: >
           python scripts/publish_kaggle.py
           --slice intraday
-          --version-notes "Intraday refresh (1m–90m, full universe)"
+          --market ${{ matrix.market }}
+          --version-notes "Intraday refresh (1m–90m)"
 
       - name: Commit listing updates
         env:

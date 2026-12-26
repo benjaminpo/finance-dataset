@@ -10,6 +10,9 @@
   "keywords": ["finance"],
   "dataset_sources": [
     "benjaminpo/finance-dataset",
+    "benjaminpo/finance-dataset-indices",
+    "benjaminpo/finance-dataset-crypto",
+    "benjaminpo/finance-dataset-fx",
     "benjaminpo/finance-dataset-intraday"
   ],
   "competition_sources": [],

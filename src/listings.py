@@ -545,7 +545,9 @@ def build_russell2000_listing_csv(
     return build_plain_ticker_listing_csv(url=url)
 
 
-def refresh_listings(config_path: Path) -> dict[str, int]:
+def refresh_listings(
+    config_path: Path, *, asset_classes: tuple[str, ...] | list[str] | None = None
+) -> dict[str, int]:
     """
     Refresh listing CSVs declared in config.
 
@@ -566,6 +568,8 @@ def refresh_listings(config_path: Path) -> dict[str, int]:
         plain ticker list; ``url`` required for ``plain_tickers``, optional for
         ``russell2000`` (defaults to IWM holdings)
 
+    *asset_classes* limits the refresh to those listings.
+
     Returns ``{"checked": n, "updated": n, "failed": n}``.
     """
     with config_path.open("r", encoding="utf-8") as fh:
@@ -575,7 +579,9 @@ def refresh_listings(config_path: Path) -> dict[str, int]:
     config_dir = config_path.parent
     summary = {"checked": 0, "updated": 0, "failed": 0}
 
-    for _asset_class, entries in listings.items():
+    for asset_class, entries in listings.items():
+        if asset_classes is not None and asset_class not in asset_classes:
+            continue
         if not entries:
             continue
         for entry in entries:

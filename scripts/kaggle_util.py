@@ -5,8 +5,10 @@ from __future__ import annotations
 import os
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
+
+from src.markets import get_market
 
 METADATA_NAME = "dataset-metadata.json"
 PULL_STATE_NAME = ".kaggle-pull-state.json"
@@ -18,8 +20,8 @@ SKIP_COUNT_NAMES = {".gitkeep", METADATA_NAME, PULL_STATE_NAME, ".DS_Store"}
 READY_STATUS_NAMES = {"READY"}
 FAILED_STATUS_NAMES = {"FAILED", "DELETED"}
 
-# Two Kaggle datasets: daily/weekly cumulative vs intradaily snapshots.
-# Keeps Ready indexing smaller and lets the workflows run in parallel.
+# Base slugs: daily/weekly cumulative vs intradaily bars. Each market in
+# src/markets.py adds its suffix; the US uses the base slugs themselves.
 DAILY_HANDLE = "benjaminpo/finance-dataset"
 INTRADAY_HANDLE = "benjaminpo/finance-dataset-intraday"
 DAILY_METADATA = "config/kaggle/dataset-metadata.json"
@@ -54,6 +56,9 @@ class DatasetSlice:
     metadata: str
     intervals: tuple[str, ...]
     require_intervals: tuple[str, ...]
+    # None = every asset class (a dataset that is not split by market).
+    asset_classes: tuple[str, ...] | None = None
+    market: str | None = None
 
 
 SLICES: dict[str, DatasetSlice] = {
@@ -74,13 +79,49 @@ SLICES: dict[str, DatasetSlice] = {
 }
 
 
-def get_slice(name: str) -> DatasetSlice:
+def get_slice(name: str, market: str | None = None) -> DatasetSlice:
+    """Return the slice *name*, narrowed to one *market* when given."""
     key = name.strip().lower()
     try:
-        return SLICES[key]
+        base = SLICES[key]
     except KeyError as exc:
         known = ", ".join(sorted(SLICES))
         raise ValueError(f"Unknown Kaggle slice {name!r}; expected one of: {known}") from exc
+    if market is None:
+        return base
+    found = get_market(market)
+    if key not in found.slices:
+        raise ValueError(f"Market {found.key!r} has no {key} dataset")
+    return replace(
+        base,
+        name=f"{base.name}-{found.key}",
+        handle=f"{base.handle}{found.suffix}",
+        asset_classes=found.asset_classes,
+        market=found.key,
+    )
+
+
+def resolve_cli_slice(name: str | None, market: str | None) -> DatasetSlice | None:
+    """Resolve ``--slice`` / ``--market``, which are only valid together."""
+    if name is None and market is None:
+        return None
+    if name is None or market is None:
+        # Without a market the slice would mean every asset class, and would
+        # publish all of them to the US dataset.
+        raise ValueError("--slice and --market must be used together")
+    return get_slice(name, market)
+
+
+def asset_class_ignore_patterns(
+    data_dir: Path, asset_classes: tuple[str, ...] | list[str]
+) -> list[str]:
+    """kagglehub ignore_patterns that drop directories outside *asset_classes*."""
+    allowed = set(asset_classes)
+    return [
+        f"{path.name}/*"  # fnmatch's * also matches "/"
+        for path in sorted(data_dir.iterdir())
+        if path.is_dir() and path.name not in allowed
+    ]
 
 
 def interval_ignore_patterns(include_intervals: tuple[str, ...] | list[str]) -> list[str]:
@@ -113,6 +154,7 @@ def iter_data_files(
     data_dir: Path,
     *,
     intervals: tuple[str, ...] | list[str] | None = None,
+    asset_classes: tuple[str, ...] | list[str] | None = None,
 ) -> Iterator[Path]:
     """Yield files that pull/publish treat as dataset payload."""
     if not data_dir.is_dir():
@@ -127,6 +169,11 @@ def iter_data_files(
             parts = path.relative_to(data_dir).parts
             if len(parts) < 3 or parts[1] not in allowed:
                 continue
+        if (
+            asset_classes is not None
+            and path.relative_to(data_dir).parts[0] not in asset_classes
+        ):
+            continue
         yield path
 
 
@@ -134,31 +181,46 @@ def count_data_files(
     data_dir: Path,
     *,
     intervals: tuple[str, ...] | list[str] | None = None,
+    asset_classes: tuple[str, ...] | list[str] | None = None,
 ) -> int:
-    return sum(1 for _ in iter_data_files(data_dir, intervals=intervals))
+    return sum(
+        1 for _ in iter_data_files(data_dir, intervals=intervals, asset_classes=asset_classes)
+    )
+
+
+def _count_by_part(
+    data_dir: Path,
+    part: int,
+    *,
+    intervals: tuple[str, ...] | list[str] | None,
+    asset_classes: tuple[str, ...] | list[str] | None,
+) -> dict[str, int]:
+    """Count ``asset_class/interval/file`` paths by the path component *part*."""
+    counts: dict[str, int] = {}
+    for path in iter_data_files(data_dir, intervals=intervals, asset_classes=asset_classes):
+        parts = path.relative_to(data_dir).parts
+        if len(parts) >= 3:
+            counts[parts[part]] = counts.get(parts[part], 0) + 1
+    return dict(sorted(counts.items()))
 
 
 def count_data_files_by_interval(
     data_dir: Path,
     *,
     intervals: tuple[str, ...] | list[str] | None = None,
+    asset_classes: tuple[str, ...] | list[str] | None = None,
 ) -> dict[str, int]:
-    """Count files in the expected ``asset_class/interval/file`` layout."""
-    counts: dict[str, int] = {}
-    if not data_dir.is_dir():
-        return counts
-    allowed = set(intervals) if intervals is not None else None
-    for path in data_dir.rglob("*"):
-        if not path.is_file() or path.name in SKIP_COUNT_NAMES:
-            continue
-        parts = path.relative_to(data_dir).parts
-        if len(parts) < 3:
-            continue
-        interval = parts[1]
-        if allowed is not None and interval not in allowed:
-            continue
-        counts[interval] = counts.get(interval, 0) + 1
-    return dict(sorted(counts.items()))
+    """Count files per interval in the ``asset_class/interval/file`` layout."""
+    return _count_by_part(data_dir, 1, intervals=intervals, asset_classes=asset_classes)
+
+
+def count_data_files_by_asset_class(
+    data_dir: Path,
+    *,
+    intervals: tuple[str, ...] | list[str] | None = None,
+) -> dict[str, int]:
+    """Count files per asset class in the ``asset_class/interval/file`` layout."""
+    return _count_by_part(data_dir, 0, intervals=intervals, asset_classes=None)
 
 
 def _status_name(value: object) -> str:
@@ -458,6 +520,7 @@ def write_pull_state(
     file_count: int,
     *,
     intervals: tuple[str, ...] | list[str] | None = None,
+    asset_classes: tuple[str, ...] | list[str] | None = None,
 ) -> Path:
     import json
 
@@ -469,6 +532,11 @@ def write_pull_state(
                 "version": version,
                 "file_count": file_count,
                 "interval_counts": count_data_files_by_interval(
+                    data_dir, intervals=intervals, asset_classes=asset_classes
+                ),
+                # Every class on disk, so publish can tell when the pulled
+                # version held markets that this slice would drop.
+                "asset_class_counts": count_data_files_by_asset_class(
                     data_dir, intervals=intervals
                 ),
                 "intervals": list(intervals) if intervals is not None else None,

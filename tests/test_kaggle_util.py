@@ -77,6 +77,7 @@ def test_pull_state_roundtrip(tmp_path: Path) -> None:
         "version": 3,
         "file_count": 42,
         "interval_counts": {},
+        "asset_class_counts": {},
         "intervals": None,
     }
 
