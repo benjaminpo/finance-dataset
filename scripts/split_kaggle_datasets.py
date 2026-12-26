@@ -36,8 +36,9 @@ from scripts.kaggle_util import (
     count_data_files_by_asset_class,
     get_dataset_snapshot,
     get_slice,
-    is_missing_dataset_error,
+    is_transient_dataset_access_error,
     iter_data_files,
+    list_own_datasets,
     wait_until_ready,
 )
 from scripts.publish_kaggle import publish
@@ -88,23 +89,30 @@ def _publish_market(target: DatasetSlice, data_dir: Path, *, dry_run: bool, wait
 
 
 def _already_created(handle: str) -> bool:
-    """True when *handle* has a version that is live or still processing."""
+    """True when *handle*, a dataset we own, has a live or processing version."""
     try:
         snapshot = get_dataset_snapshot(handle)
-    except Exception as exc:  # noqa: BLE001 — a missing dataset is the normal case
-        if is_missing_dataset_error(exc):
-            return False
+    except Exception as exc:  # noqa: BLE001 — Kaggle answers 403 right after a create
+        if is_transient_dataset_access_error(exc):
+            return True
         raise
     return snapshot.max_version > 0 and snapshot.max_version not in snapshot.failed_versions
 
 
 def create(slice_name: str, data_dir: Path, *, dry_run: bool = False) -> None:
     """Upload every non-US market to its own dataset."""
+    owned: set[str] = set()
+    if not dry_run:
+        source = get_slice(slice_name).handle
+        owned = list_own_datasets()
+        if source not in owned:
+            # A wrong or partial list would make existing datasets look missing.
+            raise RuntimeError(f"Kaggle's list of your datasets does not include {source}")
     counts = _pull_source(slice_name, data_dir)
     for target in _targets(slice_name):
         if not any(counts.get(name) for name in target.asset_classes):
             raise RuntimeError(f"The source has no files for {target.name}")
-        if not dry_run and _already_created(target.handle):
+        if target.handle in owned and _already_created(target.handle):
             print(f"\n=== {target.handle} already exists; skipping ===", flush=True)
             continue
         # Kaggle processes the uploads side by side; wait for all of them below.

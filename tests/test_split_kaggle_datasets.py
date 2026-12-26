@@ -38,7 +38,8 @@ class FakeKaggle:
 
     def snapshot(self, handle: str, **_: object) -> DatasetSnapshot:
         if handle not in self.versions:
-            raise RuntimeError("404 not found")
+            # What Kaggle really answers for a dataset that does not exist.
+            raise RuntimeError("403 Client Error. You don't have permission to access resource")
         version = self.versions[handle]
         return DatasetSnapshot(handle, version, "READY", 1, (), (), version)
 
@@ -67,6 +68,7 @@ def kaggle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> FakeKaggle:
     for module in (publish_kaggle, split_kaggle_datasets, pull_kaggle):
         monkeypatch.setattr(module, "get_dataset_snapshot", fake.snapshot)
         monkeypatch.setattr(module, "wait_until_ready", fake.snapshot)
+    monkeypatch.setattr(split_kaggle_datasets, "list_own_datasets", lambda: set(fake.versions))
     for module in (split_kaggle_datasets, pull_kaggle):
         monkeypatch.setattr(module, "_download_dataset", fake.download)
 
@@ -143,6 +145,14 @@ def test_trim_refuses_an_incomplete_copy(
 
 def test_trim_before_create_changes_nothing(tmp_path: Path, kaggle: FakeKaggle) -> None:
     assert _run(tmp_path, "trim") == 1
+    assert kaggle.uploads == []
+
+
+def test_create_stops_when_the_dataset_list_is_wrong(
+    tmp_path: Path, kaggle: FakeKaggle, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(split_kaggle_datasets, "list_own_datasets", set)
+    assert _run(tmp_path, "create") == 1
     assert kaggle.uploads == []
 
 

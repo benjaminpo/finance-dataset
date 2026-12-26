@@ -318,6 +318,34 @@ def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
     )
 
 
+def list_own_datasets() -> set[str]:
+    """
+    Handles of every dataset the authenticated account owns, private included.
+
+    GetDataset answers 403 both for a dataset that does not exist and for one
+    we may not read, so this list is the only reliable existence check.
+    """
+    from kagglehub.clients import build_kaggle_client
+    from kagglehub.exceptions import handle_call
+    from kagglesdk.datasets.types.dataset_api_service import ApiListDatasetsRequest
+    from kagglesdk.datasets.types.dataset_enums import DatasetSelectionGroup
+
+    handles: set[str] = set()
+    with build_kaggle_client() as api_client:
+        page = 1
+        while True:
+            req = ApiListDatasetsRequest()
+            req.group = DatasetSelectionGroup.DATASET_SELECTION_GROUP_MY
+            req.page = page
+            resp = handle_call(lambda: api_client.datasets.dataset_api_client.list_datasets(req))
+            found = {str(item.ref) for item in resp.datasets or []}
+            # Stop on an empty page, or if the API repeats the last one.
+            if found <= handles:
+                return handles
+            handles |= found
+            page += 1
+
+
 def exception_response_text(exc: BaseException) -> str:
     """Best-effort response body for a Kaggle HTTP error."""
     response = getattr(exc, "response", None)
