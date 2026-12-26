@@ -327,3 +327,18 @@ def test_dataset_snapshot_not_ready_when_listed_newer_version_not_failed() -> No
         listed_versions=(59, 61, 62),
     )
     assert snap.is_ready is False
+
+
+def test_list_own_datasets_reads_every_page() -> None:
+    from types import SimpleNamespace
+
+    from scripts.kaggle_util import list_own_datasets
+
+    pages = {1: ["me/a", "me/b"], 2: ["me/c"]}
+    client = MagicMock()
+    client.__enter__.return_value = client
+    client.datasets.dataset_api_client.list_datasets.side_effect = lambda req: SimpleNamespace(
+        datasets=[SimpleNamespace(ref=ref) for ref in pages.get(req.page, [])]
+    )
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        assert list_own_datasets() == {"me/a", "me/b", "me/c"}
