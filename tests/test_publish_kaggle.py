@@ -493,3 +493,47 @@ def test_main_quality_failure(tmp_path: Path) -> None:
         )
         == 1
     )
+
+
+@pytest.mark.parametrize(("slice_name", "interval", "uploaded"), [
+    ("daily", "1d", True),
+    ("intraday", "1m", False),
+])
+def test_publish_profiles_only_with_daily_slice(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    slice_name: str,
+    interval: str,
+    uploaded: bool,
+) -> None:
+    from kagglehub.gcs_upload import filtered_walk
+
+    from scripts.kaggle_util import get_slice
+
+    data = tmp_path / "data"
+    bars = data / "stocks_us" / interval
+    bars.mkdir(parents=True)
+    (bars / "TSLA.csv").write_text(VALID_BAR_CSV, encoding="utf-8")
+    (data / "profiles.csv").write_text("Symbol,Sector\nTSLA,Auto\n", encoding="utf-8")
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
+
+    # Not a bar file: excluded from counts and from the OHLCV check.
+    assert count_data_files(data) == 1
+    with (
+        patch("scripts.publish_kaggle.get_dataset_snapshot", side_effect=RuntimeError("404")),
+        patch("kagglehub.dataset_upload") as upload,
+    ):
+        publish(
+            data_dir=data,
+            metadata=_write_metadata(tmp_path / "meta.json"),
+            include_intervals=get_slice(slice_name).intervals,
+            wait_ready=False,
+        )
+    patterns = upload.call_args.kwargs["ignore_patterns"]
+    files = {
+        name
+        for _, _, names in filtered_walk(base_dir=str(data), ignore_patterns=patterns)
+        for name in names
+    }
+    assert "TSLA.csv" in files
+    assert ("profiles.csv" in files) is uploaded

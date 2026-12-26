@@ -10,6 +10,9 @@ from pathlib import Path
 
 METADATA_NAME = "dataset-metadata.json"
 PULL_STATE_NAME = ".kaggle-pull-state.json"
+# Sector / industry table at the root of the daily dataset. Not a bar file, so it
+# is left out of file counts and the OHLCV check, but pull and upload carry it.
+PROFILES_NAME = "profiles.csv"
 SKIP_COUNT_NAMES = {".gitkeep", METADATA_NAME, PULL_STATE_NAME, ".DS_Store"}
 
 READY_STATUS_NAMES = {"READY"}
@@ -81,9 +84,13 @@ def get_slice(name: str) -> DatasetSlice:
 
 
 def interval_ignore_patterns(include_intervals: tuple[str, ...] | list[str]) -> list[str]:
-    """kagglehub ignore_patterns that drop interval dirs outside *include_intervals*."""
+    """kagglehub ignore_patterns that drop files outside *include_intervals*."""
     include = set(include_intervals)
-    return [f"**/{interval}/**" for interval in KNOWN_INTERVALS if interval not in include]
+    patterns = [f"**/{interval}/**" for interval in KNOWN_INTERVALS if interval not in include]
+    if include.isdisjoint(DAILY_INTERVALS):
+        # profiles.csv belongs to the daily dataset only.
+        patterns.append(PROFILES_NAME)
+    return patterns
 
 
 def has_kaggle_credentials() -> bool:
@@ -113,6 +120,8 @@ def iter_data_files(
     allowed = set(intervals) if intervals is not None else None
     for path in data_dir.rglob("*"):
         if not path.is_file() or path.name in SKIP_COUNT_NAMES:
+            continue
+        if path == data_dir / PROFILES_NAME:
             continue
         if allowed is not None:
             parts = path.relative_to(data_dir).parts
