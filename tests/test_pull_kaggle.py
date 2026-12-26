@@ -257,3 +257,13 @@ def test_main_optional(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     with patch("scripts.kaggle_util.Path.home") as home:
         home.return_value = tmp_path / "nohome"
         assert main(["--data-dir", str(tmp_path / "data"), "--optional"]) == 0
+
+
+def test_merge_tree_carries_profiles(tmp_path: Path) -> None:
+    from scripts.pull_kaggle import _merge_tree
+
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "profiles.csv").write_text("Symbol\nTSLA\n", encoding="utf-8")
+    assert _merge_tree(src, tmp_path / "dest") == 1
+    assert (tmp_path / "dest" / "profiles.csv").is_file()

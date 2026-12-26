@@ -77,7 +77,8 @@ data/
 │   │   └── BTC-USD.csv
 │   └── 1m/
 │       └── BTC-USD.csv
-└── ...
+├── ...
+└── profiles.csv                 # sector and industry per stock ticker
 ```
 
 
@@ -90,6 +91,31 @@ Supported Yahoo intervals: `1m`, `2m`, `5m`, `15m`, `30m`, `60m`, `90m`, `1d`, `
 - **Intraday** (`1m`, `2m`, `5m`, `15m`, `30m`, `60m`, `90m`) — Yahoo only returns a rolling window per request (`1m` ≈ 7 days; other intraday ≈ 60 days). One cumulative CSV per ticker (same path shape as daily). Each refresh merges that window into the existing file and **keeps older bars**, so history grows past the Yahoo window across successive runs. Duplicate timestamps are dropped (last write wins). A migrate step also collapses any legacy dated files (`TICKER_YYYY-MM-DD.csv`) into this layout before publish. File counts stay one CSV per ticker×interval; file size grows with accumulated history.
 
 CSV index column is `Datetime` (UTC, ISO-8601). Columns: Open, High, Low, Close, Adj Close, Volume (plus Dividends / Stock Splits when present).
+
+### Sector and industry (`profiles.csv`)
+
+`data/profiles.csv` has one row per stock ticker, taken from the same data as Yahoo's profile page:
+
+| Symbol | AssetClass | Sector | Industry | UpdatedAt |
+| ------ | ---------- | ------ | -------- | --------- |
+| `TSLA` | `stocks_us` | Consumer Cyclical | Auto Manufacturers | 2026-12-26T00:00:00Z |
+
+Only `stocks_*` classes are included. Sector and industry are blank where Yahoo has none (such as ETFs). `Symbol` is the Yahoo ticker; price file names replace special characters with `_` (`M&M.NS` → `M_M.NS.csv`).
+
+```bash
+python scripts/update_profiles.py                    # one incremental run
+python scripts/update_profiles.py --max-new 30000    # look up every missing ticker at once
+```
+
+| Flag | Default | Description |
+| ---- | ------- | ----------- |
+| `--max-new` | `5000` | Max tickers without a row to look up per run |
+| `--max-refresh` | `1000` | Max existing rows to refresh per run |
+| `--refresh-days` | `30` | Refresh rows older than this many days |
+| `--workers` / `--sleep` | `8` / `0.25` | Parallel requests / pause after each |
+| `--config` / `--data-dir` | `config/tickers.yaml` / `data` | Ticker lists / output root |
+
+Yahoo needs one request per ticker, so the first fill (~27k stocks) takes about six daily runs at the default limit. A failed request keeps the existing row, and the run stops early if Yahoo rate-limits it. Read the file with `pd.read_csv(path, keep_default_na=False)` so a ticker such as `NA` is not parsed as missing.
 
 ## Repository layout
 
@@ -117,12 +143,14 @@ CSV index column is `Datetime` (UTC, ISO-8601). Columns: Open, High, Low, Close,
 │   ├── pull_kaggle.py           # download latest Ready Kaggle version into data/
 │   ├── publish_kaggle.py        # upload data/ as a Kaggle dataset version
 │   ├── run_intraday_shards.py   # run all intradaily shards in one job
+│   ├── update_profiles.py       # sector / industry → data/profiles.csv
 │   └── split_kaggle_datasets.py # one-time daily/intraday split migration
 ├── src/
 │   ├── __init__.py
 │   ├── fetcher.py      # download + CSV merge logic
 │   ├── listings.py     # remote and exchange listing refresh
 │   ├── main.py         # CLI entry point
+│   ├── profiles.py     # sector / industry lookup
 │   └── summary.py      # fetch failure-rate report (CI artifact)
 ├── tests/
 ├── requirements.txt
@@ -211,7 +239,7 @@ Fetch workflows also support `workflow_dispatch`. They use **separate** concurre
 
 Listing commits fast-forward the default branch as `github-actions[bot]`. They are not opened as pull requests. The pull-request ruleset (`default-2`) bypasses that bot (and repository admins). The force-push and branch-deletion ruleset (`default-1`) has no bypass; the fetch jobs only fast-forward, so they are unaffected.
 
-Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --optional](scripts/pull_kaggle.py)` (wait until that slice’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for all intradaily shards in one job) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[publish_kaggle.py --slice …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
+Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --optional](scripts/pull_kaggle.py)` (wait until that slice’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for all intradaily shards in one job) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[update_profiles.py](scripts/update_profiles.py)` (daily only; a failure here does not block the price publish) → `[publish_kaggle.py --slice …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
 
 `--optional` only soft-fails when the dataset does not exist yet (first publish). Auth / permission errors fail the job. Publish records counts per interval at pull time and refuses any reduction within that slice. Before upload it also rejects CSVs that are missing OHLCV columns, have no bars, or fail a row-level OHLC check (every file’s header and first bar, plus a full scan of 200 files spread across the tree — or every file when the tree is smaller). Each workflow requires only its own intervals (`1d`/`1wk`/`1mo`/`3mo` or `1m`…`90m`).
 
@@ -250,6 +278,7 @@ export KAGGLE_API_TOKEN=...          # from https://www.kaggle.com/settings/api
 # Daily
 python scripts/pull_kaggle.py --slice daily --optional
 python src/main.py --intervals 1d 1wk 1mo 3mo
+python scripts/update_profiles.py
 python scripts/publish_kaggle.py --slice daily
 
 # Intraday
