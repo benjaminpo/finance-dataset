@@ -350,6 +350,8 @@ Both phases can be re-run after a failure. Notebooks that read non-US files from
 
 Ready polling waits for the **target** version only: stale failed versions ahead of a READY current do not abort pulls, and publish targets `max_version + 1` so prior failures are skipped.
 
+A Kaggle upload can clear the dataset’s tags, so publish then sets them to the `keywords` in the metadata template and leaves every other setting alone. Change tags in the template, not on Kaggle. If this step fails, the job shows a warning but still succeeds, because the data is already published.
+
 Auth: set `KAGGLE_API_TOKEN`, or legacy `KAGGLE_USERNAME` + `KAGGLE_KEY`, or `~/.kaggle/kaggle.json`.
 
 ### First-time notes

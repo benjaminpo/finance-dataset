@@ -572,3 +572,38 @@ def test_publish_retries_a_rate_limited_upload(
             wait_ready=False,
         )
     assert upload.call_count == 2
+
+
+@pytest.mark.parametrize("failure", [None, RuntimeError("tags\nrefused")])
+def test_publish_sets_tags_after_processing(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    failure: Exception | None,
+) -> None:
+    data = tmp_path / "data"
+    (data / "rates" / "1d").mkdir(parents=True)
+    (data / "rates" / "1d" / "TNX.csv").write_text(VALID_BAR_CSV, encoding="utf-8")
+    meta = _write_metadata(tmp_path / "meta.json")
+    meta.write_text(
+        json.dumps({**json.loads(meta.read_text(encoding="utf-8")), "keywords": ["finance"]}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+
+    calls = MagicMock()
+    calls.tags.return_value = True
+    calls.tags.side_effect = failure
+    with (
+        patch("scripts.publish_kaggle.get_dataset_snapshot", side_effect=RuntimeError("404")),
+        patch("kagglehub.dataset_upload", calls.upload),
+        patch("scripts.publish_kaggle.wait_until_ready", calls.ready),
+        patch("scripts.publish_kaggle.set_dataset_tags", calls.tags),
+    ):
+        publish(handle="benjaminpo/finance-dataset", data_dir=data, metadata=meta)
+
+    assert [call[0] for call in calls.mock_calls] == ["upload", "ready", "tags"]
+    calls.tags.assert_called_once_with("benjaminpo/finance-dataset", ["finance"])
+    warned = "::warning::Could not set the tags of benjaminpo/finance-dataset: tags refused"
+    assert (warned in capsys.readouterr().out) is (failure is not None)
