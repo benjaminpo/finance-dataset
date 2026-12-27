@@ -10,10 +10,8 @@
   ],
   "keywords": [
     "finance",
-    "stocks",
-    "crypto",
-    "time series",
-    "ohlcv"
+    "time series analysis",
+    "investing"
   ],
   "expectedUpdateFrequency": "daily",
   "userSpecifiedSources": "Yahoo Finance via [yfinance](https://github.com/ranaroussi/yfinance). Pipeline and listing sources: [benjaminpo/finance-dataset](https://github.com/benjaminpo/finance-dataset)."
