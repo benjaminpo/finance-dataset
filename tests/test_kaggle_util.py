@@ -421,3 +421,95 @@ def test_get_dataset_snapshot_survives_a_rate_limit(sleeps: list[float]) -> None
         snap = get_dataset_snapshot("o/s")
     assert (snap.current_version, snap.status) == (3, "READY")
     assert sleeps == [30, 30]
+
+
+def _fake_metadata_client(infos: list, errors: list[str] | None = None) -> MagicMock:
+    from kagglesdk.datasets.types.dataset_api_service import (
+        ApiGetDatasetMetadataResponse,
+        ApiUpdateDatasetMetadataResponse,
+    )
+
+    responses = []
+    for info in infos:
+        resp = ApiGetDatasetMetadataResponse()
+        resp.info = info
+        responses.append(resp)
+    updated = ApiUpdateDatasetMetadataResponse()
+    updated.errors = errors or []
+    client = MagicMock()
+    api = client.__enter__.return_value.datasets.dataset_api_client
+    api.get_dataset_metadata.side_effect = responses
+    api.update_dataset_metadata.return_value = updated
+    return client
+
+
+def _dataset_info(tags: list[str]):
+    from kagglesdk.datasets.types.dataset_types import DatasetInfo, SettingsLicense
+
+    cc0 = SettingsLicense()
+    cc0.name = "CC0-1.0"
+    info = DatasetInfo()
+    info.title = "Title"
+    info.subtitle = "Subtitle"
+    info.description = "Description"
+    info.is_private = True
+    info.licenses = [cc0]
+    info.user_specified_sources = "Yahoo Finance"
+    info.keywords = tags
+    return info
+
+
+def test_set_dataset_tags_keeps_other_settings() -> None:
+    from scripts.kaggle_util import set_dataset_tags
+
+    client = _fake_metadata_client([_dataset_info([]), _dataset_info(["investing", "finance"])])
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        assert set_dataset_tags("owner/slug", ["finance", "investing"]) is True
+
+    api = client.__enter__.return_value.datasets.dataset_api_client
+    request = api.update_dataset_metadata.call_args.args[0]
+    assert (request.owner_slug, request.dataset_slug) == ("owner", "slug")
+    sent = request.settings
+    assert sent.keywords == ["finance", "investing"]
+    assert (sent.title, sent.subtitle, sent.description) == ("Title", "Subtitle", "Description")
+    assert sent.is_private is True
+    assert [item.name for item in sent.licenses] == ["CC0-1.0"]
+    assert sent.user_specified_sources == "Yahoo Finance"
+
+
+def test_set_dataset_tags_skips_matching_tags() -> None:
+    from scripts.kaggle_util import set_dataset_tags
+
+    client = _fake_metadata_client([_dataset_info(["investing", "finance"])])
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        assert set_dataset_tags("owner/slug", ["finance", "investing"]) is False
+    api = client.__enter__.return_value.datasets.dataset_api_client
+    api.update_dataset_metadata.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("errors", "message"),
+    [(["bad tag"], "rejected the tags: bad tag"), ([], "Kaggle kept")],
+)
+def test_set_dataset_tags_reports_refused_tags(errors: list[str], message: str) -> None:
+    from scripts.kaggle_util import set_dataset_tags
+
+    client = _fake_metadata_client([_dataset_info([]), _dataset_info(["finance"])], errors)
+    with (
+        patch("kagglehub.clients.build_kaggle_client", return_value=client),
+        pytest.raises(RuntimeError, match=message),
+    ):
+        set_dataset_tags("owner/slug", ["finance", "investing"])
+
+
+def test_set_dataset_tags_needs_the_current_settings() -> None:
+    from scripts.kaggle_util import set_dataset_tags
+
+    client = _fake_metadata_client([None])
+    with (
+        patch("kagglehub.clients.build_kaggle_client", return_value=client),
+        pytest.raises(RuntimeError, match="could not read the settings"),
+    ):
+        set_dataset_tags("owner/slug", ["finance"])
+    api = client.__enter__.return_value.datasets.dataset_api_client
+    api.update_dataset_metadata.assert_not_called()

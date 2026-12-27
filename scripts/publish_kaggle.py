@@ -36,6 +36,7 @@ from scripts.kaggle_util import (
     read_pull_state,
     resolve_cli_slice,
     retry_rate_limit,
+    set_dataset_tags,
     wait_until_ready,
     write_pull_state,
 )
@@ -273,6 +274,26 @@ def _guard_no_shrink(
     raise RuntimeError(msg)
 
 
+def _restore_tags(handle: str, tags: list[str]) -> None:
+    """
+    Set the dataset's tags again after an upload, which can clear them.
+
+    The data is already published by now, so a failure is only a warning:
+    failing the job would mean uploading everything again.
+    """
+    if not tags:
+        return
+    try:
+        changed = set_dataset_tags(handle, tags)
+    except Exception as exc:  # noqa: BLE001 — never fail a finished upload over tags
+        # The ::warning:: form shows up on the GitHub Actions run page.
+        prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: "
+        message = " ".join(str(exc).split())
+        print(f"{prefix}Could not set the tags of {handle}: {message}", flush=True)
+        return
+    print(f"Tags {'set' if changed else 'already set'}: {', '.join(tags)}", flush=True)
+
+
 def publish(
     handle: str = DEFAULT_HANDLE,
     data_dir: str | Path = DEFAULT_DATA_DIR,
@@ -301,6 +322,8 @@ def publish(
 
     Before upload, CSVs are checked for an OHLCV header, a usable first bar,
     and (for a sample of files) sorted unique timestamps and High/Low consistency.
+
+    After it, the dataset's tags are set to the ``keywords`` in *metadata*.
 
     Returns the version notes used for the upload.
     """
@@ -457,6 +480,7 @@ def publish(
             print(f"Kaggle processing finished in {wait_sec:.0f}s", flush=True)
 
         clear_pull_state(data_path)
+        _restore_tags(handle, load_metadata(meta_path, handle, market).get("keywords") or [])
         return notes
     finally:
         meta_dest.unlink(missing_ok=True)

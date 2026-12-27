@@ -381,6 +381,82 @@ def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
     )
 
 
+# Settings Kaggle returns that an update has to send back: it replaces them all,
+# so one left out would be cleared (or, for is_private, make the dataset public).
+_KEPT_SETTINGS = (
+    "title",
+    "subtitle",
+    "description",
+    "is_private",
+    "licenses",
+    "collaborators",
+    "data",
+    "expected_update_frequency",
+    "user_specified_sources",
+)
+
+
+def set_dataset_tags(handle: str, tags: list[str]) -> bool:
+    """
+    Make *tags* the dataset's tags, leaving its other settings as they are.
+
+    Returns False when they were already set. Raises RuntimeError when Kaggle
+    does not accept them.
+    """
+    from kagglehub.clients import build_kaggle_client
+    from kagglehub.exceptions import handle_call
+    from kagglesdk.datasets.types.dataset_api_service import (
+        ApiGetDatasetMetadataRequest,
+        ApiUpdateDatasetMetadataRequest,
+    )
+    from kagglesdk.datasets.types.dataset_types import DatasetSettings
+
+    owner, slug = split_handle(handle)
+    with build_kaggle_client() as api_client:
+        client = api_client.datasets.dataset_api_client
+
+        def read_info():
+            req = ApiGetDatasetMetadataRequest()
+            req.owner_slug = owner
+            req.dataset_slug = slug
+            resp = retry_rate_limit(
+                lambda: handle_call(lambda: client.get_dataset_metadata(req)),
+                f"GetDatasetMetadata {handle}",
+            )
+            if resp.error_message or resp.info is None:
+                raise RuntimeError(
+                    f"could not read the settings of {handle}: {resp.error_message}"
+                )
+            return resp.info
+
+        info = read_info()
+        if set(info.keywords or []) == set(tags):
+            return False
+
+        settings = DatasetSettings()
+        for name in _KEPT_SETTINGS:
+            value = getattr(info, name)
+            if value is not None:
+                setattr(settings, name, value)
+        settings.keywords = list(tags)
+        update = ApiUpdateDatasetMetadataRequest()
+        update.owner_slug = owner
+        update.dataset_slug = slug
+        update.settings = settings
+        result = retry_rate_limit(
+            lambda: handle_call(lambda: client.update_dataset_metadata(update)),
+            f"UpdateDatasetMetadata {handle}",
+        )
+        if result.errors:
+            raise RuntimeError(f"Kaggle rejected the tags: {'; '.join(result.errors)}")
+
+        # Kaggle can drop a tag without reporting an error, so read them back.
+        live = set(read_info().keywords or [])
+        if live != set(tags):
+            raise RuntimeError(f"Kaggle kept {sorted(live)} instead of {sorted(tags)}")
+    return True
+
+
 def list_own_datasets() -> set[str]:
     """
     Handles of every dataset the authenticated account owns, private included.
