@@ -25,6 +25,7 @@ from scripts.kaggle_util import (
     is_missing_dataset_error,
     newest_archived_version,
     resolve_cli_slice,
+    retry_rate_limit,
     versioned_dataset_handle,
     wait_until_ready,
     write_pull_state,
@@ -70,7 +71,12 @@ def _download_dataset(
     download_handle = versioned_dataset_handle(handle, version)
     for attempt in range(1, attempts + 1):
         try:
-            return Path(kagglehub.dataset_download(download_handle, force_download=force))
+            return Path(
+                retry_rate_limit(
+                    lambda: kagglehub.dataset_download(download_handle, force_download=force),
+                    f"download of {handle} v{version}",
+                )
+            )
         except Exception as exc:  # noqa: BLE001 — kagglehub raises various HTTP errors
             last_exc = exc
             # A Ready version with no GCS bundle will never appear via retry.

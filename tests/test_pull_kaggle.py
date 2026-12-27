@@ -267,3 +267,16 @@ def test_merge_tree_carries_profiles(tmp_path: Path) -> None:
     (src / "profiles.csv").write_text("Symbol\nTSLA\n", encoding="utf-8")
     assert _merge_tree(src, tmp_path / "dest") == 1
     assert (tmp_path / "dest" / "profiles.csv").is_file()
+
+
+def test_download_retries_a_rate_limited_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts.pull_kaggle import _download_dataset
+
+    monkeypatch.setattr("scripts.kaggle_util.time.sleep", lambda _sec: None)
+    hub = MagicMock()
+    hub.dataset_download.side_effect = [RuntimeError("429 Client Error"), str(tmp_path)]
+    with patch.dict("sys.modules", {"kagglehub": hub}):
+        assert _download_dataset("o/s", force=True, version=2, retries=1) == tmp_path
+    assert hub.dataset_download.call_count == 2

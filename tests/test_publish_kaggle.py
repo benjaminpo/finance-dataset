@@ -552,3 +552,23 @@ def test_write_metadata_only_writes_the_file(tmp_path: Path) -> None:
 def test_main_requires_market_with_slice(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--slice", "daily", "--dry-run"]) == 1
     assert "--market" in capsys.readouterr().err
+
+
+def test_publish_retries_a_rate_limited_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"
+    (data / "rates" / "1d").mkdir(parents=True)
+    (data / "rates" / "1d" / "TNX.csv").write_text(VALID_BAR_CSV, encoding="utf-8")
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
+    monkeypatch.setattr("scripts.kaggle_util.time.sleep", lambda _sec: None)
+    with patch(
+        "kagglehub.dataset_upload", side_effect=[RuntimeError("429 Client Error"), None]
+    ) as upload:
+        publish(
+            handle="benjaminpo/finance-dataset",
+            data_dir=data,
+            metadata=_write_metadata(tmp_path / "meta.json"),
+            wait_ready=False,
+        )
+    assert upload.call_count == 2

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import random
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import TypeVar
 
 from src.markets import get_market
 
@@ -45,6 +47,14 @@ INTRADAY_REQUIRE_INTERVALS: tuple[str, ...] = INTRADAY_INTERVALS
 # ignore-patterns drop leftover 1h directories instead of re-uploading them.
 RETIRED_INTERVALS: tuple[str, ...] = ("1h",)
 KNOWN_INTERVALS: tuple[str, ...] = DAILY_INTERVALS + INTRADAY_INTERVALS + RETIRED_INTERVALS
+
+# Every job on the account shares Kaggle's request limit, so one can hit it
+# because of the others. Give up only after this long.
+RATE_LIMIT_TIMEOUT_SEC = 1800.0
+RATE_LIMIT_FIRST_WAIT_SEC = 30.0
+RATE_LIMIT_MAX_WAIT_SEC = 300.0
+
+T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -267,6 +277,53 @@ class DatasetSnapshot:
         return all(v in self.failed_versions for v in ahead)
 
 
+def is_rate_limit_error(exc: BaseException) -> bool:
+    """True when Kaggle rejected a request with 429 Too Many Requests."""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is None:
+        status = getattr(exc, "error_code", None)
+    if status is not None:
+        return int(status) == 429
+    text = str(exc).lower()
+    return "429 client error" in text or "too many requests" in text
+
+
+def _retry_after_sec(exc: BaseException) -> float:
+    headers = getattr(getattr(exc, "response", None), "headers", None) or {}
+    try:
+        return max(0.0, float(headers.get("Retry-After", 0)))
+    except (TypeError, ValueError):  # Retry-After may also be a date
+        return 0.0
+
+
+def retry_rate_limit(call: Callable[[], T], what: str) -> T:
+    """
+    Run *call*, waiting and trying again while Kaggle answers 429.
+
+    Kaggle refuses a rate-limited request outright, so repeating it is safe.
+    Any other error is raised at once.
+    """
+    deadline = time.monotonic() + RATE_LIMIT_TIMEOUT_SEC
+    wait = RATE_LIMIT_FIRST_WAIT_SEC
+    while True:
+        try:
+            return call()
+        except Exception as exc:  # noqa: BLE001 — kagglehub raises various HTTP errors
+            if not is_rate_limit_error(exc):
+                raise
+            # Random extra time keeps parallel jobs from retrying together.
+            delay = max(wait, _retry_after_sec(exc)) * random.uniform(1.0, 1.5)
+            if time.monotonic() + delay > deadline:
+                raise
+            print(
+                f"WARNING: Kaggle rate limit reached during {what}. "
+                f"Retrying in {delay:.0f}s...",
+                flush=True,
+            )
+        time.sleep(delay)
+        wait = min(wait * 2, RATE_LIMIT_MAX_WAIT_SEC)
+
+
 def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
     """Fetch current dataset version/status from the Kaggle API."""
     from kagglehub.clients import build_kaggle_client
@@ -281,13 +338,19 @@ def get_dataset_snapshot(handle: str) -> DatasetSnapshot:
         req = ApiGetDatasetRequest()
         req.owner_slug = owner
         req.dataset_slug = slug
-        dataset = handle_call(lambda: api_client.datasets.dataset_api_client.get_dataset(req))
+        dataset = retry_rate_limit(
+            lambda: handle_call(lambda: api_client.datasets.dataset_api_client.get_dataset(req)),
+            f"GetDataset {handle}",
+        )
 
         status_req = ApiGetDatasetStatusRequest()
         status_req.owner_slug = owner
         status_req.dataset_slug = slug
-        status_resp = handle_call(
-            lambda: api_client.datasets.dataset_api_client.get_dataset_status(status_req)
+        status_resp = retry_rate_limit(
+            lambda: handle_call(
+                lambda: api_client.datasets.dataset_api_client.get_dataset_status(status_req)
+            ),
+            f"GetDatasetStatus {handle}",
         )
 
     versions = list(getattr(dataset, "versions", None) or [])
@@ -337,7 +400,12 @@ def list_own_datasets() -> set[str]:
             req = ApiListDatasetsRequest()
             req.group = DatasetSelectionGroup.DATASET_SELECTION_GROUP_MY
             req.page = page
-            resp = handle_call(lambda: api_client.datasets.dataset_api_client.list_datasets(req))
+            resp = retry_rate_limit(
+                lambda: handle_call(
+                    lambda: api_client.datasets.dataset_api_client.list_datasets(req)
+                ),
+                "ListDatasets",
+            )
             found = {str(item.ref) for item in resp.datasets or []}
             # Stop on an empty page, or if the API repeats the last one.
             if found <= handles:
@@ -405,7 +473,10 @@ def version_has_archive(handle: str, version: int) -> bool:
     req.dataset_version_number = version
     try:
         with build_kaggle_client() as api_client:
-            resp = api_client.datasets.dataset_api_client.download_dataset(req)
+            resp = retry_rate_limit(
+                lambda: api_client.datasets.dataset_api_client.download_dataset(req),
+                f"DownloadDataset {handle} v{version}",
+            )
     except requests.HTTPError as exc:
         status = getattr(getattr(exc, "response", None), "status_code", None)
         if status == 404 or is_missing_archive_error(exc):
