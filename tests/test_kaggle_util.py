@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -11,13 +12,16 @@ from scripts.kaggle_util import (
     DatasetSnapshot,
     count_data_files,
     count_data_files_by_interval,
+    get_dataset_snapshot,
     get_slice,
     interval_ignore_patterns,
     is_missing_archive_error,
     is_missing_dataset_error,
+    is_rate_limit_error,
     is_transient_dataset_access_error,
     newest_archived_version,
     read_pull_state,
+    retry_rate_limit,
     split_handle,
     versioned_dataset_handle,
     wait_until_ready,
@@ -330,8 +334,6 @@ def test_dataset_snapshot_not_ready_when_listed_newer_version_not_failed() -> No
 
 
 def test_list_own_datasets_reads_every_page() -> None:
-    from types import SimpleNamespace
-
     from scripts.kaggle_util import list_own_datasets
 
     pages = {1: ["me/a", "me/b"], 2: ["me/c"]}
@@ -342,3 +344,80 @@ def test_list_own_datasets_reads_every_page() -> None:
     )
     with patch("kagglehub.clients.build_kaggle_client", return_value=client):
         assert list_own_datasets() == {"me/a", "me/b", "me/c"}
+
+
+def _http_error(status: int, headers: dict[str, str] | None = None) -> Exception:
+    import requests
+
+    response = SimpleNamespace(status_code=status, headers=headers or {}, text="", url="u")
+    return requests.HTTPError(f"{status} Client Error", response=response)
+
+
+@pytest.fixture
+def sleeps(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Record waits, and let them move the clock, instead of sleeping."""
+    waits: list[float] = []
+    monkeypatch.setattr("scripts.kaggle_util.time.sleep", waits.append)
+    monkeypatch.setattr("scripts.kaggle_util.time.monotonic", lambda: sum(waits))
+    monkeypatch.setattr("scripts.kaggle_util.random.uniform", lambda low, high: low)
+    return waits
+
+
+def test_is_rate_limit_error() -> None:
+    from kagglehub.exceptions import BackendError
+
+    assert is_rate_limit_error(_http_error(429))
+    assert is_rate_limit_error(BackendError("slow down", 429))
+    assert is_rate_limit_error(RuntimeError("429 Client Error: Too Many Requests"))
+    assert not is_rate_limit_error(_http_error(404))
+    assert not is_rate_limit_error(BackendError("Incompatible Dataset Type"))
+    # A 429 inside a name or size is not a rate limit.
+    assert not is_rate_limit_error(RuntimeError("bad file 429.csv"))
+
+
+def test_retry_rate_limit_waits_longer_each_time(sleeps: list[float]) -> None:
+    call = MagicMock(side_effect=[_http_error(429), _http_error(429), "ok"])
+    assert retry_rate_limit(call, "test") == "ok"
+    assert sleeps == [30, 60]
+
+
+def test_retry_rate_limit_honours_retry_after(sleeps: list[float]) -> None:
+    date = "Wed, 21 Oct 2026 07:28:00 GMT"
+    call = MagicMock(
+        side_effect=[
+            _http_error(429, {"Retry-After": "90"}),
+            _http_error(429, {"Retry-After": date}),
+            "ok",
+        ]
+    )
+    assert retry_rate_limit(call, "test") == "ok"
+    assert sleeps == [90, 60]
+
+
+def test_retry_rate_limit_raises_other_errors_at_once(sleeps: list[float]) -> None:
+    call = MagicMock(side_effect=_http_error(500))
+    with pytest.raises(Exception, match="500"):
+        retry_rate_limit(call, "test")
+    assert call.call_count == 1
+    assert sleeps == []
+
+
+def test_retry_rate_limit_gives_up(sleeps: list[float]) -> None:
+    with pytest.raises(Exception, match="429"):
+        retry_rate_limit(MagicMock(side_effect=_http_error(429)), "test")
+    assert 1500 <= sum(sleeps) <= 1800
+
+
+def test_get_dataset_snapshot_survives_a_rate_limit(sleeps: list[float]) -> None:
+    client = MagicMock()
+    client.__enter__.return_value = client
+    api = client.datasets.dataset_api_client
+    api.get_dataset.side_effect = [
+        _http_error(429),
+        SimpleNamespace(versions=[], current_version_number=3, total_bytes=10),
+    ]
+    api.get_dataset_status.side_effect = [_http_error(429), SimpleNamespace(status="READY")]
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        snap = get_dataset_snapshot("o/s")
+    assert (snap.current_version, snap.status) == (3, "READY")
+    assert sleeps == [30, 30]

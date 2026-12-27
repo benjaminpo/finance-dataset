@@ -35,6 +35,7 @@ from scripts.kaggle_util import (
     is_missing_dataset_error,
     read_pull_state,
     resolve_cli_slice,
+    retry_rate_limit,
     wait_until_ready,
     write_pull_state,
 )
@@ -415,11 +416,14 @@ def publish(
             with _only_market_profiles(data_path, asset_classes) as has_profiles:
                 if not has_profiles:
                     ignore_patterns.append(PROFILES_NAME)
-                kagglehub.dataset_upload(
-                    handle,
-                    str(data_path),
-                    version_notes=notes,
-                    ignore_patterns=ignore_patterns,
+                retry_rate_limit(
+                    lambda: kagglehub.dataset_upload(
+                        handle,
+                        str(data_path),
+                        version_notes=notes,
+                        ignore_patterns=ignore_patterns,
+                    ),
+                    f"upload to {handle}",
                 )
         except BackendError as exc:
             message = str(exc)

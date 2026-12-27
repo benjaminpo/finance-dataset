@@ -311,7 +311,7 @@ One-time migration from the two all-market datasets. It keeps all history.
 
 1. Merge this change. The fetch workflows stay off, so nothing publishes during the split.
 2. GitHub → **Actions** → **Split Kaggle Datasets**, for `daily` and for `intraday`: run phase **create** (dry-run first). It uploads each non-US market to its own new dataset and leaves the current one unchanged.
-3. On Kaggle, new datasets start **private** and are titled with their slug. Check them, make them public, and set the title and description:
+3. On Kaggle, new datasets start **private** and are titled with their slug. Check them, then set the title and description. The `kaggle` command below **also makes the dataset public**; to keep it private, first add `"isPrivate": true` to the generated `dataset-metadata.json`:
 
    ```bash
    python scripts/publish_kaggle.py --slice daily --market kr --write-metadata /tmp/kr
