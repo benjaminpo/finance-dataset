@@ -250,12 +250,16 @@ The summary includes success/fail/skip counts, **failure rate** (failed ÷ attem
 
 ### Kaggle demo notebook
 
-`[notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb](notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb)` is a public Kaggle kernel that attaches the US, indices, crypto and FX datasets and shows how to:
+`[notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb](notebooks/kaggle-returns-demo/finance-dataset-usage-demo.ipynb)` is a public Kaggle kernel that attaches **every** daily and intraday dataset (29) and shows how to:
 
 1. Locate the attached dataset roots on Kaggle (including nested `/kaggle/input/datasets/…` mounts) or a local `data/` checkout
-2. Explore asset classes / intervals
-3. Load cumulative daily bars, plot **normalized prices**, and run a **hybrid ARIMA–LSTM** price forecast
-4. Load consolidated intradaily bars and plot a single session
+2. Count the tickers in every market and interval
+3. Compare one series per market: **normalized prices** and weekly return correlation
+4. Scan every ticker's monthly file for its 12-month return, by market and by sector (`profiles.csv`)
+5. Run a **hybrid ARIMA–LSTM** price forecast for each market
+6. Plot the latest intraday session of each market
+
+Markets that are not attached are skipped. `notebooks/quickstart/` holds an identical copy. When adding a market to `src/markets.py`, also add it to the notebook and to `dataset_sources` in `kernel-metadata.json`; `tests/test_notebooks.py` checks all of this.
 
 ```bash
 # Requires Kaggle CLI auth (same token as publish)
