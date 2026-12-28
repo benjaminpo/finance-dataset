@@ -42,7 +42,7 @@ from scripts.kaggle_util import (
 )
 from scripts.quality_check import DEFAULT_QUALITY_SAMPLE, check_ohlcv_tree
 from src.fetcher import consolidate_intraday_layout
-from src.markets import MARKETS, markets_for_slice
+from src.markets import MARKETS
 
 DEFAULT_HANDLE = DAILY_HANDLE
 DEFAULT_DATA_DIR = "data"
@@ -50,6 +50,22 @@ DEFAULT_METADATA = "config/kaggle/dataset-metadata.json"
 DEFAULT_READY_TIMEOUT_SEC = 14400
 DEFAULT_READY_POLL_SEC = 60
 BASE_IGNORE_PATTERNS = [".DS_Store", ".gitkeep", "**/__pycache__/", "*.pyc", PULL_STATE_NAME]
+
+
+def _datasets_table_rows(current: str | None) -> str:
+    """One row per market linking its daily and intraday datasets; *current* is in bold."""
+    rows = []
+    for item in MARKETS.values():
+        cells = [f"**{item.label}**" if item.key == current else item.label]
+        for name in ("daily", "intraday"):
+            if name in item.slices:
+                handle = f"{SLICES[name].handle}{item.suffix}"
+                slug = handle.split("/", 1)[-1]
+                cells.append(f"[{slug}](https://www.kaggle.com/datasets/{handle})")
+            else:
+                cells.append("—")
+        rows.append(f"| {' | '.join(cells)} |")
+    return "\n".join(rows)
 
 
 def _render_metadata(text: str, market: str | None) -> str:
@@ -60,20 +76,8 @@ def _render_metadata(text: str, market: str | None) -> str:
         "label": selected[0].label if market else "Global Markets",
         "base_class": next(iter(coverage)),
         "coverage": "\n".join(f"| `{name}/` | {what} |" for name, what in coverage.items()),
+        "datasets": _datasets_table_rows(market),
     }
-    for name, base in SLICES.items():
-        values[f"{name}_handle"] = base.handle + (selected[0].suffix if market else "")
-        values[f"{name}_markets"] = "\n".join(
-            f"- [{item.label}](https://www.kaggle.com/datasets/{base.handle}{item.suffix})"
-            for item in markets_for_slice(name)
-            if item.key != market
-        )
-    handle = values["intraday_handle"]
-    values["intraday_link"] = (
-        f"**Intraday** bars for the same tickers: [{handle}](https://www.kaggle.com/datasets/{handle}).\n\n"
-        if "intraday" in selected[0].slices
-        else ""
-    )
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", value)
     return text
