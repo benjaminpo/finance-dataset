@@ -574,8 +574,8 @@ def test_publish_retries_a_rate_limited_upload(
     assert upload.call_count == 2
 
 
-@pytest.mark.parametrize("failure", [None, RuntimeError("tags\nrefused")])
-def test_publish_sets_tags_after_processing(
+@pytest.mark.parametrize("failure", [None, RuntimeError("details\nrefused")])
+def test_publish_sets_details_after_processing(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -586,26 +586,31 @@ def test_publish_sets_tags_after_processing(
     (data / "rates" / "1d" / "TNX.csv").write_text(VALID_BAR_CSV, encoding="utf-8")
     meta = _write_metadata(tmp_path / "meta.json")
     meta.write_text(
-        json.dumps({**json.loads(meta.read_text(encoding="utf-8")), "keywords": ["finance"]}),
+        json.dumps({**json.loads(meta.read_text(encoding="utf-8")), "keywords": ["finance"], "description": "About"}),
         encoding="utf-8",
     )
     monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
 
     calls = MagicMock()
-    calls.tags.return_value = True
-    calls.tags.side_effect = failure
+    calls.details.return_value = True
+    calls.details.side_effect = failure
     with (
         patch("scripts.publish_kaggle.get_dataset_snapshot", side_effect=RuntimeError("404")),
         patch("kagglehub.dataset_upload", calls.upload),
         patch("scripts.publish_kaggle.wait_until_ready", calls.ready),
-        patch("scripts.publish_kaggle.set_dataset_tags", calls.tags),
+        patch("scripts.publish_kaggle.set_dataset_details", calls.details),
     ):
         publish(handle="benjaminpo/finance-dataset", data_dir=data, metadata=meta)
 
-    assert [call[0] for call in calls.mock_calls] == ["upload", "ready", "tags"]
-    calls.tags.assert_called_once_with("benjaminpo/finance-dataset", ["finance"])
-    warned = "::warning::Could not set the tags of benjaminpo/finance-dataset: tags refused"
+    assert [call[0] for call in calls.mock_calls] == ["upload", "ready", "details"]
+    calls.details.assert_called_once_with(
+        "benjaminpo/finance-dataset", tags=["finance"], description="About"
+    )
+    warned = (
+        "::warning::Could not set the tags and description of "
+        "benjaminpo/finance-dataset: details refused"
+    )
     assert (warned in capsys.readouterr().out) is (failure is not None)
 
 
@@ -618,3 +623,20 @@ def test_intraday_metadata_notes_only_for_crypto() -> None:
     assert "2017–2022 history" in crypto
     assert "2017–2022 history" not in fx
     assert "{{" not in crypto + fx
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_update_details_uploads_nothing(dry_run: bool) -> None:
+    from scripts.publish_kaggle import main
+
+    argv = ["--slice", "daily", "--market", "kr", "--update-details"]
+    with (
+        patch("kagglehub.dataset_upload") as upload,
+        patch("scripts.publish_kaggle.set_dataset_details", return_value=True) as details,
+    ):
+        assert main(argv + (["--dry-run"] if dry_run else [])) == 0
+    upload.assert_not_called()
+    assert details.call_count == (0 if dry_run else 1)
+    if not dry_run:
+        assert details.call_args.args == ("benjaminpo/finance-dataset-kr",)
+        assert "## All datasets" in details.call_args.kwargs["description"]
