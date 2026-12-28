@@ -396,12 +396,17 @@ _KEPT_SETTINGS = (
 )
 
 
-def set_dataset_tags(handle: str, tags: list[str]) -> bool:
-    """
-    Make *tags* the dataset's tags, leaving its other settings as they are.
+def _same_text(left: str | None, right: str | None) -> bool:
+    """Compare page text, ignoring line-ending style and outer whitespace."""
+    return (left or "").replace("\r\n", "\n").strip() == (right or "").replace("\r\n", "\n").strip()
 
-    Returns False when they were already set. Raises RuntimeError when Kaggle
-    does not accept them.
+
+def set_dataset_details(handle: str, *, tags: list[str], description: str) -> bool:
+    """
+    Set the dataset's tags and description, leaving its other settings as they are.
+
+    An empty value keeps what is on Kaggle. Returns False when nothing had to
+    change. Raises RuntimeError when Kaggle does not accept the new values.
     """
     from kagglehub.clients import build_kaggle_client
     from kagglehub.exceptions import handle_call
@@ -430,7 +435,9 @@ def set_dataset_tags(handle: str, tags: list[str]) -> bool:
             return resp.info
 
         info = read_info()
-        if set(info.keywords or []) == set(tags):
+        new_tags = bool(tags) and set(info.keywords or []) != set(tags)
+        new_description = bool(description) and not _same_text(info.description, description)
+        if not new_tags and not new_description:
             return False
 
         settings = DatasetSettings()
@@ -438,7 +445,9 @@ def set_dataset_tags(handle: str, tags: list[str]) -> bool:
             value = getattr(info, name)
             if value is not None:
                 setattr(settings, name, value)
-        settings.keywords = list(tags)
+        settings.keywords = list(tags or info.keywords or [])
+        if new_description:
+            settings.description = description
         update = ApiUpdateDatasetMetadataRequest()
         update.owner_slug = owner
         update.dataset_slug = slug
@@ -448,12 +457,15 @@ def set_dataset_tags(handle: str, tags: list[str]) -> bool:
             f"UpdateDatasetMetadata {handle}",
         )
         if result.errors:
-            raise RuntimeError(f"Kaggle rejected the tags: {'; '.join(result.errors)}")
+            raise RuntimeError(f"Kaggle rejected the new details: {'; '.join(result.errors)}")
 
         # Kaggle can drop a tag without reporting an error, so read them back.
-        live = set(read_info().keywords or [])
-        if live != set(tags):
+        saved = read_info()
+        live = set(saved.keywords or [])
+        if tags and live != set(tags):
             raise RuntimeError(f"Kaggle kept {sorted(live)} instead of {sorted(tags)}")
+        if description and not _same_text(saved.description, description):
+            raise RuntimeError("Kaggle did not save the new description")
     return True
 
 
