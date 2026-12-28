@@ -77,6 +77,9 @@ def _render_metadata(text: str, market: str | None) -> str:
         "base_class": next(iter(coverage)),
         "coverage": "\n".join(f"| `{name}/` | {what} |" for name, what in coverage.items()),
         "datasets": _datasets_table_rows(market),
+        "intraday_notes": (
+            f"{selected[0].intraday_notes}\n\n" if market and selected[0].intraday_notes else ""
+        ),
     }
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", value)

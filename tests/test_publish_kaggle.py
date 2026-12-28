@@ -614,6 +614,17 @@ def test_publish_sets_details_after_processing(
     assert (warned in capsys.readouterr().out) is (failure is not None)
 
 
+def test_intraday_metadata_notes_only_for_crypto() -> None:
+    path = Path(__file__).resolve().parents[1] / "config/kaggle/dataset-metadata-intraday.json"
+
+    crypto = load_metadata(path, "owner/slug", "crypto")["description"]
+    fx = load_metadata(path, "owner/slug", "fx")["description"]
+
+    assert "2017–2022 history" in crypto
+    assert "2017–2022 history" not in fx
+    assert "{{" not in crypto + fx
+
+
 @pytest.mark.parametrize("dry_run", [False, True])
 def test_update_details_uploads_nothing(dry_run: bool) -> None:
     from scripts.publish_kaggle import main
