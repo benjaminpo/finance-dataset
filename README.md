@@ -103,20 +103,20 @@ CSV index column is `Datetime` (UTC, ISO-8601). Columns: Open, High, Low, Close,
 Only `stocks_*` classes are included, and each daily stock dataset carries the rows for its own market. Sector and industry are blank where Yahoo has none (such as ETFs). `Symbol` is the Yahoo ticker; price file names replace special characters with `_` (`M&M.NS` → `M_M.NS.csv`).
 
 ```bash
-python scripts/update_profiles.py                    # one incremental run
-python scripts/update_profiles.py --max-new 30000    # look up every missing ticker at once
+python scripts/update_profiles.py                # every market
+python scripts/update_profiles.py --market kr    # one market
 ```
 
 | Flag | Default | Description |
 | ---- | ------- | ----------- |
-| `--max-new` | `5000` | Max tickers without a row to look up per run |
-| `--max-refresh` | `1000` | Max existing rows to refresh per run |
-| `--refresh-days` | `30` | Refresh rows older than this many days |
-| `--workers` / `--sleep` | `8` / `0.25` | Parallel requests / pause after each |
+| `--max-new` | `300` | Max tickers without a row to look up one by one per run |
+| `--max-refresh` | `100` | Max existing rows to look up one by one again per run |
+| `--refresh-days` | `30` | Look up rows older than this many days again |
+| `--workers` / `--sleep` | `2` / `0.25` | Parallel single lookups / pause after each request |
 | `--market` | all | Only look up one market's tickers |
 | `--config` / `--data-dir` | `config/tickers.yaml` / `data` | Ticker lists / output root |
 
-Yahoo needs one request per ticker, so a first fill takes several runs. The limits apply per run, and CI runs once per market. A failed request keeps the existing row, and the run stops early if Yahoo rate-limits it. Read the file with `pd.read_csv(path, keep_default_na=False)` so a ticker such as `NA` is not parsed as missing.
+Each run asks Yahoo's screener for the stocks of every industry (about 150–200 requests per market), which covers most tickers. The rest, mainly ETFs, are looked up one by one within the limits above, so they take a few runs to fill in. CI does this once per market, before the price fetch: after thousands of price requests Yahoo answers profile lookups with empty results. A failed request keeps the existing row, the run stops early if Yahoo keeps refusing, and an incomplete run shows a warning on the workflow run. Read the file with `pd.read_csv(path, keep_default_na=False)` so a ticker such as `NA` is not parsed as missing.
 
 ## Repository layout
 
@@ -242,7 +242,7 @@ Fetch workflows also support `workflow_dispatch`. They use **separate** concurre
 
 Listing commits fast-forward the default branch as `github-actions[bot]`. They are not opened as pull requests. The pull-request ruleset (`default-2`) bypasses that bot (and repository admins). The force-push and branch-deletion ruleset (`default-1`) has no bypass; the fetch jobs only fast-forward, so they are unaffected.
 
-Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --market …](scripts/pull_kaggle.py)` (wait until that dataset’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for that market’s intradaily shards) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[update_profiles.py](scripts/update_profiles.py)` (daily only; a failure here does not block the price publish) → `[publish_kaggle.py --slice … --market …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
+Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py --slice … --market …](scripts/pull_kaggle.py)` (wait until that dataset’s latest Kaggle version is **Ready**, then merge it into `data/`, drop the kagglehub cache copy) → `[update_profiles.py](scripts/update_profiles.py)` (daily only; a failure here does not block the price publish) → fetch (`src/main.py` for daily; `[run_intraday_shards.py](scripts/run_intraday_shards.py)` for that market’s intradaily shards) → upload **fetch summary** artifact (JSON + Markdown; also written to the job summary) → `[publish_kaggle.py --slice … --market …](scripts/publish_kaggle.py)` (quality-check that slice’s CSVs, upload them, then wait until the new version is Ready) → `[batch_commit.py](scripts/batch_commit.py)` for listing CSV updates.
 
 CI does not pass `--optional`: it soft-fails when a dataset does not exist yet, which would start that market again without its history. Publish also refuses to run when the pulled version holds other markets, since uploading one market would remove them. Auth / permission errors fail the job. Publish records counts per interval at pull time and refuses any reduction within that slice. Before upload it also rejects CSVs that are missing OHLCV columns, have no bars, or fail a row-level OHLC check (every file’s header and first bar, plus a full scan of 200 files spread across the tree — or every file when the tree is smaller). Each workflow requires only its own intervals (`1d`/`1wk`/`1mo`/`3mo` or `1m`…`90m`).
 

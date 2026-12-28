@@ -145,7 +145,20 @@ def test_update_profiles_only_looks_up_its_market(tmp_path: Path) -> None:
         calls.append(symbol)
         return "S", "I"
 
+    screened: set[tuple[str, ...]] = set()
+
+    def screen(exchanges: list[str], industry: str) -> list[str]:
+        screened.add(tuple(exchanges))
+        return []
+
     update_profiles(
-        config, tmp_path, asset_classes=("stocks_kr",), fetch=fetch, sleep_seconds=0, workers=1
+        config,
+        tmp_path,
+        asset_classes=("stocks_kr",),
+        fetch=fetch,
+        screen=screen,
+        sleep_seconds=0,
+        workers=1,
     )
     assert calls == ["005930.KS"]
+    assert screened == {("KSC",)}

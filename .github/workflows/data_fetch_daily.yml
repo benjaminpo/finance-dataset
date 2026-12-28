@@ -55,6 +55,14 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python scripts/pull_kaggle.py --slice daily --market ${{ matrix.market }}
 
+      # Before the bars: after thousands of price requests Yahoo refuses the
+      # session token that profiles need. This step sends only a few hundred. On
+      # failure the pulled profiles.csv is published unchanged.
+      - name: Update sector and industry profiles
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/update_profiles.py --market ${{ matrix.market }}
+
       - name: Fetch daily, weekly, monthly, and quarterly bars
         run: >
           python src/main.py
@@ -74,13 +82,6 @@ jobs:
             artifacts/fetch-summary.json
             artifacts/fetch-summary.md
           if-no-files-found: warn
-
-      # After the bars, so Yahoo rate limiting here cannot affect prices. On
-      # failure the pulled profiles.csv is published unchanged.
-      - name: Update sector and industry profiles
-        continue-on-error: true
-        timeout-minutes: 60
-        run: python scripts/update_profiles.py --market ${{ matrix.market }}
 
       - name: Quality-check and publish daily OHLCV to Kaggle
         env:
