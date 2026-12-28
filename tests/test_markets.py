@@ -64,7 +64,9 @@ def test_rates_is_daily_only() -> None:
     assert target.handle == "benjaminpo/finance-dataset-rates"
     assert target.asset_classes == ("rates",)
     meta = load_metadata(ROOT / target.metadata, target.handle, "rates")
-    assert "finance-dataset-intraday" not in meta["description"]
+    row = next(r for r in meta["description"].splitlines() if r.startswith("| **US Treasury Yields**"))
+    assert row.endswith("| — |")
+    assert "finance-dataset-intraday-rates" not in meta["description"]
     with pytest.raises(ValueError, match="no intraday dataset"):
         get_slice("intraday", "rates")
 
@@ -92,6 +94,16 @@ def test_metadata_is_rendered_within_kaggle_limits(name: str, market: str | None
     assert meta["id"] == target.handle
     assert 6 <= len(meta["title"]) <= 50
     assert 20 <= len(meta["subtitle"]) <= 80
+
+
+@pytest.mark.parametrize("name", list(SLICES))
+def test_description_table_links_every_dataset(name: str) -> None:
+    target = get_slice(name, "us")
+    description = load_metadata(ROOT / target.metadata, target.handle, "us")["description"]
+    for slice_name in SLICES:
+        for market in markets_for_slice(slice_name):
+            handle = get_slice(slice_name, market.key).handle
+            assert description.count(f"(https://www.kaggle.com/datasets/{handle})") == 1
 
 
 def test_main_market_limits_fetch_and_listings(tmp_path: Path) -> None:
