@@ -28,17 +28,23 @@ class Market:
 
 BASE_MARKET = "us"
 
-_CRYPTO_INTRADAY_NOTES = """## 2017–2022 history (not from Yahoo Finance)
+_CRYPTO_INTRADAY_NOTES = """## Older history (not from Yahoo Finance)
 
-The `1m/` and `60m/` files of BTC-USD, ETH-USD, LTC-USD, XRP-USD and BCH-USD also hold older bars from \
-[crypto-historical-price](https://www.kaggle.com/datasets/benjaminpo/crypto-historical-price):
+The `1m/` and `60m/` files of BTC-USD, ETH-USD, LTC-USD, XRP-USD and BCH-USD also hold older bars from the Bitstamp exchange:
 
-- **Rows:** every bar before 2023 (`1m`: 2017 to 2022-02-04, `60m`: 2018-05-15 to 2022-02-03). All later bars come from Yahoo Finance.
-- **Source:** trades on a single exchange, so prices differ slightly from Yahoo's.
+- **Rows:** `60m` from 2018-05-15 to 2026-07-30, and `1m` from 2017 to 2022-02-04. All later bars come from Yahoo Finance.
+- **Source:** [crypto-historical-price](https://www.kaggle.com/datasets/benjaminpo/crypto-historical-price) up to February 2022, \
+then Bitstamp's public API. These are trades on a single exchange, so prices differ slightly from Yahoo's.
 - **Volume:** that exchange's volume in US dollars. Do not compare it with the volume of later bars.
-- **Gaps:** there are no bars between February 2022 and 2026. `1m` also lacks 2020-11-23 to 2020-12-20 for all five, \
+- **Gaps:** `60m` has none. `1m` has no bars between February 2022 and September 2026. It also lacks 2020-11-23 to 2020-12-20 for all five, \
 January to June 2020 for BTC-USD, and most of the period for BCH-USD.
-- **Corrections:** in `60m`, swapped volume columns were put right, and BCH-USD from 2018-11-19 to 2018-12-06 was rebuilt from `1m` bars."""
+- **Corrections:** in `60m`, swapped volume columns were put right, and BCH-USD from 2018-11-19 to 2018-12-06 was rebuilt from `1m` bars.
+
+## Gaps in 2026
+
+Refreshes failed for part of October and November 2026, and Yahoo no longer serves those bars. Coins stored since before then lack \
+2026-10-14 to 2026-10-17 in `5m`, `15m`, `30m` and `90m`, 2026-10-14 to 2026-11-15 in `2m`, and 2026-09-29 to 2026-10-07 and \
+2026-10-14 to 2026-11-28 in `1m`."""
 
 _MARKETS = (
     Market(
