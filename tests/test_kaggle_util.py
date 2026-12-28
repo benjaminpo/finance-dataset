@@ -459,12 +459,12 @@ def _dataset_info(tags: list[str]):
     return info
 
 
-def test_set_dataset_tags_keeps_other_settings() -> None:
-    from scripts.kaggle_util import set_dataset_tags
+def test_set_dataset_details_keeps_other_settings() -> None:
+    from scripts.kaggle_util import set_dataset_details
 
     client = _fake_metadata_client([_dataset_info([]), _dataset_info(["investing", "finance"])])
     with patch("kagglehub.clients.build_kaggle_client", return_value=client):
-        assert set_dataset_tags("owner/slug", ["finance", "investing"]) is True
+        assert set_dataset_details("owner/slug", tags=["finance", "investing"], description="") is True
 
     api = client.__enter__.return_value.datasets.dataset_api_client
     request = api.update_dataset_metadata.call_args.args[0]
@@ -477,39 +477,70 @@ def test_set_dataset_tags_keeps_other_settings() -> None:
     assert sent.user_specified_sources == "Yahoo Finance"
 
 
-def test_set_dataset_tags_skips_matching_tags() -> None:
-    from scripts.kaggle_util import set_dataset_tags
+def test_set_dataset_details_skips_matching_tags() -> None:
+    from scripts.kaggle_util import set_dataset_details
 
     client = _fake_metadata_client([_dataset_info(["investing", "finance"])])
     with patch("kagglehub.clients.build_kaggle_client", return_value=client):
-        assert set_dataset_tags("owner/slug", ["finance", "investing"]) is False
+        assert set_dataset_details("owner/slug", tags=["finance", "investing"], description="") is False
     api = client.__enter__.return_value.datasets.dataset_api_client
     api.update_dataset_metadata.assert_not_called()
 
 
 @pytest.mark.parametrize(
     ("errors", "message"),
-    [(["bad tag"], "rejected the tags: bad tag"), ([], "Kaggle kept")],
+    [(["bad tag"], "rejected the new details: bad tag"), ([], "Kaggle kept")],
 )
-def test_set_dataset_tags_reports_refused_tags(errors: list[str], message: str) -> None:
-    from scripts.kaggle_util import set_dataset_tags
+def test_set_dataset_details_reports_refused_tags(errors: list[str], message: str) -> None:
+    from scripts.kaggle_util import set_dataset_details
 
     client = _fake_metadata_client([_dataset_info([]), _dataset_info(["finance"])], errors)
     with (
         patch("kagglehub.clients.build_kaggle_client", return_value=client),
         pytest.raises(RuntimeError, match=message),
     ):
-        set_dataset_tags("owner/slug", ["finance", "investing"])
+        set_dataset_details("owner/slug", tags=["finance", "investing"], description="")
 
 
-def test_set_dataset_tags_needs_the_current_settings() -> None:
-    from scripts.kaggle_util import set_dataset_tags
+def test_set_dataset_details_needs_the_current_settings() -> None:
+    from scripts.kaggle_util import set_dataset_details
 
     client = _fake_metadata_client([None])
     with (
         patch("kagglehub.clients.build_kaggle_client", return_value=client),
         pytest.raises(RuntimeError, match="could not read the settings"),
     ):
-        set_dataset_tags("owner/slug", ["finance"])
+        set_dataset_details("owner/slug", tags=["finance"], description="")
     api = client.__enter__.return_value.datasets.dataset_api_client
     api.update_dataset_metadata.assert_not_called()
+
+
+def _info_with_description(text: str):
+    info = _dataset_info(["finance"])
+    info.description = text
+    return info
+
+
+def test_set_dataset_details_updates_only_the_description() -> None:
+    from scripts.kaggle_util import set_dataset_details
+
+    # Kaggle may return the saved text with other line endings.
+    client = _fake_metadata_client([_dataset_info(["finance"]), _info_with_description("New\r\ntext\r\n")])
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        assert set_dataset_details("owner/slug", tags=[], description="New\ntext") is True
+    api = client.__enter__.return_value.datasets.dataset_api_client
+    sent = api.update_dataset_metadata.call_args.args[0].settings
+    assert sent.description == "New\ntext"
+    assert sent.keywords == ["finance"]
+    assert (sent.title, sent.subtitle, sent.is_private) == ("Title", "Subtitle", True)
+
+
+def test_set_dataset_details_reports_an_unsaved_description() -> None:
+    from scripts.kaggle_util import set_dataset_details
+
+    client = _fake_metadata_client([_dataset_info(["finance"]), _dataset_info(["finance"])])
+    with (
+        patch("kagglehub.clients.build_kaggle_client", return_value=client),
+        pytest.raises(RuntimeError, match="did not save the new description"),
+    ):
+        set_dataset_details("owner/slug", tags=["finance"], description="New")

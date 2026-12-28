@@ -36,7 +36,7 @@ from scripts.kaggle_util import (
     read_pull_state,
     resolve_cli_slice,
     retry_rate_limit,
-    set_dataset_tags,
+    set_dataset_details,
     wait_until_ready,
     write_pull_state,
 )
@@ -278,24 +278,35 @@ def _guard_no_shrink(
     raise RuntimeError(msg)
 
 
-def _restore_tags(handle: str, tags: list[str]) -> None:
-    """
-    Set the dataset's tags again after an upload, which can clear them.
+def update_details(handle: str, meta: dict) -> None:
+    """Set the dataset's tags and description on Kaggle to those in *meta*."""
+    changed = set_dataset_details(
+        handle,
+        tags=meta.get("keywords") or [],
+        description=meta.get("description") or "",
+    )
+    state = "updated" if changed else "already up to date"
+    print(f"Tags and description of {handle}: {state}", flush=True)
 
-    The data is already published by now, so a failure is only a warning:
-    failing the job would mean uploading everything again.
+
+def _update_details_after_upload(handle: str, meta: dict) -> None:
     """
-    if not tags:
-        return
+    Update the dataset's page after an upload.
+
+    An upload never sends the description, and can clear the tags. The data is
+    already published by now, so a failure is only a warning: failing the job
+    would mean uploading everything again.
+    """
     try:
-        changed = set_dataset_tags(handle, tags)
-    except Exception as exc:  # noqa: BLE001 — never fail a finished upload over tags
+        update_details(handle, meta)
+    except Exception as exc:  # noqa: BLE001 — never fail a finished upload over page text
         # The ::warning:: form shows up on the GitHub Actions run page.
         prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: "
         message = " ".join(str(exc).split())
-        print(f"{prefix}Could not set the tags of {handle}: {message}", flush=True)
-        return
-    print(f"Tags {'set' if changed else 'already set'}: {', '.join(tags)}", flush=True)
+        print(
+            f"{prefix}Could not set the tags and description of {handle}: {message}",
+            flush=True,
+        )
 
 
 def publish(
@@ -327,7 +338,7 @@ def publish(
     Before upload, CSVs are checked for an OHLCV header, a usable first bar,
     and (for a sample of files) sorted unique timestamps and High/Low consistency.
 
-    After it, the dataset's tags are set to the ``keywords`` in *metadata*.
+    After it, the dataset's tags and description are set from *metadata*.
 
     Returns the version notes used for the upload.
     """
@@ -484,7 +495,7 @@ def publish(
             print(f"Kaggle processing finished in {wait_sec:.0f}s", flush=True)
 
         clear_pull_state(data_path)
-        _restore_tags(handle, load_metadata(meta_path, handle, market).get("keywords") or [])
+        _update_details_after_upload(handle, load_metadata(meta_path, handle, market))
         return notes
     finally:
         meta_dest.unlink(missing_ok=True)
@@ -515,6 +526,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "Only write DIR/dataset-metadata.json for the chosen dataset, for use "
             "with `kaggle datasets metadata --update -p DIR`; uploads nothing"
         ),
+    )
+    parser.add_argument(
+        "--update-details",
+        action="store_true",
+        help="Only set the dataset's tags and description on Kaggle; uploads nothing",
     )
     parser.add_argument(
         "--handle",
@@ -639,6 +655,15 @@ def main(argv: list[str] | None = None) -> int:
             dest = args.write_metadata / METADATA_NAME
             dest.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
             print(f"Wrote {dest}")
+            return 0
+        if args.update_details:
+            meta = load_metadata(
+                Path(resolved["metadata"]), resolved["handle"], resolved["market"]
+            )
+            if args.dry_run:
+                print(f"[dry-run] Would set the tags and description of {resolved['handle']}")
+                return 0
+            update_details(resolved["handle"], meta)
             return 0
         publish(
             handle=resolved["handle"],
