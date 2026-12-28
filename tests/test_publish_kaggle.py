@@ -620,8 +620,8 @@ def test_intraday_metadata_notes_only_for_crypto() -> None:
     crypto = load_metadata(path, "owner/slug", "crypto")["description"]
     fx = load_metadata(path, "owner/slug", "fx")["description"]
 
-    assert "2017–2022 history" in crypto
-    assert "2017–2022 history" not in fx
+    assert "Older history" in crypto
+    assert "Older history" not in fx
     assert "{{" not in crypto + fx
 
 
