@@ -18,6 +18,8 @@ class Market:
     suffix: str
     # Slices that have a dataset for this market.
     slices: tuple[str, ...] = ("daily", "intraday")
+    # Extra Markdown section for the intraday dataset's Kaggle description.
+    intraday_notes: str = ""
 
     @property
     def asset_classes(self) -> tuple[str, ...]:
@@ -25,6 +27,18 @@ class Market:
 
 
 BASE_MARKET = "us"
+
+_CRYPTO_INTRADAY_NOTES = """## 2017–2022 history (not from Yahoo Finance)
+
+The `1m/` and `60m/` files of BTC-USD, ETH-USD, LTC-USD, XRP-USD and BCH-USD also hold older bars from \
+[crypto-historical-price](https://www.kaggle.com/datasets/benjaminpo/crypto-historical-price):
+
+- **Rows:** every bar before 2023 (`1m`: 2017 to 2022-02-04, `60m`: 2018-05-15 to 2022-02-03). All later bars come from Yahoo Finance.
+- **Source:** trades on a single exchange, so prices differ slightly from Yahoo's.
+- **Volume:** that exchange's volume in US dollars. Do not compare it with the volume of later bars.
+- **Gaps:** there are no bars between February 2022 and 2026. `1m` also lacks 2020-11-23 to 2020-12-20 for all five, \
+January to June 2020 for BTC-USD, and most of the period for BCH-USD.
+- **Corrections:** in `60m`, swapped volume columns were put right, and BCH-USD from 2018-11-19 to 2018-12-06 was rebuilt from `1m` bars."""
 
 _MARKETS = (
     Market(
@@ -47,7 +61,13 @@ _MARKETS = (
         "-eu",
     ),
     Market("hk", "Hong Kong Stocks", {"stocks_hk": "Hang Seng Index (`.HK`)"}, "-hk"),
-    Market("crypto", "Crypto", {"crypto": "BTC, ETH, SOL, …"}, "-crypto"),
+    Market(
+        "crypto",
+        "Crypto",
+        {"crypto": "BTC, ETH, SOL, …"},
+        "-crypto",
+        intraday_notes=_CRYPTO_INTRADAY_NOTES,
+    ),
     Market("fx", "FX", {"currencies": "Major FX pairs"}, "-fx"),
     Market("indices", "Global Indices", {"indices": "Major global equity indices"}, "-indices"),
     Market(

@@ -607,3 +607,14 @@ def test_publish_sets_tags_after_processing(
     calls.tags.assert_called_once_with("benjaminpo/finance-dataset", ["finance"])
     warned = "::warning::Could not set the tags of benjaminpo/finance-dataset: tags refused"
     assert (warned in capsys.readouterr().out) is (failure is not None)
+
+
+def test_intraday_metadata_notes_only_for_crypto() -> None:
+    path = Path(__file__).resolve().parents[1] / "config/kaggle/dataset-metadata-intraday.json"
+
+    crypto = load_metadata(path, "owner/slug", "crypto")["description"]
+    fx = load_metadata(path, "owner/slug", "fx")["description"]
+
+    assert "2017–2022 history" in crypto
+    assert "2017–2022 history" not in fx
+    assert "{{" not in crypto + fx
