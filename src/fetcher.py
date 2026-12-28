@@ -7,6 +7,7 @@ import re
 import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, TypedDict
 
@@ -26,6 +27,23 @@ class JobResult(TypedDict):
     interval: str
     message: str
     had_history: bool
+
+
+@dataclass(frozen=True)
+class YahooSource:
+    """Where a ticker's bars come from when its plain name is wrong on Yahoo."""
+
+    symbol: str
+    # Bars that begin earlier belong to another coin.
+    start: Optional[pd.Timestamp] = None
+
+
+# Next to the ticker config; see the comments in the file itself.
+YAHOO_SYMBOLS_NAME = "yahoo_symbols.yaml"
+
+# Stored intraday prices further than this factor from the fresh ones belong to
+# another coin. Real coins do not move this much within Yahoo's window.
+MAX_SAME_COIN_PRICE_RATIO = 3.0
 
 # Columns we persist to CSV (OHLCV + Dividends/Stock Splits when present).
 _UNSAFE_FILENAME_CHARS = re.compile(r"[^A-Za-z0-9._-]")
@@ -244,6 +262,23 @@ def load_tickers(config_path: Path) -> dict[str, list[str]]:
         )
 
     return tickers
+
+
+def load_yahoo_sources(path: Path) -> dict[str, YahooSource]:
+    """Read ``{ticker: YahooSource}`` from *path*; a missing file is empty."""
+    if not path.is_file():
+        return {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    sources: dict[str, YahooSource] = {}
+    for ticker, entry in raw.items():
+        if not isinstance(entry, dict) or not entry or set(entry) - {"yahoo", "start"}:
+            raise ValueError(f"{path}: {ticker} needs 'yahoo' and/or 'start'")
+        start = entry.get("start")
+        sources[str(ticker)] = YahooSource(
+            symbol=str(entry.get("yahoo") or ticker),
+            start=None if start is None else pd.Timestamp(start, tz="UTC"),
+        )
+    return sources
 
 
 def select_tickers(
@@ -627,12 +662,34 @@ def save_daily(df: pd.DataFrame, csv_path: Path) -> int:
     return max(new_rows, 0)
 
 
+def _is_same_coin(stored: pd.DataFrame, fresh: pd.DataFrame) -> bool:
+    """
+    True when *stored* and *fresh* are priced alike.
+
+    Compares the bars both have, or the two closest bars when none overlap.
+    """
+    if stored.empty or fresh.empty:
+        return True
+    old = stored["Close"][stored["Close"] > 0]
+    new = fresh["Close"][fresh["Close"] > 0]
+    ratios = (new / old).dropna()
+    if ratios.empty:
+        if old.empty or new.empty:
+            return False
+        ratio = new.iloc[0] / old.iloc[-1]
+    else:
+        ratio = ratios.median()
+    return 1 / MAX_SAME_COIN_PRICE_RATIO <= ratio <= MAX_SAME_COIN_PRICE_RATIO
+
+
 def save_intraday(
     df: pd.DataFrame,
     data_dir: Path,
     asset_class: str,
     ticker: str,
     interval: str = "1m",
+    *,
+    drop_other_coin: bool = False,
 ) -> int:
     """
     Merge *df* into a cumulative per-ticker intraday CSV.
@@ -643,6 +700,9 @@ def save_intraday(
 
     Also absorbs and deletes any legacy dated day files
     (``TICKER_YYYY-MM-DD.csv``) for the same ticker/interval.
+
+    With *drop_other_coin*, stored bars priced unlike *df* are discarded: they
+    were saved while the Yahoo symbol pointed at another coin.
     Returns the number of rows in the aggregated file.
     """
     if interval not in SNAPSHOT_PERIODS:
@@ -651,14 +711,16 @@ def save_intraday(
     csv_path = _csv_path_intraday(data_dir, asset_class, interval, ticker)
     legacy_paths = _iter_legacy_dated_paths(data_dir, asset_class, interval, ticker)
 
-    frames: list[pd.DataFrame] = []
-    if not df.empty:
-        frames.append(df)
-    frames.append(_read_ohlcv_csv(csv_path))
-    for legacy in legacy_paths:
-        frames.append(_read_ohlcv_csv(legacy))
+    stored = [_read_ohlcv_csv(path) for path in (csv_path, *legacy_paths)]
+    if drop_other_coin and not _is_same_coin(_merge_ohlcv_frames(stored), df):
+        logger.warning(
+            "%s [%s]: stored bars belong to another coin; starting again.",
+            ticker,
+            interval,
+        )
+        stored = []
 
-    combined = _drop_missing_price_rows(_merge_ohlcv_frames(frames))
+    combined = _drop_missing_price_rows(_merge_ohlcv_frames([df, *stored]))
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     if combined.empty:
         csv_path.unlink(missing_ok=True)
@@ -747,6 +809,32 @@ def consolidate_intraday_layout(
     }
 
 
+def _drop_bars_before(df: pd.DataFrame, start: Optional[pd.Timestamp]) -> pd.DataFrame:
+    return df if start is None or df.empty else df[df.index >= start]
+
+
+def _rebuild_cumulative(source: YahooSource, interval: str, csv_path: Path) -> int:
+    """
+    Replace *csv_path* with the full history of *source*; return its row count.
+
+    Merging would keep rows of the coin the ticker used to point at. Raises
+    ``LookupError``, leaving the file alone, when Yahoo has no usable history.
+    """
+    # Not fetch_cumulative_history: its short-period fallback would replace the
+    # whole file with a few bars.
+    df = _drop_bars_before(
+        fetch_history(source.symbol, interval, period="max"), source.start
+    )
+    df = _drop_missing_price_rows(df)
+    if df.empty:
+        raise LookupError(f"No {interval} data returned for {source.symbol}")
+    if interval == "1d" and len(df) < MIN_TRUSTED_DAILY_ROWS:
+        raise LookupError(f"Only {len(df)} 1d row(s) returned for {source.symbol}")
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    _write_ohlcv_csv(df, csv_path)
+    return len(df)
+
+
 def update_ticker_cumulative(
     ticker: str,
     asset_class: str,
@@ -754,8 +842,13 @@ def update_ticker_cumulative(
     data_dir: Path,
     *,
     skip_existing: bool = False,
+    source: Optional[YahooSource] = None,
 ) -> tuple[bool, str]:
-    """Fetch and incrementally update a cumulative (day+) interval for one ticker."""
+    """
+    Fetch and incrementally update a cumulative (day+) interval for one ticker.
+
+    With *source*, the file is rebuilt from that Yahoo symbol instead.
+    """
     if interval not in CUMULATIVE_INTERVALS:
         return False, f"Unsupported cumulative interval '{interval}'"
 
@@ -766,6 +859,12 @@ def update_ticker_cumulative(
         return True, f"skipped (exists) → {csv_path.relative_to(data_dir.parent)}"
 
     try:
+        if source is not None:
+            n = _rebuild_cumulative(source, interval, csv_path)
+            return True, (
+                f"{n} row(s) from {source.symbol} → "
+                f"{csv_path.relative_to(data_dir.parent)}"
+            )
         if last_ts is not None:
             # Start one day before the last bar so the latest candle can be refreshed.
             start = (last_ts - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
@@ -803,8 +902,14 @@ def update_ticker_snapshot(
     data_dir: Path,
     *,
     skip_existing: bool = False,
+    source: Optional[YahooSource] = None,
 ) -> tuple[bool, str]:
-    """Fetch Yahoo's rolling window and merge it into cumulative intraday history."""
+    """
+    Fetch Yahoo's rolling window and merge it into cumulative intraday history.
+
+    With *source*, bars come from that Yahoo symbol, and stored bars of another
+    coin are discarded.
+    """
     period = SNAPSHOT_PERIODS.get(interval)
     if period is None:
         return False, f"Unsupported snapshot interval '{interval}'"
@@ -814,11 +919,20 @@ def update_ticker_snapshot(
         return True, f"skipped (exists) → {csv_path.relative_to(data_dir.parent)}"
 
     try:
-        df = fetch_history(ticker, interval, period=period)
+        df = fetch_history(source.symbol if source else ticker, interval, period=period)
+        if source is not None:
+            df = _drop_bars_before(df, source.start)
         if df.empty:
             return False, f"No {interval} data (illiquid, halted, or unsupported)"
 
-        n = save_intraday(df, data_dir, asset_class, ticker, interval=interval)
+        n = save_intraday(
+            df,
+            data_dir,
+            asset_class,
+            ticker,
+            interval=interval,
+            drop_other_coin=source is not None,
+        )
         return True, f"{n} row(s) → {csv_path.relative_to(data_dir.parent)}"
     except Exception as exc:  # noqa: BLE001
         return False, str(exc)
@@ -926,6 +1040,7 @@ def _run_one_job(
     data_dir: Path,
     sleep_seconds: float,
     skip_existing: bool,
+    source: Optional[YahooSource] = None,
 ) -> JobResult:
     """Execute a single ticker/interval job; return a structured result."""
     label = f"[{done}/{total}] Fetching {ticker} [{interval}]..."
@@ -937,11 +1052,21 @@ def _run_one_job(
 
     if interval in CUMULATIVE_INTERVALS:
         ok, msg = update_ticker_cumulative(
-            ticker, asset_class, interval, data_dir, skip_existing=skip_existing
+            ticker,
+            asset_class,
+            interval,
+            data_dir,
+            skip_existing=skip_existing,
+            source=source,
         )
     elif interval in SNAPSHOT_PERIODS:
         ok, msg = update_ticker_snapshot(
-            ticker, asset_class, interval, data_dir, skip_existing=skip_existing
+            ticker,
+            asset_class,
+            interval,
+            data_dir,
+            skip_existing=skip_existing,
+            source=source,
         )
     else:
         with _print_lock:
@@ -999,8 +1124,12 @@ def run_pipeline(
 
     Identical Yahoo requests (same ticker/interval/window) are cached in-process,
     so a symbol listed under more than one asset class only hits Yahoo once.
+
+    Tickers in ``yahoo_symbols.yaml`` next to *config_path* are downloaded from
+    the Yahoo symbol given there and saved under their own name.
     """
     clear_fetch_cache()
+    sources = load_yahoo_sources(config_path.parent / YAHOO_SYMBOLS_NAME)
     intervals = intervals or list(DEFAULT_INTERVALS)
     tickers_by_class = select_tickers(
         load_tickers(config_path),
@@ -1045,6 +1174,7 @@ def run_pipeline(
                 data_dir=data_dir,
                 sleep_seconds=sleep_seconds,
                 skip_existing=skip_existing,
+                source=sources.get(ticker),
             )
             _record_job_result(summary, result)
     else:
@@ -1060,6 +1190,7 @@ def run_pipeline(
                     data_dir=data_dir,
                     sleep_seconds=sleep_seconds,
                     skip_existing=skip_existing,
+                    source=sources.get(ticker),
                 ): (asset_class, ticker, interval)
                 for idx, (asset_class, ticker, interval) in enumerate(jobs, start=1)
             }

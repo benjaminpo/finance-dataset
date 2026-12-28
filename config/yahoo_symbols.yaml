@@ -1,0 +1,38 @@
+# Tickers whose plain name is dead or a different coin on Yahoo Finance.
+#
+# Shared by tickers.yaml and tickers_intraday.yaml. Those list the ticker (the
+# key here), which also names the CSV; Yahoo is asked for `yahoo` instead.
+#
+#   yahoo: Yahoo symbol to download (default: the ticker itself)
+#   start: drop bars that begin before this date, when Yahoo's series still
+#          held another coin
+#
+# Tickers listed here never mix with rows of another coin already on disk:
+# 1d/5d/1wk/1mo/3mo files are rebuilt from Yahoo's full history on every run,
+# and intraday files are started again when their prices do not match.
+#
+# Checked against Yahoo on 2026-12-28.
+
+APT-USD:                  # Aptos (plain symbol: no data)
+  yahoo: APT21794-USD
+ARB-USD:                  # Arbitrum (plain symbol: ARbit)
+  yahoo: ARB11841-USD
+IMX-USD:                  # Immutable (plain symbol: no data)
+  yahoo: IMX10603-USD
+OP-USD:                   # Optimism; an unrelated token until 2022-10-05
+  start: 2022-10-06
+PEPE-USD:                 # Pepe (plain symbol: no data)
+  yahoo: PEPE24478-USD
+POL-USD:                  # Polygon, formerly MATIC-USD (no data any more)
+  yahoo: POL28321-USD
+STX-USD:                  # Stacks (plain symbol: no data)
+  yahoo: STX4847-USD
+SUI-USD:                  # Sui (plain symbol: no data)
+  yahoo: SUI20947-USD
+TON-USD:                  # Toncoin, which Yahoo renamed Gram (plain symbol: TON Token)
+  # TON11419-USD is the same coin but has no daily history. GRAM-USD was an
+  # unrelated token until 2026-05-07 and Toncoin from 2026-06-12.
+  yahoo: GRAM-USD
+  start: 2026-06-01
+UNI-USD:                  # Uniswap (plain symbol: no data)
+  yahoo: UNI7083-USD

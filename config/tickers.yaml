@@ -152,7 +152,7 @@ futures:
   - NG=F        # Natural Gas
   - HG=F        # Copper
 
-crypto:
+crypto:  # some map to another Yahoo symbol in yahoo_symbols.yaml
   # Large caps
   - BTC-USD
   - ETH-USD
@@ -170,7 +170,7 @@ crypto:
   - BCH-USD
   - LTC-USD
   # L2 / smart contract / DeFi
-  - MATIC-USD
+  - POL-USD       # Polygon, formerly MATIC
   - ATOM-USD
   - NEAR-USD
   - APT-USD

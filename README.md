@@ -59,6 +59,27 @@ Each pipeline run (including the scheduled GitHub Action) refreshes those listin
 
 **Chinese stocks** (`stocks_cn`) are rebuilt each run from Shanghai and Shenzhen via [FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) into `[config/listings/cn-listed-symbols.csv](config/listings/cn-listed-symbols.csv)`, with Yahoo suffixes `.SS` (SSE) and `.SZ` (SZSE).
 
+**Crypto** (`crypto`) names are not unique on Yahoo: a plain symbol can be dead or belong to another coin. [`config/yahoo_symbols.yaml`](config/yahoo_symbols.yaml) maps such a ticker to the right Yahoo symbol. Files keep the plain name, so `APT21794-USD` is saved as `APT-USD.csv`:
+
+| File | Coin | Yahoo symbol | Daily bars from |
+| ---- | ---- | ------------ | --------------- |
+| `APT-USD` | Aptos | `APT21794-USD` | 2022-10-19 |
+| `ARB-USD` | Arbitrum | `ARB11841-USD` | 2023-03-23 |
+| `IMX-USD` | Immutable | `IMX10603-USD` | 2021-11-06 |
+| `OP-USD` | Optimism | `OP-USD` | 2022-10-06 (another token before) |
+| `PEPE-USD` | Pepe | `PEPE24478-USD` | 2023-04-17 |
+| `POL-USD` | Polygon (formerly MATIC) | `POL28321-USD` | 2023-10-30 |
+| `STX-USD` | Stacks | `STX4847-USD` | 2019-10-29 |
+| `SUI-USD` | Sui | `SUI20947-USD` | 2023-05-03 |
+| `TON-USD` | Toncoin (Yahoo: Gram) | `GRAM-USD` | 2026-06-12 (no earlier daily history on Yahoo) |
+| `UNI-USD` | Uniswap | `UNI7083-USD` | 2020-09-18 |
+
+Rows of two coins are never mixed. For these tickers, each run rebuilds the `1d`/`5d`/`1wk`/`1mo`/`3mo` file from Yahoo's full history instead of merging into it. Intraday history cannot be downloaded again, so stored bars are kept unless their prices are more than 3× away from the new ones; then the file starts again. If Yahoo returns nothing, the existing file stays as it is.
+
+`MATIC-USD` is no longer fetched, because Yahoo dropped it. The published `1d` and `1wk` files stay as an archive of Polygon from 2019-04-28 to 2025-03-24. `MKR-USD` is still the old Maker token, which trades little since Maker became Sky (`SKY33038-USD`, not included).
+
+Before adding a coin, check its name, first date and price on Yahoo.
+
 ## Storage layout
 
 ```
@@ -129,6 +150,7 @@ Each run asks Yahoo's screener for the stocks of every industry (about 150–200
 ├── config/
 │   ├── tickers.yaml            # full universe (daily/weekly)
 │   ├── tickers_intraday.yaml   # full listings (intraday CI)
+│   ├── yahoo_symbols.yaml      # tickers whose Yahoo symbol differs
 │   ├── intraday_shards.yaml    # shard plan per market for intradaily CI
 │   └── kaggle/
 │       ├── dataset-metadata.json           # template: daily/weekly Kaggle datasets
