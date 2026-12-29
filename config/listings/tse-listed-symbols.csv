@@ -578,7 +578,7 @@ Symbol,Name,Industry
 2982.T,A.D.Works Group Co Ltd,"부동산 임대, 개발 및 운영"
 2983.T,Arr Planner Co Ltd,주택 건설
 2984.T,Yamaichi Real Estate Co Ltd,"부동산 임대, 개발 및 운영"
-2985.T,First Stage Corp,부동산 서비스
+2985.T,First Stage Corporation,부동산 서비스
 2986.T,LA Holdings Co Ltd,"부동산 임대, 개발 및 운영"
 2989.T,Tokaido REIT Inc,상업용 REITs
 298A.T,GVA TECH Inc,IT 서비스 및 컨설팅
@@ -751,7 +751,6 @@ Symbol,Name,Industry
 3267.T,Phil Company Inc,건설 및 엔지니어링
 3269.T,Advance Residence Investment Corporation,주거용 REITs
 326A.T,Aero Lab International Inc,항공우주 및 방위
-3276.T,Japan Property Management Center Co. Ltd.,"부동산 임대, 개발 및 운영"
 3277.T,Sansei Landic Co Ltd,"부동산 임대, 개발 및 운영"
 3279.T,Activia Properties Inc.,상업용 REITs
 3280.T,STrust Co Ltd,"부동산 임대, 개발 및 운영"
@@ -1890,7 +1889,7 @@ Symbol,Name,Industry
 5444.T,YAMATO KOGYO CO.  LTD.,철 및 강철
 5445.T,Tokyo Tekko Co Ltd,철 및 강철
 5446.T,Hokuetsu Metal Co Ltd,철 및 강철
-5449.T,Osaka Steel Co Ltd,철 및 강철
+5449.T,OSAKA STEEL CO.  LTD.,철 및 강철
 544A.T,GMS Group Co Ltd,산업용 기계 및 장비
 5451.T,Yodoko Ltd,철 및 강철
 5458.T,Takasago Tekko KK,철 및 강철
@@ -2213,7 +2212,7 @@ Symbol,Name,Industry
 6186.T,Ichikura Co Ltd,의류 및 액세서리 소매
 6189.T,Global Kids Company Corp,개인 서비스
 618A.T,KOMPEITO Inc.,백화점
-6190.T,PhoenixBio Co Ltd,생명 공학 및 의학 연구
+6190.T,PhoenixBio Co.  Ltd.,생명 공학 및 의학 연구
 6191.T,AirTrip Corp,여가 및 오락시설
 6193.T,Virtualex Holdings Inc,IT 서비스 및 컨설팅
 6194.T,Atrae Inc,온라인 서비스
@@ -2780,7 +2779,7 @@ Symbol,Name,Industry
 7137.T,Grantomato Co Ltd,식품 소매 및 유통
 7138.T,Torico Co Ltd,온라인 서비스
 7139.T,Tokyo Koatsu Co Ltd,상품 화학
-713A.T,MAC OFFICE Inc.,건설 및 엔지니어링
+713A.T,MAC OFFICE Inc.,경영 지원 서비스
 7140.T,Petgo Corp,기타 전문 소매
 7148.T,Financial Partners Group Co. Ltd.,투자 관리 및 펀드 운영
 7150.T,THE SHIMANE BANK  LTD.,은행
