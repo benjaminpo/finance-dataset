@@ -19,6 +19,7 @@ from scripts.kaggle_util import (
     is_missing_dataset_error,
     is_rate_limit_error,
     is_transient_dataset_access_error,
+    list_dataset_files,
     newest_archived_version,
     read_pull_state,
     retry_rate_limit,
@@ -104,6 +105,32 @@ def test_versioned_dataset_handle() -> None:
     assert versioned_dataset_handle("owner/slug", None) == "owner/slug"
     assert versioned_dataset_handle("owner/slug", 77) == "owner/slug/versions/77"
     assert versioned_dataset_handle("owner/slug/versions/9", 8) == "owner/slug/versions/8"
+
+
+def _list_files(pages: list, max_files: int):
+    client = MagicMock()
+    client.__enter__.return_value = client
+    client.datasets.dataset_api_client.list_dataset_files.side_effect = pages
+    with patch("kagglehub.clients.build_kaggle_client", return_value=client):
+        return list_dataset_files("owner/slug", 5, max_files=max_files)
+
+
+def _page(names: list[str], token: str = "", error: str = "") -> MagicMock:
+    files = [MagicMock(total_bytes=7) for _ in names]
+    for item, name in zip(files, names):
+        item.name = name
+    return MagicMock(files=files, next_page_token=token, error_message=error)
+
+
+def test_list_dataset_files_reads_every_page_up_to_the_limit() -> None:
+    pages = [_page(["a.csv", "b.csv"], token="next"), _page(["c.csv"])]
+    assert _list_files(pages, 3) == {"a.csv": 7, "b.csv": 7, "c.csv": 7}
+    assert _list_files(pages, 2) is None
+
+
+def test_list_dataset_files_raises_on_api_error() -> None:
+    with pytest.raises(RuntimeError, match="nope"):
+        _list_files([_page([], error="nope")], 3)
 
 
 def test_newest_archived_version_skips_missing_bundle() -> None:
