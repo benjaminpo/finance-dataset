@@ -531,8 +531,8 @@ def is_missing_archive_error(exc: BaseException) -> bool:
     True when a Ready version has files but no zip bundle.
 
     Kaggle's DownloadDataset call then returns 404 ``No gcs url found``.
-    Retrying the same version does not create the bundle; an older version
-    that still has an archive.zip can be downloaded instead.
+    Retrying the same version does not create the bundle, but its files can
+    still be downloaded one by one.
     """
     text = f"{exc}\n{exception_response_text(exc)}".lower()
     return "no gcs url found" in text
@@ -578,6 +578,34 @@ def version_has_archive(handle: str, version: int) -> bool:
     if callable(close):
         close()
     return True
+
+
+def list_dataset_files(handle: str, version: int, *, max_files: int) -> dict[str, int] | None:
+    """Return {file path: size in bytes} for *version*, or None above *max_files*."""
+    from kagglehub.clients import build_kaggle_client
+    from kagglehub.exceptions import handle_call
+    from kagglesdk.datasets.types.dataset_api_service import ApiListDatasetFilesRequest
+
+    req = ApiListDatasetFilesRequest()
+    req.owner_slug, req.dataset_slug = split_handle(handle)
+    req.dataset_version_number = version
+    req.page_size = 200
+    files: dict[str, int] = {}
+    with build_kaggle_client() as api_client:
+        client = api_client.datasets.dataset_api_client
+        while True:
+            page = retry_rate_limit(
+                lambda: handle_call(lambda: client.list_dataset_files(req)),
+                f"ListDatasetFiles {handle} v{version}",
+            )
+            if page.error_message:
+                raise RuntimeError(f"Could not list {handle} v{version}: {page.error_message}")
+            files.update({item.name: int(item.total_bytes) for item in page.files or []})
+            if len(files) > max_files:
+                return None
+            if not page.next_page_token:
+                return files
+            req.page_token = page.next_page_token
 
 
 def newest_archived_version(

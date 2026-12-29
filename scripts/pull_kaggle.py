@@ -8,7 +8,8 @@ import os
 import shutil
 import sys
 import time
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path, PurePosixPath
 
 _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
@@ -23,6 +24,7 @@ from scripts.kaggle_util import (
     has_kaggle_credentials,
     is_missing_archive_error,
     is_missing_dataset_error,
+    list_dataset_files,
     newest_archived_version,
     resolve_cli_slice,
     retry_rate_limit,
@@ -39,6 +41,10 @@ DEFAULT_READY_POLL_SEC = 60
 # Kaggle can mark a version READY before the downloadable archive is served.
 DEFAULT_DOWNLOAD_RETRIES = 8
 DEFAULT_DOWNLOAD_RETRY_SEC = 30.0
+# Without an archive, each file costs a request. Above this many files, Kaggle's
+# request limit makes that impractical.
+MAX_SINGLE_FILE_DOWNLOADS = 3000
+SINGLE_FILE_WORKERS = 4
 
 
 def _merge_tree(src: Path, dest: Path) -> int:
@@ -96,6 +102,67 @@ def _download_dataset(
     raise last_exc
 
 
+def _download_files(handle: str, version: int, files: dict[str, int]) -> Path:
+    """Download *files* (path -> size) one by one; return the folder holding them."""
+    import kagglehub
+
+    download_handle = versioned_dataset_handle(handle, version)
+
+    def one(item: tuple[str, int]) -> Path:
+        name, size = item
+        # A version's files never change, so a cached copy is safe to reuse.
+        path = Path(
+            retry_rate_limit(
+                lambda: kagglehub.dataset_download(download_handle, path=name),
+                f"download of {name} from {handle} v{version}",
+            )
+        )
+        actual = path.stat().st_size
+        if actual != size:
+            raise RuntimeError(
+                f"{name} from {handle} v{version} has {actual} bytes instead of {size}"
+            )
+        return path.parents[len(PurePosixPath(name).parts) - 1]
+
+    with ThreadPoolExecutor(SINGLE_FILE_WORKERS) as pool:
+        (root,) = set(pool.map(one, files.items()))
+    return root
+
+
+def _download_without_archive(
+    handle: str, version: int, retry_sec: float
+) -> tuple[Path, int] | None:
+    """
+    Get the files of a version that has no archive; return (folder, version).
+
+    An older version is used only when there are too many files to download one
+    by one, since publishing on top of it drops what the newer ones added.
+    """
+    print(
+        f"WARNING: {handle} v{version} has no downloadable archive (Kaggle: No gcs url found).",
+        flush=True,
+    )
+    files = list_dataset_files(handle, version, max_files=MAX_SINGLE_FILE_DOWNLOADS)
+    if files:
+        print(f"Downloading its {len(files)} file(s) one by one...", flush=True)
+        return _download_files(handle, version, files), version
+    if files is not None:
+        raise RuntimeError(f"Kaggle lists no files for {handle} v{version}")
+
+    archived = newest_archived_version(handle, version)
+    if archived is None:
+        return None
+    print(
+        f"WARNING: too many files to download one by one. Using v{archived} instead, "
+        "so data added after it is missing from this refresh.",
+        flush=True,
+    )
+    path = _download_dataset(
+        handle, force=True, version=archived, retries=1, retry_sec=retry_sec
+    )
+    return path, archived
+
+
 def pull(
     handle: str = DEFAULT_HANDLE,
     data_dir: str | Path = DEFAULT_DATA_DIR,
@@ -123,8 +190,8 @@ def pull(
     left CI with only the refreshed slice and no intradaily history.
 
     A Ready version can still have no zip bundle (Kaggle 404 ``No gcs url found``
-    while individual files exist). That case downloads the newest older version
-    that still has an archive so the incremental fetch can publish a new version.
+    while individual files exist). Its files are then downloaded one by one. Only
+    above MAX_SINGLE_FILE_DOWNLOADS is an older version with an archive used.
 
     When *intervals* / *asset_classes* are set, pull-state file counts are
     restricted to those directories (used by --slice and --market).
@@ -176,26 +243,13 @@ def pull(
             retries=download_retries,
             retry_sec=download_retry_sec,
         )
-    except Exception as exc:  # noqa: BLE001 — fall back only for a missing zip bundle
+    except Exception as exc:  # noqa: BLE001 — only a missing zip bundle has a fallback
         if not is_missing_archive_error(exc):
             raise
-        archived = newest_archived_version(handle, version)
-        if archived is None:
+        fallback = _download_without_archive(handle, version, download_retry_sec)
+        if fallback is None:
             raise
-        print(
-            f"WARNING: {handle} v{version} has no downloadable archive "
-            "(Kaggle: No gcs url found). "
-            f"Using v{archived} instead so the refresh can continue.",
-            flush=True,
-        )
-        cache_path = _download_dataset(
-            handle,
-            force=force,
-            version=archived,
-            retries=1,
-            retry_sec=download_retry_sec,
-        )
-        version = archived
+        cache_path, version = fallback
     # Prefer copying from the cache path so we merge into an existing data/
     # tree instead of requiring an empty output_dir.
     if cache_path.resolve() == dest.resolve():

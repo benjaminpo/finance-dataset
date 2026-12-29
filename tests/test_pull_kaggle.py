@@ -155,10 +155,73 @@ def test_pull_optional_does_not_swallow_download_404(
     assert mock_hub.dataset_download.call_count == 3
 
 
-def test_pull_falls_back_when_current_archive_missing(
+def _pull_without_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sizes: dict) -> int:
+    """Pull v5, which has no archive; Kaggle lists *sizes* and serves "new"."""
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
+    root = tmp_path / "cache" / "versions" / "5"
+
+    def download(handle: str, path: str | None = None, **_: object) -> str:
+        assert handle.endswith("/versions/5")
+        if path is None:
+            raise _missing_archive_error()
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("new", encoding="utf-8")
+        return str(target)
+
+    snap = DatasetSnapshot(
+        handle="owner/slug",
+        current_version=5,
+        status="READY",
+        total_bytes=100,
+        pending_versions=(),
+        failed_versions=(),
+        max_version=5,
+    )
+    mock_hub = MagicMock()
+    mock_hub.dataset_download.side_effect = download
+    with (
+        patch.dict("sys.modules", {"kagglehub": mock_hub}),
+        patch("scripts.pull_kaggle.wait_until_ready", return_value=snap),
+        patch("scripts.pull_kaggle.list_dataset_files", return_value=sizes),
+        patch("scripts.pull_kaggle.newest_archived_version") as older,
+    ):
+        try:
+            return pull(handle="owner/slug", data_dir=tmp_path / "data")
+        finally:
+            older.assert_not_called()
+
+
+def test_pull_downloads_single_files_when_archive_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Ready version with no GCS bundle should pull the previous zip."""
+    """The current version is kept, so the refresh cannot drop its data."""
+    sizes = {"crypto/1m/BTC-USD.csv": 3, "crypto/60m/BTC-USD.csv": 3, "profiles.csv": 3}
+
+    assert _pull_without_archive(tmp_path, monkeypatch, sizes) >= 2
+
+    data = tmp_path / "data"
+    assert all((data / name).read_text(encoding="utf-8") == "new" for name in sizes)
+    assert '"version": 5' in (data / ".kaggle-pull-state.json").read_text(encoding="utf-8")
+    assert not (tmp_path / "cache" / "versions" / "5").exists()
+
+
+@pytest.mark.parametrize(
+    ("sizes", "message"),
+    [({"crypto/1m/BTC-USD.csv": 9}, "3 bytes instead of 9"), ({}, "lists no files")],
+)
+def test_pull_single_files_rejects_bad_download(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sizes: dict, message: str
+) -> None:
+    with pytest.raises(RuntimeError, match=message):
+        _pull_without_archive(tmp_path, monkeypatch, sizes)
+    assert not list((tmp_path / "data").rglob("*.csv"))
+
+
+def test_pull_uses_older_archive_only_when_too_many_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Too many files for single downloads: pull the previous zip."""
     cache = tmp_path / "cache"
     (cache / "stocks_us" / "1d").mkdir(parents=True)
     (cache / "stocks_us" / "1d" / "AAPL.csv").write_text("a", encoding="utf-8")
@@ -177,6 +240,7 @@ def test_pull_falls_back_when_current_archive_missing(
     with (
         patch.dict("sys.modules", {"kagglehub": mock_hub}),
         patch("scripts.pull_kaggle.wait_until_ready", return_value=snap),
+        patch("scripts.pull_kaggle.list_dataset_files", return_value=None),
         patch("scripts.pull_kaggle.newest_archived_version", return_value=77),
         patch("scripts.pull_kaggle.time.sleep") as sleep,
     ):
@@ -208,6 +272,7 @@ def test_pull_missing_archive_without_fallback_still_fails(
     with (
         patch.dict("sys.modules", {"kagglehub": mock_hub}),
         patch("scripts.pull_kaggle.wait_until_ready", return_value=snap),
+        patch("scripts.pull_kaggle.list_dataset_files", return_value=None),
         patch("scripts.pull_kaggle.newest_archived_version", return_value=None),
         patch("scripts.pull_kaggle.time.sleep") as sleep,
     ):
