@@ -614,7 +614,7 @@ Symbol,Name,Industry
 303A.T,visumo Inc,소프트웨어
 3040.T,Soliton Systems KK,온라인 서비스
 3041.T,Beauty Kadan Holdings Co Ltd,개인 서비스
-3042.T,SecuAvail Inc,소프트웨어
+3042.T,SecuAvail Inc.,소프트웨어
 3045.T,Kawasaki & Co Ltd,의류 및 액세서리
 3046.T,Jins Holdings Inc,기타 전문 소매
 3048.T,BIC CAMERA INC.,컴퓨터 및 전자 제품 소매
@@ -1125,7 +1125,7 @@ Symbol,Name,Industry
 3940.T,Nomura System Corporation Co  Ltd.,IT 서비스 및 컨설팅
 3941.T,Rengo Co Ltd,종이 포장재
 3943.T,Ohishi Sangyo Co Ltd,종이 포장재
-3944.T,Furubayashi Shiko Co. ltd,종이 포장재
+3944.T,FURUBAYASHI SHIKO CO. LTD.,종이 포장재
 3945.T,Superbag Co Ltd,종이 포장재
 3946.T,Tomoku Co Ltd,종이 포장재
 3947.T,Dynapac Co. Ltd.,종이 포장재
@@ -1711,7 +1711,7 @@ Symbol,Name,Industry
 4958.T,T.Hasegawa Co Ltd,특수 화학제
 4960.T,Chemipro Kasei Kaisha Ltd,상품 화학
 4966.T,C.Uyemura & Co Ltd,상품 화학
-4967.T,Kobayashi Pharmaceutical Co Ltd,개인 생활 필수 용품
+4967.T,KOBAYASHI PHARMACEUTICAL CO. LTD.,개인 생활 필수 용품
 4968.T,Arakawa Chemical Industries Ltd,상품 화학
 4970.T,Toyo Gosei Co Ltd,특수 화학제
 4971.T,MEC Co Ltd,특수 화학제
@@ -2026,7 +2026,7 @@ Symbol,Name,Industry
 5871.T,Solize Holdings Corp,경영 지원 서비스
 5884.T,Kuradashi Co Ltd,백화점
 5885.T,GDEP Advance Inc,컴퓨터 하드웨어
-5886.T,Ookabe Glass Co Ltd,가정용 가구
+5886.T,OOKABE GLASS CO. LTD.,가정용 가구
 5887.T,Kokyo Inc,전자 장비 및 부품
 5888.T,Daiwa Cycle Co Ltd,오락용 제품
 5889.T,Japan Eyewear Holdings Co Ltd,"의료 장비, 물품 및 유통"
@@ -2138,7 +2138,7 @@ Symbol,Name,Industry
 6058.T,Vector Inc,광고 및 마케팅
 6059.T,Uchiyama Holdings Co Ltd,의료 시설 및 서비스
 6061.T,Universal Engeisha Co Ltd,주택 개조 제품 및 서비스 소매
-6062.T,Charm Care Corp,의료 시설 및 서비스
+6062.T,CHARM CARE CORPORATION,의료 시설 및 서비스
 6063.T,Emergency Assistance Japan Co Ltd,의료 시설 및 서비스
 6069.T,Trenders Inc,광고 및 마케팅
 6070.T,Careerlink Co Ltd,고용 서비스
@@ -2782,7 +2782,7 @@ Symbol,Name,Industry
 713A.T,MAC OFFICE Inc.,경영 지원 서비스
 7140.T,Petgo Corp,기타 전문 소매
 7148.T,Financial Partners Group Co. Ltd.,투자 관리 및 펀드 운영
-7150.T,THE SHIMANE BANK  LTD.,은행
+7150.T,THE SHIMANE BANK LTD.,은행
 7157.T,LIFENET INSURANCE COMPANY,생명 및 건강 보험
 7161.T,Jimoto Holdings Inc,은행
 7162.T,Astmax Co Ltd,전력 유틸리티
@@ -3772,7 +3772,7 @@ Symbol,Name,Industry
 9468.T,KADOKAWA CORPORATION,소비자 출판
 9470.T,Gakken Holdings Co Ltd,기타 교육 서비스 제공
 9474.T,Zenrin Co Ltd,소비자 출판
-9475.T,Shobunsha Holdings Inc,소비자 출판
+9475.T,Shobunsha Holdings  Inc.,소비자 출판
 9476.T,Chuokeizai-Sha Holdings Inc,전문 정보 서비스
 9478.T,SE Holdings and Incubations Co Ltd,소비자 출판
 9501.T,Tokyo Electric Power Company Holdings  Incorporated,전력 유틸리티
