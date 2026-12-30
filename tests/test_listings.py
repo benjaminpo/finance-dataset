@@ -688,3 +688,21 @@ def test_refresh_listings_tsx_asx_nse_china_failures(tmp_path: Path) -> None:
     assert summary == {"checked": 4, "updated": 0, "failed": 4}
     mock_asx.assert_called_once_with(url=ASX_DIRECTORY_URL)
     mock_nse.assert_called_once_with(url=NSE_EQUITY_URL)
+
+
+def test_europe_symbol_fixes_are_applied() -> None:
+    stocks = [
+        {"name": "Reckitt", "symbols": [{"yahoo": "RB.L"}]},
+        {"name": "Encavis", "symbols": [{"yahoo": "CAP.F"}]},
+    ]
+    fake_mod = MagicMock()
+    fake_mod.PyTickerSymbols.return_value.get_stocks_by_index.return_value = stocks
+    with patch.dict("sys.modules", {"pytickersymbols": fake_mod}):
+        lines = build_europe_listing_csv().decode("utf-8").splitlines()
+    assert lines == ["Symbol,Name,Index", "RKT.L,Reckitt,EURO STOXX 50"]
+
+
+def test_plain_ticker_listing_drops_futures() -> None:
+    with patch("src.listings.download_bytes", return_value=b"AAPL\nRTYH7\nMSFUT\nBRK.B\n"):
+        text = build_plain_ticker_listing_csv(url="https://example.com/iwm.txt").decode()
+    assert text.split() == ["Symbol", "AAPL", "BRK.B"]

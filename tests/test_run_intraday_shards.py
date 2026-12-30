@@ -130,3 +130,16 @@ def test_main_exit_all_failed(tmp_path: Path) -> None:
             )
             == 2
         )
+
+
+def test_merge_summaries_counts_no_data() -> None:
+    part = {
+        "success": 1,
+        "no_data": 1,
+        "by_interval": {"1m": {"success": 1, "no_data": 1}},
+        "no_data_jobs": [{"ticker": "GONE"}],
+    }
+    merged = merge_summaries([part, part])
+    assert (merged["no_data"], merged["attempted"], merged["failure_rate"]) == (2, 4, 0.0)
+    assert merged["by_interval"]["1m"]["no_data"] == 2
+    assert len(merged["no_data_jobs"]) == 2

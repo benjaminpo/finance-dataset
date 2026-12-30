@@ -14,6 +14,7 @@ from typing import Optional, TypedDict
 import pandas as pd
 import yaml
 import yfinance as yf
+from yfinance.exceptions import YFPricesMissingError
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,7 @@ logger = logging.getLogger(__name__)
 class JobResult(TypedDict):
     """Outcome of a single ticker/interval fetch job."""
 
-    status: str  # success | failed | skipped
+    status: str  # success | failed | no_data | skipped
     ticker: str
     asset_class: str
     interval: str
@@ -103,6 +104,12 @@ SNAPSHOT_PERIODS: dict[str, str] = {
     "60m": "60d",
     "90m": "60d",
 }
+
+# Yahoo counts "60d" in trading days. For a ticker listed about 60 to 85 days ago
+# that reaches back to its first day, and Yahoo then refuses the whole request
+# because intraday bars must be within 60 calendar days. Asking by start date
+# avoids that; 58 leaves room for time zones.
+INTRADAY_FALLBACK_DAYS = 58
 
 # Legacy dated snapshot filenames: TICKER_YYYY-MM-DD.csv
 _DATED_SNAPSHOT_RE = re.compile(
@@ -430,6 +437,49 @@ def fetch_history(
             _fetch_inflight.pop(cache_key, None)
         inflight.set_exception(exc)
         raise
+
+
+def fetch_intraday_history(ticker: str, interval: str) -> pd.DataFrame:
+    """Fetch Yahoo's rolling intraday window, by start date if ``60d`` is empty."""
+    period = SNAPSHOT_PERIODS[interval]
+    df = fetch_history(ticker, interval, period=period)
+    if df.empty and period == "60d":
+        start = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=INTRADAY_FALLBACK_DAYS)
+        df = fetch_history(ticker, interval, start=start.strftime("%Y-%m-%d"))
+    return df
+
+
+class EmptyResponse(str):
+    """Job message meaning that the download worked but held no bars."""
+
+
+def explain_empty(symbol: str, interval: str) -> str:
+    """
+    Ask Yahoo again why *symbol* has no *interval* bars and return the reason.
+
+    ``yf.download`` returns an empty frame for delisted tickers and for errors
+    alike. This raises unless Yahoo clearly answers that it has nothing, so
+    rate limits and outages are still reported as failures.
+    """
+    # A plain period: "max" and start dates need an extra time zone request,
+    # whose network errors yfinance reports as a missing ticker.
+    period = "5d" if interval == "1m" else "1mo"
+    try:
+        df = yf.Ticker(symbol).history(
+            period=period, interval=interval, auto_adjust=False, raise_errors=True
+        )
+    except YFPricesMissingError as exc:
+        text = str(exc)
+        if "No data found" in text:
+            return "not on Yahoo (delisted or renamed)"
+        if "no price data found" in text and not re.search(
+            r"Yahoo (error|status_code)", text
+        ):
+            return "no trades on Yahoo in this period"
+        raise
+    if df.empty:
+        return "no trades on Yahoo in this period"
+    raise LookupError(f"Yahoo has {interval} bars but the download was empty")
 
 
 def fetch_daily_history(
@@ -874,7 +924,7 @@ def update_ticker_cumulative(
         else:
             df = fetch_cumulative_history(ticker, interval)
             if df.empty:
-                return False, f"No {interval} data returned"
+                return False, EmptyResponse(f"No {interval} data returned")
 
         n = save_daily(df, csv_path)
         return True, f"{n} new/updated row(s) → {csv_path.relative_to(data_dir.parent)}"
@@ -910,8 +960,7 @@ def update_ticker_snapshot(
     With *source*, bars come from that Yahoo symbol, and stored bars of another
     coin are discarded.
     """
-    period = SNAPSHOT_PERIODS.get(interval)
-    if period is None:
+    if interval not in SNAPSHOT_PERIODS:
         return False, f"Unsupported snapshot interval '{interval}'"
 
     csv_path = _csv_path_intraday(data_dir, asset_class, interval, ticker)
@@ -919,11 +968,11 @@ def update_ticker_snapshot(
         return True, f"skipped (exists) → {csv_path.relative_to(data_dir.parent)}"
 
     try:
-        df = fetch_history(source.symbol if source else ticker, interval, period=period)
+        df = fetch_intraday_history(source.symbol if source else ticker, interval)
         if source is not None:
             df = _drop_bars_before(df, source.start)
         if df.empty:
-            return False, f"No {interval} data (illiquid, halted, or unsupported)"
+            return False, EmptyResponse(f"No {interval} data returned")
 
         n = save_intraday(
             df,
@@ -971,13 +1020,14 @@ def _job_result(
 
 
 def _empty_count_bucket() -> dict[str, int]:
-    return {"success": 0, "failed": 0, "skipped": 0}
+    return {"success": 0, "failed": 0, "no_data": 0, "skipped": 0}
 
 
 def _new_pipeline_summary() -> dict:
     return {
         "success": 0,
         "failed": 0,
+        "no_data": 0,
         "skipped": 0,
         "total": 0,
         "attempted": 0,
@@ -985,13 +1035,14 @@ def _new_pipeline_summary() -> dict:
         "by_interval": {},
         "by_asset_class": {},
         "failures": [],
+        "no_data_jobs": [],
     }
 
 
 def _record_job_result(summary: dict, result: JobResult) -> None:
     """Accumulate one job outcome into the pipeline summary."""
     status = result["status"]
-    if status not in ("success", "failed", "skipped"):
+    if status not in ("success", "failed", "no_data", "skipped"):
         status = "failed"
         result = {**result, "status": status}
 
@@ -1009,8 +1060,9 @@ def _record_job_result(summary: dict, result: JobResult) -> None:
     by_interval[interval][status] = by_interval[interval].get(status, 0) + 1
     by_asset[asset_class][status] = by_asset[asset_class].get(status, 0) + 1
 
-    if status == "failed":
-        summary.setdefault("failures", []).append(
+    if status in ("failed", "no_data"):
+        key = "failures" if status == "failed" else "no_data_jobs"
+        summary.setdefault(key, []).append(
             {
                 "ticker": result["ticker"],
                 "asset_class": result["asset_class"],
@@ -1022,7 +1074,7 @@ def _record_job_result(summary: dict, result: JobResult) -> None:
 
 
 def _finalize_pipeline_summary(summary: dict) -> dict:
-    attempted = int(summary.get("success", 0)) + int(summary.get("failed", 0))
+    attempted = sum(int(summary.get(k, 0)) for k in ("success", "failed", "no_data"))
     summary["attempted"] = attempted
     summary["failure_rate"] = (
         round(int(summary.get("failed", 0)) / attempted, 6) if attempted else 0.0
@@ -1080,13 +1132,22 @@ def _run_one_job(
             had_history=had_history,
         )
 
+    status = "success" if ok else "failed"
+    if isinstance(msg, EmptyResponse):
+        try:
+            reason = explain_empty(source.symbol if source else ticker, interval)
+            status, msg = "no_data", f"{msg}: {reason}"
+        except Exception as exc:  # noqa: BLE001 — unconfirmed, so still a failure
+            msg = f"{msg}: {exc}"
+
     with _print_lock:
-        print(f"{label} {'Success' if ok else 'FAILED'} — {msg}")
+        shown = {"success": "Success", "failed": "FAILED", "no_data": "No data"}[status]
+        print(f"{label} {shown} — {msg}")
 
     if sleep_seconds > 0:
         time.sleep(sleep_seconds)
     return _job_result(
-        "success" if ok else "failed",
+        status,
         ticker=ticker,
         asset_class=asset_class,
         interval=interval,
@@ -1112,6 +1173,8 @@ def run_pipeline(
     Returns a summary dict with success / failure counts, per-interval and
     per-asset-class breakdowns, ``failure_rate`` (failed / attempted), and a
     ``failures`` list of ``{ticker, asset_class, interval, message, had_history}``.
+    Jobs for which Yahoo confirms that it has no bars (delisted or untraded
+    tickers) count as ``no_data`` and are listed in ``no_data_jobs`` instead.
     ``had_history`` is true when that ticker already had a non-empty CSV before
     this attempt.
 
@@ -1213,10 +1276,11 @@ def run_pipeline(
 
     _finalize_pipeline_summary(summary)
     logger.info(
-        "Pipeline finished: %d success, %d failed, %d skipped "
+        "Pipeline finished: %d success, %d failed, %d no data, %d skipped "
         "(attempted=%d, failure_rate=%.2f%%)",
         summary["success"],
         summary["failed"],
+        summary["no_data"],
         summary["skipped"],
         summary["attempted"],
         100.0 * summary["failure_rate"],

@@ -270,7 +270,7 @@ Steps (each workflow): free disk → checkout → install → `[pull_kaggle.py -
 
 CI does not pass `--optional`: it soft-fails when a dataset does not exist yet, which would start that market again without its history. Publish also refuses to run when the pulled version holds other markets, since uploading one market would remove them. Auth / permission errors fail the job. Publish records counts per interval at pull time and refuses any reduction within that slice. Before upload it also rejects CSVs that are missing OHLCV columns, have no bars, or fail a row-level OHLC check (every file’s header and first bar, plus a full scan of 200 files spread across the tree — or every file when the tree is smaller). Each workflow requires only its own intervals (`1d`/`1wk`/`1mo`/`3mo` or `1m`…`90m`).
 
-The summary includes success/fail/skip counts, **failure rate** (failed ÷ attempted), breakdowns by interval and asset class, and per-ticker failure messages so Yahoo blanks / rate-limit gaps are visible without digging through the full log. Exit behavior is unchanged: the job only fails the fetch step when *every* ticker fails.
+The summary includes success/fail/no-data/skip counts, **failure rate** (failed ÷ attempted), breakdowns by interval and asset class, and per-ticker messages. **No data** means Yahoo confirmed on a second request that it has no bars for that ticker and interval (delisted, renamed, or not traded); stored history is kept. Everything else, such as rate limits and outages, counts as **failed**. Exit behavior is unchanged: the job only fails the fetch step when *every* ticker fails.
 
 ### Kaggle demo notebook
 
