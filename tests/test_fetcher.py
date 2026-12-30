@@ -914,3 +914,75 @@ def test_safe_ticker_filename_drops_kaggle_unsafe_chars() -> None:
     assert fetcher._safe_ticker_filename("^GSPC") == "GSPC"
     assert fetcher._safe_ticker_filename("EURUSD=X") == "EURUSD_X"
     assert fetcher._safe_ticker_filename("AAA-P.V") == "AAA-P.V"
+
+
+# ---------------------------------------------------------------------------
+# empty responses
+# ---------------------------------------------------------------------------
+
+
+def test_intraday_falls_back_to_start_date() -> None:
+    bars = _sample_daily(3)
+    with patch("src.fetcher.fetch_history", side_effect=[pd.DataFrame(), bars]) as fetch:
+        assert len(fetcher.fetch_intraday_history("NEW", "5m")) == 3
+    assert fetch.call_args_list[0].kwargs == {"period": "60d"}
+    start = pd.Timestamp(fetch.call_args_list[1].kwargs["start"], tz="UTC")
+    assert 58 <= (pd.Timestamp.now(tz="UTC") - start).days < 60
+
+
+def test_intraday_1m_has_no_fallback() -> None:
+    with patch("src.fetcher.fetch_history", return_value=pd.DataFrame()) as fetch:
+        assert fetcher.fetch_intraday_history("NEW", "1m").empty
+    fetch.assert_called_once_with("NEW", "1m", period="7d")
+
+
+def _prices_missing(text: str) -> Exception:
+    exc = fetcher.YFPricesMissingError("X", "")
+    exc.args = (text,)
+    return exc
+
+
+@pytest.mark.parametrize(
+    "answer, status, message",
+    [
+        (_prices_missing("$X: No data found, symbol may be delisted"), "no_data", "not on Yahoo"),
+        (_prices_missing("$X: possibly delisted; no price data found  (period=1mo)"), "no_data", "no trades"),
+        (pd.DataFrame(), "no_data", "no trades"),
+        # Anything but a clear "nothing there" stays a failure.
+        (_prices_missing("$X: no price data found (Yahoo status_code = 500)"), "failed", "500"),
+        (_prices_missing("$X: 5m data not available for startTime=1"), "failed", "not available"),
+        (RuntimeError("Too Many Requests"), "failed", "Too Many Requests"),
+        (pd.DataFrame({"Close": [1.0]}), "failed", "download was empty"),
+    ],
+)
+def test_empty_response_is_checked(tmp_path: Path, answer, status, message) -> None:
+    config = tmp_path / "tickers.yaml"
+    config.write_text("stocks_us:\n  - X\n", encoding="utf-8")
+    with (
+        patch("src.fetcher.fetch_history", return_value=pd.DataFrame()),
+        patch("src.fetcher.yf.Ticker") as ticker,
+    ):
+        ticker.return_value.history.side_effect = [answer]
+        summary = run_pipeline(
+            config, tmp_path / "data", intervals=["5m"], workers=1, sleep_seconds=0
+        )
+    assert summary[status] == summary["attempted"] == summary["total"] == 1
+    assert summary["failure_rate"] == (1.0 if status == "failed" else 0.0)
+    jobs = summary["failures" if status == "failed" else "no_data_jobs"]
+    assert message in jobs[0]["message"]
+
+
+def test_no_data_keeps_short_history(tmp_path: Path) -> None:
+    path = tmp_path / "stocks_us" / "1mo" / "OLD.csv"
+    save_daily(_sample_daily(5), path)
+    before = path.read_bytes()
+    with (
+        patch("src.fetcher.fetch_history", return_value=pd.DataFrame()),
+        patch("src.fetcher.explain_empty", return_value="not on Yahoo"),
+    ):
+        result = fetcher._run_one_job(
+            done=1, total=1, ticker="OLD", asset_class="stocks_us", interval="1mo",
+            data_dir=tmp_path, sleep_seconds=0, skip_existing=False,
+        )
+    assert result["status"] == "no_data" and result["had_history"]
+    assert path.read_bytes() == before

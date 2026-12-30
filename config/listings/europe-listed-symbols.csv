@@ -1,5 +1,4 @@
 Symbol,Name,Index
-A44.F,AENA,IBEX 35
 AA9.F,Alfa Laval,OMX Stockholm 30
 AAD.F,Amadeus FiRe AG,SDAX
 AAF.L,Airtel Africa,FTSE 100
@@ -17,15 +16,17 @@ ADM.L,Admiral Group,FTSE 100
 ADN1.F,Adesso SE,SDAX
 ADS.F,Adidas,EURO STOXX 50
 ADYEN.AS,Adyen,EURO STOXX 50
+AENA.MC,AENA,IBEX 35
 AFX.F,Carl Zeiss Meditec,MDAX
 AGN.AS,Aegon N.V.,AEX
 AIL.F,Air Liquide,EURO STOXX 50
 AIR.MC,Airbus,EURO STOXX 50
-AIX.F,Aixtron,MDAX
+AIXA.DE,Aixtron,MDAX
 AKZA.AS,AkzoNobel,AEX
 ALV.F,Allianz,EURO STOXX 50
 ALW.L,Alliance Witan,FTSE 100
 ALZC.F,Assa Abloy,OMX Stockholm 30
+AM.PA,Dassault Aviation,CAC Mid 60
 AMS.MC,Amadeus IT Group,IBEX 35
 AN3.F,ALTEN,CAC Mid 60
 ANA.MC,Acciona,IBEX 35
@@ -52,11 +53,10 @@ BAYA.F,Bayer,EURO STOXX 50
 BBOX.L,Tritax Big Box REIT,FTSE 100
 BBVA.MC,Banco Bilbao Vizcaya Argentaria,EURO STOXX 50
 BC8.F,Bechtle AG,MDAX
-BDEV.L,Barratt Redrow,FTSE 100
 BEI.F,Beiersdorf,DAX
 BESI.AS,Besi,AEX
 BEZ.L,Beazley plc,FTSE 100
-BFSA.MC,Befesa,MDAX
+BFSA.DE,Befesa,MDAX
 BIF.F,BIC Group,CAC Mid 60
 BKG.L,Berkeley Group Holdings,FTSE 100
 BKT.MC,Bankinter,IBEX 35
@@ -70,32 +70,28 @@ BOSA.F,Hugo Boss,MDAX
 BP.L,BP,FTSE 100
 BRBY.L,Burberry,FTSE 100
 BSN.F,Danone,EURO STOXX 50
+BTRW.L,Barratt Redrow,FTSE 100
 BVI.PA,Bureau Veritas,CAC_40
 BWJ.F,Boliden AB,OMX Stockholm 30
 BYG.F,Bouygues,CAC_40
 BYN.F,Rubis SCA,CAC Mid 60
 C1C.F,Cargotec,OMX Helsinki 25
 CABK.MC,CaixaBank,IBEX 35
-CAP.F,Encavis,MDAX
 CAR.F,Carrefour,CAC_40
 CBK.F,Commerzbank,DAX
 CCH.L,Coca-Cola HBC,FTSE 100
 CGM.F,Capgemini,CAC_40
 CLNX.MC,Cellnex Telecom,IBEX 35
 CNA.L,Centrica,FTSE 100
-COD.L,Saint-Gobain,EURO STOXX 50
-COF.F,Cofinimmo,BEL 20
 COK.F,Cancom,SDAX
 COL.MC,Inmobiliaria Colonial,IBEX 35
 CON.F,Continental AG,DAX
-COP.F,CompuGroup Medical,TecDAX
 CPG.L,Compass Group,FTSE 100
 CRDA.L,Croda International,FTSE 100
 CSF.F,Thales Group,CAC_40
 CTEC.L,Convatec,FTSE 100
 CUX1.F,Carmila,CAC Mid 60
 CWC.F,Cewe,SDAX
-DAU.F,Dassault Aviation,CAC Mid 60
 DB1.F,Deutsche Börse,EURO STOXX 50
 DBK.F,Deutsche Bank,EURO STOXX 50
 DCC.L,DCC plc,FTSE 100
@@ -110,6 +106,7 @@ DPLM.L,Diploma plc,FTSE 100
 DRW3.F,Drägerwerk,SDAX
 DSFIR.AS,DSM-Firmenich,AEX
 DSY.F,Dassault Systèmes,CAC_40
+DTE.DE,Deutsche Telekom,EURO STOXX 50
 DTG.F,Daimler Truck,DAX
 DUE.F,Dürr AG,SDAX
 EAI.F,Groupe Bruxelles Lambert,BEL 20
@@ -119,6 +116,7 @@ EIA.F,Elisa,OMX Helsinki 25
 EKT.F,Energiekontor,SDAX
 ELE.MC,Endesa,IBEX 35
 ELI.BR,Elia System Operator,BEL 20
+EMEIS.PA,Orpea-Gruppe,CAC Mid 60
 ENG.MC,Enagás,IBEX 35
 ENI.F,Eni,EURO STOXX 50
 ENL.F,Enel,EURO STOXX 50
@@ -144,7 +142,7 @@ EZM.F,OPmobility,CAC Mid 60
 F5D.F,Covivio,CAC Mid 60
 FCIT.L,F & C Investment Trust,FTSE 100
 FDR.MC,Fluidra,IBEX 35
-FER.AS,Ferrovial,IBEX 35
+FER.MC,Ferrovial,IBEX 35
 FME.F,Fresenius Medical Care,DAX
 FNA.F,Freenet AG,MDAX
 FO4.F,Ageas,BEL 20
@@ -160,7 +158,6 @@ G1A.F,GEA Group,DAX
 G24.F,Scout24,DAX
 GBF.F,Bilfinger SE,MDAX
 GBRA.F,Geberit AG,Switzerland 20
-GDGE.F,Viridien,CAC Mid 60
 GFT.F,GFT Technologies,SDAX
 GIN.F,Givaudan,Switzerland 20
 GLEN.L,Glencore,FTSE 100
@@ -170,7 +167,7 @@ GSK.L,GSK plc,FTSE 100
 GXI.F,Gerresheimer,MDAX
 GYC.F,Grand City Properties,SDAX
 GZF.F,Engie,CAC_40
-HAB.F,Hamborner,SDAX
+HABA.DE,Hamborner,SDAX
 HAG.F,Hensoldt,MDAX
 HDD.F,Heidelberger Druckmaschinen,SDAX
 HEI.F,HeidelbergCement,DAX
@@ -195,7 +192,7 @@ I7G.F,Ipsen Group,CAC Mid 60
 I8P.F,Interparfums,CAC Mid 60
 IAG.MC,International Airlines Group,IBEX 35
 IBE.MC,Iberdrola,EURO STOXX 50
-ICP.L,ICG plc,FTSE 100
+ICG.L,ICG plc,FTSE 100
 IDR.MC,Indra Sistemas,IBEX 35
 IES.F,Intesa Sanpaolo,EURO STOXX 50
 IFX.F,Infineon Technologies,EURO STOXX 50
@@ -248,8 +245,8 @@ M6Q.F,Metso (2020–present),OMX Helsinki 25
 M8Y.F,Mercialys,CAC Mid 60
 MAP.MC,Mapfre,IBEX 35
 MBG.F,Mercedes-Benz Group,EURO STOXX 50
-MCH.F,Michelin,CAC_40
 MEX.F,Melexis,BEL 20
+ML.PA,Michelin,CAC_40
 MNDI.L,Mondi,FTSE 100
 MNG.L,M&G,FTSE 100
 MOH.F,LVMH,EURO STOXX 50
@@ -259,7 +256,6 @@ MRO.L,Melrose Industries,FTSE 100
 MT.AS,ArcelorMittal,CAC_40
 MTX.F,MTU Aero Engines,DAX
 MUV2.F,Munich Re,EURO STOXX 50
-N1N.F,Neoen,CAC Mid 60
 NA9.F,Nagarro,SDAX
 NDA.F,Aurubis,MDAX
 NDX.F,Nordex SE,MDAX
@@ -277,8 +273,6 @@ NTGY.MC,Naturgy,IBEX 35
 NWG.L,NatWest Group,FTSE 100
 NXT.L,Next plc,FTSE 100
 OFK.F,Orion Corporation (pharmaceutical company),OMX Helsinki 25
-OLG.F,Verallia,CAC Mid 60
-OPA.F,Orpea-Gruppe,CAC Mid 60
 OR8.F,Sopra Steria,CAC Mid 60
 OUTA.F,Outokumpu,OMX Helsinki 25
 PAH3.F,Porsche SE,DAX
@@ -287,13 +281,12 @@ PBB.F,Deutsche Pfandbriefbank,SDAX
 PCT.L,Polar Capital Technology Trust,FTSE 100
 PER.F,Pernod Ricard,CAC_40
 PHIA.AS,Philips,AEX
-PHNX.L,Phoenix Group,FTSE 100
 PNE3.F,PNE AG,SDAX
 PNU.F,Derichebourg,CAC Mid 60
 PPX.F,Kering,CAC_40
 PRU.L,Prudential plc,FTSE 100
 PRX.AS,Prosus,EURO STOXX 50
-PSH.AS,Pershing Square Holdings,FTSE 100
+PSH.L,Pershing Square Holdings,FTSE 100
 PSM.F,ProSiebenSat.1 Media,SDAX
 PSN.L,Persimmon plc,FTSE 100
 PSON.L,Pearson plc,FTSE 100
@@ -303,28 +296,28 @@ PUM.F,Puma (brand),MDAX
 QIA.F,Qiagen,DAX
 QTCOM.HE,The Qt Company,OMX Helsinki 25
 RAA.F,Rational AG,MDAX
-RACE.AS,Ferrari,EURO STOXX 50
+RACE.MI,Ferrari,EURO STOXX 50
 RAND.AS,Randstad NV,AEX
-RB.L,Reckitt,FTSE 100
 RCF.F,Teleperformance,CAC_40
+RDC.DE,Shop Apotheke Europe,MDAX
 RE21.F,Redeia Corporación,IBEX 35
 REN.AS,RELX,AEX
 REP.MC,Repsol,IBEX 35
 RHM.F,Rheinmetall,EURO STOXX 50
 RHO.F,Roche Holding AG,Switzerland 20
 RIT1.F,Richemont,Switzerland 20
+RKT.L,Reckitt,FTSE 100
 RMV.L,Rightmove,FTSE 100
 RNL.F,Renault,CAC_40
-ROVI.HE,Laboratorios Rovi,IBEX 35
+ROVI.MC,Laboratorios Rovi,IBEX 35
 RPL.F,UPM,OMX Helsinki 25
 RRTL.F,RTL Group,MDAX
-RTL.F,Deutsche Telekom,EURO STOXX 50
 RTO.L,Rentokil Initial,FTSE 100
 RWE.F,RWE,DAX
 S92.F,SMA Solar Technology,SDAX
 SAAB-B.ST,Saab AB,OMX Stockholm 30
 SAB.MC,Banco Sabadell,IBEX 35
-SAE.F,Shop Apotheke Europe,MDAX
+SAMPO.HE,Sampo Group,OMX Helsinki 25
 SAN.MC,Banco Santander,EURO STOXX 50
 SAP.F,SAP,EURO STOXX 50
 SAX.DE,Ströer,MDAX
@@ -333,6 +326,7 @@ SBS.F,Stratec Biomedical Systems,SDAX
 SCA.F,SCA,OMX Stockholm 30
 SCYR.MC,Sacyr,IBEX 35
 SDF.F,K+S,MDAX
+SDLF.L,Phoenix Group,FTSE 100
 SDR.L,Schroders,FTSE 100
 SEBA.F,SEB Group,OMX Stockholm 30
 SEJ1.F,Safran,EURO STOXX 50
@@ -340,8 +334,9 @@ SFQ.F,SAF-Holland,SDAX
 SGE.F,Société Générale,CAC_40
 SGE.L,Sage Group,FTSE 100
 SGM.F,STABILUS SE,MDAX
+SGO.PA,Saint-Gobain,EURO STOXX 50
 SGRO.L,Segro,FTSE 100
-SHA.F,Schaeffler Group,SDAX
+SHA0.DE,Schaeffler Group,SDAX
 SHB-A.ST,Handelsbanken,OMX Stockholm 30
 SHELL.AS,Shell plc,AEX
 SHL.F,Siemens Healthineers,DAX
@@ -350,10 +345,9 @@ SIKA.F,Sika AG,Switzerland 20
 SIX2.F,Sixt,SDAX
 SKFA.F,SKF,OMX Stockholm 30
 SKNB.F,Skanska,OMX Stockholm 30
-SLR.HE,Solaria,IBEX 35
+SLR.MC,Solaria,IBEX 35
 SLW.F,Swiss Life,Switzerland 20
 SMIN.L,SES S.A.,CAC Mid 60
-SMP.F,Sampo Group,OMX Helsinki 25
 SMT.L,Scottish Mortgage Investment Trust,FTSE 100
 SN.L,Smith & Nephew,FTSE 100
 SND.F,Schneider Electric,EURO STOXX 50
@@ -368,7 +362,7 @@ SRT.F,Sartorius,TecDAX
 SSE.L,SSE plc,FTSE 100
 STAN.L,Standard Chartered,FTSE 100
 STJ.L,St. James's Place plc,FTSE 100
-STLA.F,Stellantis,CAC_40
+STLAP.PA,Stellantis,CAC_40
 STO3.F,Sto,SDAX
 SVKB.F,Sandvik,OMX Stockholm 30
 SVT.L,Severn Trent,FTSE 100
@@ -395,16 +389,18 @@ UCG.MI,UniCredit,EURO STOXX 50
 UMG.AS,Universal Music Group,AEX
 UMI.BR,Umicore,BEL 20
 UNA.AS,Unilever,AEX
-URW.AS,Unibail-Rodamco-Westfield,CAC_40
+URW.PA,Unibail-Rodamco-Westfield,CAC_40
 UTDI.F,United Internet,MDAX
 UU.L,United Utilities,FTSE 100
 V16.F,Virbac,CAC Mid 60
 V4OC.F,Kojamo,OMX Helsinki 25
 VACD.F,Vallourec,CAC Mid 60
+VIRI.PA,Viridien,CAC Mid 60
 VNA.F,Vonovia,DAX
 VOD.L,Vodafone,FTSE 100
 VOLV-B.ST,Volvo,OMX Stockholm 30
 VOW.F,Volkswagen Group,EURO STOXX 50
+VRLA.PA,Verallia,CAC Mid 60
 VVD.F,Veolia,CAC_40
 VVU.F,Vivendi,CAC Mid 60
 WAC.F,Wacker Neuson,SDAX

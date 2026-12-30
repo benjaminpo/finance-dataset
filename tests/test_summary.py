@@ -112,3 +112,11 @@ def test_write_fetch_summary_appends_github_step_summary(
     assert "_None._" in text
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     assert "GITHUB_STEP_SUMMARY" not in os.environ
+
+
+def test_no_data_is_reported_apart_from_failures() -> None:
+    job = {"ticker": "GONE", "asset_class": "stocks_us", "interval": "1d", "message": "not on Yahoo"}
+    md = format_fetch_summary_markdown(_sample_summary(no_data=1, no_data_jobs=[job]))
+    assert "| No data on Yahoo | 1 |" in md
+    failures, no_data = md.split("### No data on Yahoo (1 total)")
+    assert "`GONE`" in no_data and "`GONE`" not in failures

@@ -84,7 +84,7 @@ indices:
   - "^AEX"        # AEX (Netherlands)
   - "^BFX"        # BEL 20 (Belgium)
   - "^IBEX"       # IBEX 35 (Spain)
-  - "^FTSEMIB"    # FTSE MIB (Italy)
+  - "FTSEMIB.MI"  # FTSE MIB (Italy); ^FTSEMIB is not on Yahoo
   - "^SSMI"       # Swiss Market Index
   - "^OMXS30"     # OMX Stockholm 30
   - "^OMXH25"     # OMX Helsinki 25

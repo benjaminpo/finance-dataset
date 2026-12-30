@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     rate_pct = 100.0 * float(summary.get("failure_rate", 0.0))
     print(
         f"\nDone. success={summary['success']} "
-        f"failed={summary['failed']} skipped={summary['skipped']} "
+        f"failed={summary['failed']} no_data={summary.get('no_data', 0)} skipped={summary['skipped']} "
         f"failure_rate={rate_pct:.2f}%"
     )
 
@@ -176,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote fetch summary → {out} (+ {out.with_suffix('.md').name})")
 
     # Non-zero only if everything failed (partial success is still useful).
-    if summary["success"] == 0 and summary["failed"] > 0:
+    if summary["success"] == 0 and summary["failed"] + summary.get("no_data", 0) > 0:
         return 2
     return 0
 

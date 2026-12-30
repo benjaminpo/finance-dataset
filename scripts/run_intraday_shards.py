@@ -86,39 +86,44 @@ def shards_for_market(shards: list[dict[str, Any]], market: str) -> list[dict[st
 
 def merge_summaries(parts: list[dict[str, Any]]) -> dict[str, Any]:
     """Combine per-shard fetch summaries into one report."""
-    success = failed = skipped = 0
+    success = failed = no_data = skipped = 0
     by_interval: dict[str, dict[str, int]] = {}
     by_asset: dict[str, dict[str, int]] = {}
     failures: list[dict[str, Any]] = []
+    no_data_jobs: list[dict[str, Any]] = []
 
     def bump(bucket: dict[str, dict[str, int]], key: str, field: str, n: int) -> None:
-        bucket.setdefault(key, {"success": 0, "failed": 0, "skipped": 0})
+        bucket.setdefault(key, {"success": 0, "failed": 0, "no_data": 0, "skipped": 0})
         bucket[key][field] = bucket[key].get(field, 0) + n
 
     for part in parts:
         success += int(part.get("success", 0))
         failed += int(part.get("failed", 0))
+        no_data += int(part.get("no_data", 0))
         skipped += int(part.get("skipped", 0))
         for interval, counts in (part.get("by_interval") or {}).items():
-            for field in ("success", "failed", "skipped"):
+            for field in ("success", "failed", "no_data", "skipped"):
                 bump(by_interval, str(interval), field, int(counts.get(field, 0)))
         for asset_class, counts in (part.get("by_asset_class") or {}).items():
-            for field in ("success", "failed", "skipped"):
+            for field in ("success", "failed", "no_data", "skipped"):
                 bump(by_asset, str(asset_class), field, int(counts.get(field, 0)))
         failures.extend(list(part.get("failures") or []))
+        no_data_jobs.extend(list(part.get("no_data_jobs") or []))
 
-    attempted = success + failed
+    attempted = success + failed + no_data
     failure_rate = (failed / attempted) if attempted else 0.0
     return {
         "success": success,
         "failed": failed,
+        "no_data": no_data,
         "skipped": skipped,
-        "total": success + failed + skipped,
+        "total": success + failed + no_data + skipped,
         "attempted": attempted,
         "failure_rate": failure_rate,
         "by_interval": by_interval,
         "by_asset_class": by_asset,
         "failures": failures,
+        "no_data_jobs": no_data_jobs,
     }
 
 
@@ -190,7 +195,7 @@ def run_shards(
         rate_pct = 100.0 * float(summary.get("failure_rate", 0.0))
         print(
             f"Shard {shard_id}: success={summary['success']} "
-            f"failed={summary['failed']} skipped={summary['skipped']} "
+            f"failed={summary['failed']} no_data={summary.get('no_data', 0)} skipped={summary['skipped']} "
             f"failure_rate={rate_pct:.2f}%",
             flush=True,
         )
@@ -297,11 +302,11 @@ def main(argv: list[str] | None = None) -> int:
     rate_pct = 100.0 * float(merged.get("failure_rate", 0.0))
     print(
         f"\nAll shards done. success={merged['success']} "
-        f"failed={merged['failed']} skipped={merged['skipped']} "
+        f"failed={merged['failed']} no_data={merged.get('no_data', 0)} skipped={merged['skipped']} "
         f"failure_rate={rate_pct:.2f}%",
         flush=True,
     )
-    if merged["success"] == 0 and merged["failed"] > 0:
+    if merged["success"] == 0 and merged["failed"] + merged.get("no_data", 0) > 0:
         return 2
     return 0
 

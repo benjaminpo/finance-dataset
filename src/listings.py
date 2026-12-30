@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -207,6 +208,42 @@ EUROPE_SUFFIXES = (
 )
 
 
+# pytickersymbols entries whose best listed symbol is dead or wrong on Yahoo:
+# the symbol to use instead, or None to leave the company out.
+# Checked against Yahoo on 2026-12-30.
+EUROPE_SYMBOL_FIXES: dict[str, str | None] = {
+    "A44.F": "AENA.MC",
+    "AIX.F": "AIXA.DE",
+    "BDEV.L": "BTRW.L",  # Barratt Redrow
+    "BFSA.MC": "BFSA.DE",
+    "CAP.F": None,  # Encavis was delisted; now SCP Standard Capital Partners
+    "COD.L": "SGO.PA",
+    "COF.F": None,  # Cofinimmo: no longer on Yahoo
+    "COP.F": None,  # CompuGroup Medical: no longer on Yahoo
+    "DAU.F": "AM.PA",
+    "FER.AS": "FER.MC",
+    "GDGE.F": "VIRI.PA",
+    "HAB.F": "HABA.DE",
+    "ICP.L": "ICG.L",
+    "MCH.F": "ML.PA",
+    "N1N.F": None,  # Neoen: no trades since 2025-03
+    "OLG.F": "VRLA.PA",
+    "OPA.F": "EMEIS.PA",  # Orpea, renamed
+    "PHNX.L": "SDLF.L",  # Phoenix Group, renamed Standard Life
+    "PSH.AS": "PSH.L",
+    "RACE.AS": "RACE.MI",
+    "RB.L": "RKT.L",
+    "ROVI.HE": "ROVI.MC",
+    "RTL.F": "DTE.DE",  # listed for Deutsche Telekom
+    "SAE.F": "RDC.DE",  # Shop Apotheke, renamed Redcare Pharmacy
+    "SHA.F": "SHA0.DE",
+    "SLR.HE": "SLR.MC",
+    "SMP.F": "SAMPO.HE",
+    "STLA.F": "STLAP.PA",
+    "URW.AS": "URW.PA",
+}
+
+
 def build_europe_listing_csv() -> bytes:
     """
     Build a Symbol/Name/Index CSV for major European index constituents.
@@ -214,8 +251,6 @@ def build_europe_listing_csv() -> bytes:
     Uses pytickersymbols Yahoo tickers, preferring local-exchange suffixes and
     skipping LSE international order-book codes (numeric-leading symbols).
     """
-    import re
-
     import pandas as pd
     from pytickersymbols import PyTickerSymbols
 
@@ -248,7 +283,8 @@ def build_europe_listing_csv() -> bytes:
             if not candidates:
                 continue
             chosen = sorted(candidates, key=score)[0]
-            if chosen in seen:
+            chosen = EUROPE_SYMBOL_FIXES.get(chosen, chosen)
+            if chosen is None or chosen in seen:
                 continue
             seen.add(chosen)
             rows.append({"Symbol": chosen, "Name": name, "Index": index_name})
@@ -296,8 +332,6 @@ def _canadian_equity_symbol(raw: str, yahoo_suffix: str) -> str | None:
     ``CTC.A`` → ``CTC-A.TO``). Trust units (``.UN``), single-letter share
     classes, and TSXV capital-pool ``.P`` lines are kept.
     """
-    import re
-
     symbol = raw.strip().upper()
     if not symbol or not re.fullmatch(r"[A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)*", symbol):
         return None
@@ -496,7 +530,10 @@ RUSSELL2000_TICKERS_URL = (
 )
 
 # Cash / collateral rows that appear in ETF holdings but are not equities.
-_PLAIN_TICKER_SKIP = frozenset({"CASH", "USD", "XTSLA", "P5N994"})
+_PLAIN_TICKER_SKIP = frozenset({"CASH", "USD", "XTSLA", "P5N994", "MSFUT"})
+
+# Index futures held by the ETF, such as RTYH7 (Russell 2000, March 2027).
+_FUTURES_CONTRACT_RE = re.compile(r"^[A-Z]{2,3}[FGHJKMNQUVXZ]\d$")
 
 
 def build_plain_ticker_listing_csv(url: str) -> bytes:
@@ -507,8 +544,6 @@ def build_plain_ticker_listing_csv(url: str) -> bytes:
     (IWM / MDY / SPSM). Non-equity rows (cash / collateral) are dropped;
     TradingView-style ``EXCHANGE:TICKER`` lines are normalized to the bare ticker.
     """
-    import re
-
     import pandas as pd
 
     remote = download_bytes(url)
@@ -525,6 +560,8 @@ def build_plain_ticker_listing_csv(url: str) -> bytes:
         if ":" in raw:
             raw = raw.rsplit(":", 1)[-1]
         if raw in _PLAIN_TICKER_SKIP or not ticker_re.match(raw):
+            continue
+        if _FUTURES_CONTRACT_RE.match(raw):
             continue
         if raw in seen:
             continue
