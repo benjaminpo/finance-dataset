@@ -66,6 +66,7 @@ def kaggle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> FakeKaggle:
     fake = FakeKaggle(tmp_path)
     monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
     monkeypatch.setattr("kagglehub.dataset_upload", fake.upload)
+    monkeypatch.setattr(publish_kaggle, "set_dataset_details", lambda *_args, **_kwargs: True)
     for module in (publish_kaggle, split_kaggle_datasets, pull_kaggle):
         monkeypatch.setattr(module, "get_dataset_snapshot", fake.snapshot)
         monkeypatch.setattr(module, "wait_until_ready", fake.snapshot)

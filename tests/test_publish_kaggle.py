@@ -522,6 +522,7 @@ def test_publish_profiles_only_with_daily_slice(
     assert count_data_files(data) == 1
     with (
         patch("scripts.publish_kaggle.get_dataset_snapshot", side_effect=RuntimeError("404")),
+        patch("scripts.publish_kaggle.set_dataset_details", return_value=True),
         patch("kagglehub.dataset_upload") as upload,
     ):
         publish(
@@ -562,9 +563,13 @@ def test_publish_retries_a_rate_limited_upload(
     (data / "rates" / "1d" / "TNX.csv").write_text(VALID_BAR_CSV, encoding="utf-8")
     monkeypatch.setenv("KAGGLE_API_TOKEN", "tok")
     monkeypatch.setattr("scripts.kaggle_util.time.sleep", lambda _sec: None)
-    with patch(
-        "kagglehub.dataset_upload", side_effect=[RuntimeError("429 Client Error"), None]
-    ) as upload:
+    with (
+        patch("scripts.publish_kaggle.get_dataset_snapshot", side_effect=RuntimeError("404")),
+        patch("scripts.publish_kaggle.set_dataset_details", return_value=True),
+        patch(
+            "kagglehub.dataset_upload", side_effect=[RuntimeError("429 Client Error"), None]
+        ) as upload,
+    ):
         publish(
             handle="benjaminpo/finance-dataset",
             data_dir=data,
